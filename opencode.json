@@ -1,5 +1,5 @@
 {
-  "model": "openrouter/openai/gpt-6.2-sol",
+  "model": "openrouter/openai/gpt-6-luna",
   "enabled_providers": ["openrouter"],
   "providers": {
     "openrouter": {
