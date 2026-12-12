@@ -107,6 +107,7 @@
         "google/gemini-4-hydrogen": { "disabled": true },
         "google/gemini-4-neon": { "disabled": true },
         "google/gemini-nano-banana-2.1": { "disabled": true },
+        "google/gemini-nano-banana-3": { "disabled": true },
         "google/gemini-omni-1.1-flash": { "disabled": true },
         "google/gemini-omni-1.2-flash": { "disabled": true },
         "google/gemma-2-27b-it": { "disabled": true },
