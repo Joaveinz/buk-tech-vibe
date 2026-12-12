@@ -6,4 +6,4 @@
 
 When the first version is ready, try it in Godot.
 
-To save your remaining credits, select **Muse Ember 1.1 (free)** in the model picker and continue in the same chat. If your OpenRouter credits run out, select **DeepSeek V4.1 Flash Free** under **OpenCode** and resend your last request in the same chat. No account or API key is needed for this model.
+To save credits or keep going after they run out, select **DeepSeek V4.1 Flash Free** under **OpenCode** and resend your last request in the same chat. For help with a screenshot, select **Nemotron 3.5 Super VL Free** under **OpenCode**, attach the image, and describe what you want help with. Both free models work without an account or API key.

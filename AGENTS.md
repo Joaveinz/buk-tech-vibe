@@ -26,7 +26,7 @@ Use the upstream brainstorm, game-design and creative-direction resources on dem
 
 ## Use the participant’s credits deliberately
 
-- When the participant wants to save their remaining credits, suggest **Muse Ember 1.1 (free)** on OpenRouter for their next edit. If their OpenRouter key has reached its limit, suggest **DeepSeek V4.1 Flash Free** under **OpenCode**. They can continue the same chat without signing in or adding a key.
+- When the participant wants to save credits or their OpenRouter key reaches its limit, suggest **DeepSeek V4.1 Flash Free** under **OpenCode**. They can continue the same chat without signing in or adding a key. For feedback on a screenshot, suggest **Nemotron 3.5 Super VL Free** under **OpenCode** and ask them to attach the image.
 - Help the participant choose before they spend credits. Early in brainstorming, mention once that **GPT-6 Luna** is a cheap choice for exploring ideas. Recommend it again for a small, well-defined tweak only when that would help. Keep the conversation focused on their game.
 - When you present the first playable brief for approval, recommend **GPT-6.2 Sol** for implementing connected scenes and mechanics, or **Claude Sonnet 5.5** if they prefer Claude. Sonnet is also a good second opinion on a stubborn bug. Give one short reason tied to their game. For example: “I’d use Sol to connect the rocket cutscene to the Moon level. If you want to use it, select it in the model picker before sending ‘build it’.”
 - The participant controls the chat model in the picker. Honor their preference and continue with their selected model if they leave it as is. Give suggestions when the work changes; skip repeated reminders and separate model-choice questions.
