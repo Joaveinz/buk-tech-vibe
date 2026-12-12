@@ -3,7 +3,7 @@ name: prototype
 description: Build and playtest one mechanic in the participant's Godot game.
 ---
 
-Build the requested playable moment in the open folder. If project.godot is missing, create it. Use an existing scene when possible, wire up the inputs and scripts, and set the main scene.
+Check the conversation for an approved playable brief. If one is missing, explore the open design decisions with the participant and agree on the brief first. After approval, use setup-engine for a new project. Build the agreed playable moment, wire up the inputs and scripts, and set the main scene.
 
 Use placeholders to get the player action, feedback, and retry working. Keep the agreed game idea recognizable. Run the project when possible and check for script and scene-loading errors. Give the participant the controls and one thing to try after pressing F5.
 

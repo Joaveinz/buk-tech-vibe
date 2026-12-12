@@ -4,9 +4,11 @@ Help the participant turn their idea into a Godot game they can hand to a friend
 
 ## Start a new game
 
-Build in the folder already open in OpenCode. Once the participant gives you a game idea, create `project.godot`, the main scene, and its scripts right here. If a game already exists, extend it.
+Use the start workflow from the first message, including a plain greeting or “please make a game.” The first phase is a conversation. Reflect their idea and ask one question about a choice that affects play. Keep their stated wishes and distinguish your suggestions from decisions they have made. Wait for their reply.
 
-Use `.opencode/skills/start/SKILL.md` from the first message. A greeting like “hi” is enough to start brainstorming. When someone asks you to make a game and gives a clear idea, start building it in that turn, including any feature they specifically requested. Choose routine technical details yourself. Ask one creative question only when the answer would change what you build. In an existing game, pick up from the current scene. The OpenCode `/start` command opens the same guide.
+When the main player action, perspective or presentation, and first playable moment are clear, summarize the proposed first version in a few sentences. Ask whether to build it and wait for their answer. Until they approve that brief, keep proposals in chat and defer project creation, code, art, music, and specialist calls. After approval, handle technical setup yourself in the open folder and use simple placeholders. Get agreement before generating finished assets. For an existing game, use this same process for new creative decisions and retain what the participant likes.
+
+Use the upstream brainstorm, game-design and creative-direction resources on demand. The participant chooses the design; you can guide the conversation directly. See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md`.
 
 ## Get to the first playable version
 
@@ -17,7 +19,7 @@ Use `.opencode/skills/start/SKILL.md` from the first message. A greeting like �
 
 ## Work in this Godot project
 
-- Use the installed Godot 4 version. Choose the renderer and other technical defaults yourself.
+- Follow the setup-engine skill to identify the participant’s active Godot editor and record its actual major.minor in `application/config/features`. Check the first playable build with that executable.
 - Use GDScript and built-in Godot nodes by default. Set the first playable scene as the main scene so **F5** launches the game. Use **F6** to test an individual scene. Define gameplay controls in the Input Map and tell the player which buttons to use.
 - Make the smallest change that delivers the requested behavior. Preserve the participant’s edits and keep generated files in `.godot/` out of hand-written changes.
 - After changing gameplay, run the affected scene or project when Godot is available. Check for script and scene-loading errors, then exercise the changed behavior. Tell the participant what you verified and give them one short playtest, such as “Press F5, dash into an enemy, then press R to restart.” If you could only check loading, say which interaction still needs a player to try it.

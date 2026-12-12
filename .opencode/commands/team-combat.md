@@ -1,0 +1,7 @@
+---
+description: "Orchestrate the combat team: coordinates game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, and qa-tester to design, implement, and validate a combat feature end-to-end."
+---
+
+Use the team-combat skill for this request, following the camp instructions in AGENTS.md.
+
+$ARGUMENTS
