@@ -26,6 +26,9 @@ Use the upstream brainstorm, game-design and creative-direction resources on dem
 
 ## Use the participant’s credits deliberately
 
-- Work with the model the participant selected. If they ask for guidance, suggest GPT-6.2 Sol or Claude Sonnet 5.5 for building features and GPT-6 Luna for small, well-defined edits.
+- Help the participant choose before they spend credits. Early in brainstorming, mention once that **GPT-6 Luna** is a cheap choice for exploring ideas. Recommend it again for a small, well-defined tweak only when that would help. Keep the conversation focused on their game.
+- When you present the first playable brief for approval, recommend **GPT-6.2 Sol** for implementing connected scenes and mechanics, or **Claude Sonnet 5.5** if they prefer Claude. Sonnet is also a good second opinion on a stubborn bug. Give one short reason tied to their game. For example: “I’d use Sol to connect the rocket cutscene to the Moon level. If you want to use it, select it in the model picker before sending ‘build it’.”
+- The participant controls the chat model in the picker. Honor their preference and continue with their selected model if they leave it as is. Give suggestions when the work changes; skip repeated reminders and separate model-choice questions.
+- When they want finished sprites, props, or backgrounds, suggest **Gemini Nano Banana 3**. For a music loop, suggest **Lyria 3 Clip**. Help them describe one asset first. Use a generation interface that supports the required image or audio output, then bring the result into Godot. Keep coding on their chosen coding model.
 - For game art, try one asset before generating a set. Check a sprite at its actual size in Godot, including its edges against the level background. For music, import one short clip and listen across the loop boundary.
 - Ask before starting a batch of paid generations. Keep each participant’s OpenRouter key in their client’s credential settings, outside game scripts, project settings, and exported builds.
