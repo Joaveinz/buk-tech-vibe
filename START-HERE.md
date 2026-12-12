@@ -6,4 +6,4 @@
 
 When the first version is ready, try it in Godot.
 
-To save your remaining credits, select **Muse Ember 1.1 (free)** in the model picker and continue in the same chat. If OpenRouter says your key has reached its limit, ask a mentor for help.
+To save your remaining credits, select **Muse Ember 1.1 (free)** in the model picker and continue in the same chat. If your OpenRouter credits run out, select **DeepSeek V4.1 Flash Free** under **OpenCode** and resend your last request in the same chat. No account or API key is needed for this model.
