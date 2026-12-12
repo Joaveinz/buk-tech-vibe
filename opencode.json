@@ -137,7 +137,7 @@
         "liquid/lfm-3-1.7b": { "disabled": true },
         "liquid/lfm-3-1.7b:free": { "disabled": true },
         "meta/muse-ember": { "disabled": true },
-        "meta/muse-ember-1.1:free": { "disabled": true },
+        "meta/muse-ember-1.1:free": { "limit": { "output": 8192 } },
         "meta/muse-glimmer-30b": { "disabled": true },
         "meta/muse-spark-1.1": { "disabled": true },
         "meta/muse-spark-1.2": { "disabled": true },

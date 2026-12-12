@@ -5,3 +5,5 @@
 3. When the first version sounds right, the guide will suggest a coding model and explain why it fits your game. Select it or keep your favorite, then say **build it**.
 
 When the first version is ready, try it in Godot.
+
+To save your remaining credits, select **Muse Ember 1.1 (free)** in the model picker and continue in the same chat. If OpenRouter says your key has reached its limit, ask a mentor for help.
