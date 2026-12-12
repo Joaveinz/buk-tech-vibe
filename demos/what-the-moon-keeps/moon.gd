@@ -52,6 +52,9 @@ const INK := Color("211811")
 @onready var close_up_desc: Label = $CloseUpPanel/Desc
 @onready var socket_button: Button = $CloseUpPanel/SocketButton
 @onready var close_button: Button = $CloseUpPanel/CloseButton
+@onready var logbook: Panel = $HUD/LogbookPanel
+@onready var logbook_button: Button = $HUD/LogbookButton
+@onready var log_entries: Label = $HUD/LogbookPanel/Entries
 
 var card: int = 0
 var tool_selected: bool = false
@@ -64,6 +67,7 @@ var boy_pos := BOY_START
 var boy_target := BOY_START
 var walking: bool = false
 var close_up_open: bool = false
+var clues: Array[String] = []
 var feedback_text: String = ""
 var title_font := SystemFont.new()
 var body_font: Font = ThemeDB.fallback_font
@@ -103,7 +107,7 @@ func _process(delta: float) -> void:
 
 
 func _update_hover() -> void:
-	if close_up_open:
+	if close_up_open or logbook.visible:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		prompt_label.text = ""
 		return
@@ -133,7 +137,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		card += 1
 		_update_page()
 	elif event.is_action_pressed("interact"):
-		if close_up_open:
+		if close_up_open or logbook.visible:
 			return
 		var mpos := get_local_mouse_position()
 		for k: String in HOTSPOTS:
@@ -151,6 +155,8 @@ func _restart() -> void:
 	inspected_hatch = false
 	close_up_open = false
 	close_up_panel.hide()
+	logbook.hide()
+	clues.clear()
 	boy_pos = BOY_START
 	boy_target = BOY_START
 	boy.position = boy_pos
@@ -170,11 +176,14 @@ func _interact(hotspot: String) -> void:
 				return
 			inspected_hatch = true
 			close_up_open = true
+			logbook.hide()
+			_remember("Power hatch: The missing copper coupling has two ceramic terminals.")
 			_show_close_up()
 		"skid":
 			boy_target = Vector2(200, 530)
 			walking = true
 			feedback_text = "Deep furrow marks trailing off toward the upper ridge. Metal debris sheared off along the path."
+			_remember("Skid marks: The furrows and scattered metal lead toward the upper ridge.")
 		"crater_deep":
 			boy_target = Vector2(650, 460)
 			walking = true
@@ -187,6 +196,7 @@ func _interact(hotspot: String) -> void:
 				crash_site.set("coupling_taken", true)
 				crash_site.queue_redraw()
 				feedback_text = "I spotted a copper glint caught under a boulder edge! The power coupling! It's bent, but the dual ceramic terminals are intact."
+				_remember("Coupling recovered: Bent, but both ceramic terminals are intact.")
 		"crater_near":
 			boy_target = Vector2(750, 520)
 			walking = true
@@ -195,6 +205,7 @@ func _interact(hotspot: String) -> void:
 			boy_target = Vector2(850, 440)
 			walking = true
 			feedback_text = "Rugged boulders along the ridge. A scrap of thermal foil is snagged on the rocks."
+			_remember("Rocky ridge: A scrap of thermal foil is caught on the rocks.")
 		"soil":
 			boy_target = Vector2(480, 560)
 			walking = true
@@ -234,6 +245,20 @@ func _on_socket_pressed() -> void:
 func _on_close_pressed() -> void:
 	close_up_open = false
 	close_up_panel.hide()
+	_update_ui_state()
+
+
+func _remember(clue: String) -> void:
+	if not clues.has(clue):
+		clues.append(clue)
+
+
+func _toggle_logbook() -> void:
+	if card < CARDS.size() or close_up_open:
+		return
+	logbook.visible = not logbook.visible
+	log_entries.text = "\n\n".join(clues) if not clues.is_empty() else "No clues written down yet."
+	_update_ui_state()
 
 
 func _on_tool_toggled(toggled: bool) -> void:
@@ -247,7 +272,11 @@ func _on_tool_toggled(toggled: bool) -> void:
 
 func _update_ui_state() -> void:
 	description_label.text = feedback_text
-	$HUD/ToolButton.button_pressed = tool_selected
+	$HUD/ToolButton.set_pressed_no_signal(tool_selected)
+	$HUD/ToolButton.visible = not repaired
+	$HUD/ToolButton.disabled = close_up_open or logbook.visible
+	logbook_button.disabled = close_up_open
+	logbook_button.text = "Close Logbook" if logbook.visible else "Logbook"
 	$HUD/StatusLabel.text = "Holding: Power Coupling" if found_part else ("Status: Systems Online! (F11 Fullscreen)" if repaired else ("Find the missing coupling" if inspected_hatch else ""))
 	if repaired:
 		$HUD/StatusLabel.add_theme_color_override("font_color", Color("f1dbad"))

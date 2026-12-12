@@ -72,7 +72,7 @@ text = ""
 offset_left = 1080.0
 offset_top = 625.0
 offset_right = 1245.0
-offset_bottom = 685.0
+offset_bottom = 652.0
 theme_override_colors/font_color = Color(0.945098, 0.858824, 0.678431, 1)
 theme_override_font_sizes/font_size = 14
 toggle_mode = true
@@ -83,10 +83,52 @@ visible = false
 offset_left = 1080.0
 offset_top = 625.0
 offset_right = 1245.0
-offset_bottom = 685.0
+offset_bottom = 652.0
 theme_override_colors/font_color = Color(0.945098, 0.858824, 0.678431, 1)
 theme_override_font_sizes/font_size = 14
 text = "Play Again (R)"
+
+[node name="LogbookButton" type="Button" parent="HUD"]
+offset_left = 1080.0
+offset_top = 658.0
+offset_right = 1245.0
+offset_bottom = 685.0
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.678431, 1)
+theme_override_font_sizes/font_size = 14
+text = "Logbook"
+
+[node name="LogbookPanel" type="Panel" parent="HUD"]
+visible = false
+offset_left = 360.0
+offset_top = 164.0
+offset_right = 920.0
+offset_bottom = 530.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="HUD/LogbookPanel"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 536.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.678431, 1)
+theme_override_font_sizes/font_size = 21
+text = "Field Logbook"
+
+[node name="Entries" type="Label" parent="HUD/LogbookPanel"]
+offset_left = 24.0
+offset_top = 68.0
+offset_right = 536.0
+offset_bottom = 302.0
+theme_override_colors/font_color = Color(0.858824, 0.752941, 0.627451, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="HUD/LogbookPanel"]
+offset_left = 424.0
+offset_top = 316.0
+offset_right = 536.0
+offset_bottom = 348.0
+text = "Close"
 
 [node name="CloseUpPanel" type="Panel" parent="."]
 visible = false
@@ -139,5 +181,7 @@ text = "Close"
 
 [connection signal="toggled" from="HUD/ToolButton" to="." method="_on_tool_toggled"]
 [connection signal="pressed" from="HUD/ReplayButton" to="." method="_restart"]
+[connection signal="pressed" from="HUD/LogbookButton" to="." method="_toggle_logbook"]
+[connection signal="pressed" from="HUD/LogbookPanel/CloseButton" to="." method="_toggle_logbook"]
 [connection signal="pressed" from="CloseUpPanel/SocketButton" to="." method="_on_socket_pressed"]
 [connection signal="pressed" from="CloseUpPanel/CloseButton" to="." method="_on_close_pressed"]
