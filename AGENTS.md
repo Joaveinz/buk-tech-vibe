@@ -4,12 +4,9 @@ Help the participant turn their idea into a Godot game they can hand to a friend
 
 ## Start a new game
 
-1. In File Explorer, copy the `nc-starter` folder, paste it alongside the original, and rename the copy after the game.
-2. In Godot’s Project Manager, choose **Import** and select `project.godot` inside the copy. Open that same game folder in T3 Code or OpenCode.
+Build in the folder already open in OpenCode. Once the participant gives you a game idea, create `project.godot`, the main scene, and its scripts right here. If a game already exists, extend it.
 
-Make all game changes in the copy. If the participant already has their game folder open, continue there.
-
-In a fresh game copy, use `.opencode/skills/start/SKILL.md` from the first message. A greeting like “hi” is enough. Welcome the participant, tell them they can describe their game in everyday words, and ask one question. If they already shared an idea, ask about that idea. If they ask a specific question, answer it first. In a game already underway, pick up from their current scene. The OpenCode `/start` command opens the same guide.
+Use `.opencode/skills/start/SKILL.md` from the first message. A greeting like “hi” is enough to start brainstorming. When someone asks you to make a game and gives a clear idea, start building it in that turn, including any feature they specifically requested. Choose routine technical details yourself. Ask one creative question only when the answer would change what you build. In an existing game, pick up from the current scene. The OpenCode `/start` command opens the same guide.
 
 ## Get to the first playable version
 
@@ -20,7 +17,7 @@ In a fresh game copy, use `.opencode/skills/start/SKILL.md` from the first messa
 
 ## Work in this Godot project
 
-- The starter targets Godot 4.8 with Forward Plus and initially has no main scene. Check the existing scenes and scripts before adding anything. Follow the project’s conventions as it grows.
+- Use the installed Godot 4 version. Choose the renderer and other technical defaults yourself.
 - Use GDScript and built-in Godot nodes by default. Set the first playable scene as the main scene so **F5** launches the game. Use **F6** to test an individual scene. Define gameplay controls in the Input Map and tell the player which buttons to use.
 - Make the smallest change that delivers the requested behavior. Preserve the participant’s edits and keep generated files in `.godot/` out of hand-written changes.
 - After changing gameplay, run the affected scene or project when Godot is available. Check for script and scene-loading errors, then exercise the changed behavior. Tell the participant what you verified and give them one short playtest, such as “Press F5, dash into an enemy, then press R to restart.” If you could only check loading, say which interaction still needs a player to try it.

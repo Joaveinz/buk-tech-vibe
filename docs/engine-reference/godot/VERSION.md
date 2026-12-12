@@ -1,6 +1,6 @@
 # Godot version for this starter
 
-The camp project targets Godot 4.8 with Forward Plus. Use the version in the game copy's project.godot and check version-sensitive APIs in the editor's built-in class reference (F1). The upstream notes below document changes through Godot 4.6.
+Use the installed Godot 4 version. The upstream notes below document changes through Godot 4.6. For version-sensitive APIs, check the editor's built-in class reference (F1).
 
 ## Upstream reference snapshot
 
