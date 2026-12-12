@@ -4,6 +4,9 @@
   "providers": {
     "openrouter": {
       "models": {
+        "anthropic/claude-sonnet-5.5": { "limit": { "output": 8192 } },
+        "openai/gpt-6-luna": { "limit": { "output": 8192 } },
+        "openai/gpt-6.2-sol": { "limit": { "output": 8192 } },
         "~anthropic/claude-fable-latest": { "disabled": true },
         "~anthropic/claude-haiku-latest": { "disabled": true },
         "~anthropic/claude-opus-latest": { "disabled": true },
