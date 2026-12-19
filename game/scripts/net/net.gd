@@ -28,8 +28,8 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- starting and stopping
 
-func start_dedicated(port: int, save_path: String, mentor_code: String) -> Error:
-	return _start_server(Mode.DEDICATED, port, save_path, mentor_code)
+func start_dedicated(port: int, save_path: String, mentor_code: String, bind := "*") -> Error:
+	return _start_server(Mode.DEDICATED, port, save_path, mentor_code, bind)
 
 
 func start_host(port: int, save_path: String, mentor_code: String) -> Error:
@@ -41,10 +41,10 @@ func start_host(port: int, save_path: String, mentor_code: String) -> Error:
 	return err
 
 
-func _start_server(new_mode: Mode, port: int, save_path: String, mentor_code: String) -> Error:
+func _start_server(new_mode: Mode, port: int, save_path: String, mentor_code: String, bind := "*") -> Error:
 	stop()
 	var peer := WebSocketMultiplayerPeer.new()
-	var err := peer.create_server(port)
+	var err := peer.create_server(port, bind)
 	if err != OK:
 		return err
 	multiplayer.multiplayer_peer = peer
@@ -58,18 +58,25 @@ func _start_server(new_mode: Mode, port: int, save_path: String, mentor_code: St
 	return OK
 
 
-## Address looks like "192.168.1.20", "192.168.1.20:9080", "ws://host:9080" or "localhost".
+## Address looks like "192.168.1.20", "192.168.1.20:9080", "ws://host:9080", "wss://host" or "localhost".
+## No port means 9080 on desktop. In the browser it means the page's own port (80 or 443).
 func join(address: String) -> Error:
 	stop()
-	var host := address.strip_edges().trim_prefix("ws://")
-	var port := DEFAULT_PORT
+	var host := address.strip_edges()
+	var scheme := "wss" if Web.is_https() else "ws"
+	for s in ["ws", "wss"]:
+		if host.begins_with(s + "://"):
+			scheme = s
+			host = host.trim_prefix(s + "://")
+	var port := (443 if scheme == "wss" else 80) if Web.available() else DEFAULT_PORT
+	host = host.trim_suffix("/")
 	if ":" in host:
 		port = int(host.get_slice(":", 1))
 		host = host.get_slice(":", 0)
 	if host == "":
 		return ERR_INVALID_PARAMETER
 	var peer := WebSocketMultiplayerPeer.new()
-	var err := peer.create_client("ws://%s:%d" % [host, port])
+	var err := peer.create_client("%s://%s:%d" % [scheme, host, port])
 	if err != OK:
 		return err
 	multiplayer.multiplayer_peer = peer

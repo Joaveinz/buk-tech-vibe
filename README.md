@@ -42,6 +42,10 @@ You choose the model in the picker. Keep your OpenRouter key in your client's cr
 - After each playtest, ask yourself what the player should feel, then change one thing.
 - Leave time for someone else to play without coaching.
 
+## Set up your PC with a game
+
+`game/` holds **Ghostbird's Grove**, a multiplayer game (browser or desktop) that walks participants through installing OpenCode, VS Code, Git and Godot. Mentors: see [`game/README.md`](game/README.md).
+
 ## For repo maintainers
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how this starter is put together and how to change it.

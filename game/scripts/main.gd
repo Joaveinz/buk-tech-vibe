@@ -4,6 +4,7 @@ extends Node
 ## Command line (everything after the double dash):
 ##   --host --port 9080 --name Ana                                  host and play at once (like the Host button)
 ##   --server --port 9080 --save path.json --mentor-code word      run a dedicated server
+##            --bind 127.0.0.1                                      (listen on this computer only; tools/serve.py uses it)
 ##   --join host[:port] --name Ana --identity path.json            skip the title screen
 ##   --bot script.json --bot-out result.json                        scripted player (tests, demos)
 ##   --lang nb                                                      pick a language folder
@@ -66,7 +67,7 @@ func _parse_args(list: PackedStringArray) -> Dictionary:
 
 func _run_dedicated() -> void:
 	var port := int(args.get("port", Net.DEFAULT_PORT))
-	var err := Net.start_dedicated(port, args.get("save", "user://progress.json"), args.get("mentor-code", ""))
+	var err := Net.start_dedicated(port, args.get("save", "user://progress.json"), args.get("mentor-code", ""), args.get("bind", "*"))
 	if err != OK:
 		printerr("Cannot start the server on port %d (error %d). Is another server already running?" % [port, err])
 		get_tree().quit(1)

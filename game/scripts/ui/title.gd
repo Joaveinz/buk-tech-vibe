@@ -25,7 +25,22 @@ func _ready() -> void:
 	os_name = ident.data["os"]
 	lang = ident.data["lang"] if ident.data["lang"] in Content.available_languages() else "en"
 	Content.set_language(lang)
+	if Web.available():
+		# In the browser the server is wherever this page came from, and the query can pre-fill things.
+		ident.data["address"] = Web.origin_host()
+		if Web.query("name") != "":
+			ident.data["name"] = Web.query("name").left(GameServer.MAX_NAME)
+		if Web.query("color") != "":
+			color_index = int(Web.query("color")) % 8
+			ident.data["color"] = color_index
+		if Web.query("id").length() >= 16:
+			ident.data["id"] = Web.query("id")   # lets tests and kiosks keep one identity per link
 	_build()
+	if Web.available():
+		host_button.visible = false
+		code_edit.visible = false
+		if Web.query("autojoin") == "1" and name_edit.text != "":
+			_join.call_deferred()
 
 
 func _process(delta: float) -> void:

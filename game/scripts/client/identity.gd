@@ -34,6 +34,8 @@ func _new_id() -> String:
 
 
 static func detect_os() -> String:
+	if Web.available():
+		return Web.user_os()
 	match OS.get_name():
 		"Windows":
 			return "windows"

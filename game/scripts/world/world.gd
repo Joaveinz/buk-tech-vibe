@@ -35,6 +35,7 @@ var _send_timer := 0.0
 var _pending_pickups: Dictionary = {}
 var _area := ""
 var _t := 0.0
+var _web_timer := 0.0
 
 
 func _ready() -> void:
@@ -168,7 +169,24 @@ func _physics_process(delta: float) -> void:
 			me.facing = 1 if dir.x > 0 else -1
 	camera.position = my_pos
 	_update_nearby()
+	_publish_for_tests(delta)
 	queue_redraw()
+
+
+## Browser builds publish a small read-only status object so automated tests can see what happened.
+func _publish_for_tests(delta: float) -> void:
+	if not Web.available():
+		return
+	_web_timer += delta
+	if _web_timer < 0.25:
+		return
+	_web_timer = 0.0
+	var server_pos := Vector2.ZERO
+	if client.remote.has(client.my_id):
+		server_pos = client.remote[client.my_id]["pos"]
+	Web.publish({"id": client.my_id, "x": my_pos.x, "y": my_pos.y, "server_x": server_pos.x, "server_y": server_pos.y,
+		"done": client.done().keys(), "players": client.roster.size(), "area": map.area_at(my_pos),
+		"names": client.roster.values().map(func(e): return e["name"]), "lesson_open": hud.lesson_open()})
 
 
 func _follow_server() -> void:
