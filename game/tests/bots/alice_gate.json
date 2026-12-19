@@ -1,0 +1,15 @@
+[
+ {"do":"join","name":"Alice"},
+ {"do":"say","text":"Hi from Alice"},
+ {"do":"emote","i":1},
+ {"do":"lesson","id":"welcome"},
+ {"do":"lesson","id":"opencode"},
+ {"do":"assert_roster","min":2,"name":"alice sees bob in the roster"},
+ {"do":"walk","to":[27,32],"expect":"reach","name":"alice reaches the fog"},
+ {"do":"walk","to":[36,32],"expect":"reach","name":"alice passes the fog gate she opened"},
+ {"do":"assert_pos","min_x":1100,"name":"alice is past the fog gate"},
+ {"do":"walk","to":[60,32],"timeout":40,"expect":"blocked","name":"alice is stopped by the bridge she has not opened"},
+ {"do":"assert_pos","max_x":1880,"name":"alice stays west of the bridge gate"},
+ {"do":"wait","s":25},
+ {"do":"quit"}
+]

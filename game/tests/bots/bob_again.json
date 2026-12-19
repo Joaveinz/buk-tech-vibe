@@ -1,0 +1,6 @@
+[
+ {"do":"join","name":"Bob"},
+ {"do":"assert_done","lesson":"opencode","value":false,"name":"bob still has not got opencode after the restart"},
+ {"do":"assert_pos","max_x":920,"name":"bob's tampered save position behind the gate is refused"},
+ {"do":"quit"}
+]

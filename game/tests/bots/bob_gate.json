@@ -1,0 +1,20 @@
+[
+ {"do":"join","name":"Bob"},
+ {"do":"walk","to":[27,32],"expect":"reach","name":"bob walks up to the fog"},
+ {"do":"walk","to":[36,32],"timeout":8,"expect":"blocked","name":"bob is stopped by the fog (alice not through yet)"},
+ {"do":"wait","s":30},
+ {"do":"walk","to":[36,32],"timeout":8,"expect":"blocked","name":"bob is still stopped after alice walked through"},
+ {"do":"assert_pos","max_x":920,"name":"bob is west of the fog gate"},
+ {"do":"finish","lesson":"assistant","expect_done":false,"name":"bob cannot finish a lesson whose requirements he lacks"},
+ {"do":"cheat","what":"set_step","lesson":"assistant"},
+ {"do":"cheat","what":"huge_input","x":100,"y":0},
+ {"do":"assert_pos","max_x":920,"name":"bob cannot speed past the gate with a huge input"},
+ {"do":"cheat","what":"far_pickup","kind":"firefly","key":5},
+ {"do":"leave"},
+ {"do":"join","name":"Bob"},
+ {"do":"assert_pos","max_x":920,"name":"bob rejoins on the legal side of the gate"},
+ {"do":"cheat","what":"huge_input","x":100,"y":0},
+ {"do":"assert_pos","max_x":920,"name":"bob is still stopped after rejoining"},
+ {"do":"assert_done","lesson":"welcome","value":false,"name":"bob did not receive alice's lessons"},
+ {"do":"quit"}
+]
