@@ -108,7 +108,8 @@ try {
   await alice.key('rawKeyDown', 'Digit1', '1', 49); await alice.key('keyUp', 'Digit1', '1', 49);
   await walkTo(bob, 27, 33, 8000);
   await alice.shot('web_alice_chat.png'); await bob.shot('web_bob_sees_alice.png');
-  const errors = logs.filter((l) => /error|exception/i.test(l));
+  console.log('ALL CONSOLE:', JSON.stringify(logs.slice(0, 20)));
+  const errors = logs.filter((l) => /error|exception|render target/i.test(l));
   ok(errors.length === 0, 'no console errors in either page', errors.slice(0, 5).join(' | '));
 } catch (e) {
   failed++; console.log('FAIL exception', e.message);

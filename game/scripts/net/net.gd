@@ -64,16 +64,24 @@ func join(address: String) -> Error:
 	stop()
 	var host := address.strip_edges()
 	var scheme := "wss" if Web.is_https() else "ws"
-	for s in ["ws", "wss"]:
-		if host.begins_with(s + "://"):
-			scheme = s
-			host = host.trim_prefix(s + "://")
-	var port := (443 if scheme == "wss" else 80) if Web.available() else DEFAULT_PORT
-	host = host.trim_suffix("/")
+	# Forgive what people paste: http://, https://, ws://, wss:// and a trailing slash.
+	for prefix in ["ws://", "wss://", "http://", "https://"]:
+		if host.begins_with(prefix):
+			if prefix == "wss://" or prefix == "https://":
+				scheme = "wss"
+			elif prefix == "ws://" or prefix == "http://":
+				scheme = "ws"
+			host = host.trim_prefix(prefix)
+	host = host.get_slice("/", 0)
+	# No port typed: desktop uses 9080. In the browser use the port of the page we came from.
+	var port := DEFAULT_PORT
+	if Web.available():
+		var page_host := Web.origin_host()
+		port = int(page_host.get_slice(":", 1)) if ":" in page_host else (443 if scheme == "wss" else 80)
 	if ":" in host:
 		port = int(host.get_slice(":", 1))
 		host = host.get_slice(":", 0)
-	if host == "":
+	if host == "" or port <= 0:
 		return ERR_INVALID_PARAMETER
 	var peer := WebSocketMultiplayerPeer.new()
 	var err := peer.create_client("%s://%s:%d" % [scheme, host, port])

@@ -94,6 +94,7 @@ async def handle(reader, writer, args):
         try:
             back_r, back_w = await asyncio.open_connection("127.0.0.1", args.internal_port)
         except OSError:
+            print("A player tried to join, but the Godot game server is not answering on port %d. Is it still running?" % args.internal_port)
             writer.close()
             return
         back_w.write(head)          # pass the handshake through untouched
