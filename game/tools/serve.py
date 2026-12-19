@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ghostbird's Grove: one command for mentors.
+"""Vibe Grove: one command for mentors.
 
 Starts the game server (Godot, headless) AND serves the web build on ONE port, so players can
 either open  http://<your-address>:9080  in a browser, or join from the desktop game with the
@@ -137,7 +137,7 @@ async def serve_file(method, target, headers, writer, args):
 
 async def main_async(args, godot_proc):
     server = await asyncio.start_server(lambda r, w: handle(r, w, args), "0.0.0.0", args.port)
-    print("\nGhostbird's Grove is running.")
+    print("\nVibe Grove is running.")
     print("  In a browser:  http://localhost:%d" % args.port)
     for a in lan_addresses():
         print("  Others on your Wi-Fi/network:  http://%s:%d   (desktop game: type %s:%d)" % (a, args.port, a, args.port))

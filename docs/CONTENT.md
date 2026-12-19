@@ -1,4 +1,4 @@
-# Editing Ghostbird's Grove content
+# Editing Vibe Grove content
 
 All files are plain JSON in `game/data/`. Structure (ids, rules, answers) is language-free; words live in `game/data/<lang>/`. After editing run `godot --headless --path game res://tests/run_tests.tscn`; it checks that everything agrees.
 

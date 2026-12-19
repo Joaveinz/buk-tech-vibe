@@ -44,7 +44,7 @@ You choose the model in the picker. Keep your OpenRouter key in your client's cr
 
 ## Set up your PC with a game
 
-`game/` holds **Ghostbird's Grove**, a multiplayer game (browser or desktop) that walks participants through installing OpenCode, VS Code, Git and Godot. Mentors: see [`game/README.md`](game/README.md).
+`game/` holds **Vibe Grove**, a multiplayer game (browser or desktop) that walks participants through installing OpenCode, VS Code, Git and Godot. Mentors: see [`game/README.md`](game/README.md).
 
 ## For repo maintainers
 

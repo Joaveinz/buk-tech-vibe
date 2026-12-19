@@ -1,4 +1,4 @@
-# Ghostbird's Grove
+# Vibe Grove
 
 A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: OpenCode, VS Code, Git, the project folder, Godot, credits and models, and starting their own game. Walk a 2D world together, talk to animals, finish small challenges, and open gates that only open for the player who did the lesson.
 

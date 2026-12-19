@@ -1,4 +1,4 @@
-# Decisions (Ghostbird's Grove)
+# Decisions (Vibe Grove)
 
 Made autonomously during the build. Reverse any of them if they do not suit.
 

@@ -74,7 +74,7 @@ func _run_dedicated() -> void:
 		printerr("Cannot start the server on port %d (error %d). Is another server already running?" % [port, err])
 		get_tree().quit(1)
 		return
-	print("Ghostbird's Grove server is running on port %d" % port)
+	print("Vibe Grove server is running on port %d" % port)
 	for a in Net.local_addresses():
 		print("  Players on this network can join with: %s:%d" % [a, port])
 	print("  Progress file: %s" % ProjectSettings.globalize_path(args.get("save", "user://progress.json")))
