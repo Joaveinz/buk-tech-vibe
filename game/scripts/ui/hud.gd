@@ -313,7 +313,9 @@ func _toast_new_parts() -> void:
 				if _parts_ready:
 					var text: String = Content.lesson_text(lid).get("challenge", {}).get("parts", {}).get(pid, {}).get("text", "")
 					if text != "":
-						toast(text, UiKit.ACCENT)
+						# Parts can be found in any order, so the count comes from the game, not the text.
+						var total: int = Content.lessons[lid]["challenge"]["parts"].size()
+						toast("%s (%d/%d)" % [text, client.state["parts"][lid].size(), total], UiKit.ACCENT)
 	_parts_ready = true
 
 

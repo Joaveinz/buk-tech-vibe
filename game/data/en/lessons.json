@@ -15,15 +15,15 @@
       "parts": {
         "spark1": {
           "label": "Nest spark",
-          "text": "Spark caught! Two more."
+          "text": "Spark caught!"
         },
         "spark2": {
           "label": "Nest spark",
-          "text": "Nice. One more."
+          "text": "Spark caught!"
         },
         "spark3": {
           "label": "Nest spark",
-          "text": "All three sparks!"
+          "text": "Spark caught!"
         }
       }
     },
