@@ -84,6 +84,9 @@ func _run() -> void:
 				for e in Net.client.roster.values():
 					count += 1
 				_check(step.get("name", "roster"), count >= int(step["min"]), "players seen=%d" % count)
+			"world":
+				main.show_world()
+				await get_tree().create_timer(0.5).timeout
 			"shot":
 				await get_tree().create_timer(0.3).timeout
 				if main.current != null and main.current.has_method("save_screenshot"):

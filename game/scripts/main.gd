@@ -2,6 +2,7 @@ extends Node
 ## Start-up. Reads the command line, then shows the title screen, runs a dedicated server,
 ## or (for tests) starts a scripted bot player.
 ## Command line (everything after the double dash):
+##   --host --port 9080 --name Ana                                  host and play at once (like the Host button)
 ##   --server --port 9080 --save path.json --mentor-code word      run a dedicated server
 ##   --join host[:port] --name Ana --identity path.json            skip the title screen
 ##   --bot script.json --bot-out result.json                        scripted player (tests, demos)
@@ -22,13 +23,27 @@ func _ready() -> void:
 		_run_dedicated()
 		return
 	identity = Identity.new(args.get("identity", Identity.DEFAULT_PATH))
+	if args.has("host"):
+		_auto_host()
+		return
 	if args.has("bot"):
 		var bot: Node = preload("res://scripts/client/bot.gd").new()
 		bot.name = "Bot"
 		bot.setup(self, args)
 		add_child(bot)
 		return
+	if args.has("gallery"):
+		_swap(preload("res://scripts/ui/gallery.gd").new())
+		await get_tree().create_timer(1.0).timeout
+		current.save_screenshot(args["gallery"])
+		get_tree().quit()
+		return
 	show_title()
+	if args.has("shot"):
+		# Debug helper: save a picture of the title screen and quit.  --shot file.png
+		await get_tree().create_timer(float(args.get("shot-delay", 1.5))).timeout
+		current.save_screenshot(args["shot"])
+		get_tree().quit()
 
 
 func _parse_args(list: PackedStringArray) -> Dictionary:
@@ -62,18 +77,29 @@ func _run_dedicated() -> void:
 	print("  Progress file: %s" % ProjectSettings.globalize_path(args.get("save", "user://progress.json")))
 
 
+## Debug/test helper: host from the command line and play (the same as the Host button).
+func _auto_host() -> void:
+	var d: Dictionary = identity.data
+	var err := Net.start_host(int(args.get("port", Net.DEFAULT_PORT)), args.get("save", "user://progress.json"), args.get("mentor-code", ""))
+	if err != OK:
+		printerr("Cannot host (error %d)" % err)
+		get_tree().quit(1)
+		return
+	Net.client.welcomed.connect(show_world, CONNECT_ONE_SHOT)
+	Net.send_join(d["id"], args.get("name", d["name"] if d["name"] != "" else "Host"), int(d["color"]), d["os"], args.get("mentor-code", ""))
+
+
 func show_title() -> void:
 	_swap(preload("res://scripts/ui/title.gd").new())
-	current.main = self
 
 
 func show_world() -> void:
 	_swap(preload("res://scripts/world/world.gd").new())
-	current.main = self
 
 
 func _swap(node: Node) -> void:
 	if current != null:
 		current.queue_free()
+	node.set("main", self)   # set before it enters the tree so its _ready can use it
 	current = node
 	add_child(node)
