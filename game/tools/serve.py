@@ -104,8 +104,29 @@ async def handle(reader, writer, args):
     await serve_file(method, target, headers, writer, args)
 
 
+CHECK_PAGE = b"""<!doctype html><meta charset=utf-8><title>Vibe Grove check</title>
+<body style="font:16px sans-serif;max-width:40em;margin:2em auto"><h2>Vibe Grove connection check</h2><pre id=o></pre>
+<script>
+const o=document.getElementById('o'), log=t=>o.textContent+=t+'\\n';
+log('Page address: '+location.href);
+log('Browser: '+navigator.userAgent);
+const url=(location.protocol=='https:'?'wss://':'ws://')+location.host+'/';
+log('Opening '+url+' ...');
+const ws=new WebSocket(url);
+const t=setTimeout(()=>log('No answer after 8 seconds.'),8000);
+ws.onopen=()=>{clearTimeout(t);log('OK: the WebSocket connected. The server side works. If the game still fails, a browser extension or the game build is at fault.');ws.close()};
+ws.onerror=()=>log('ERROR: the WebSocket could not connect.');
+ws.onclose=e=>log('Closed: code '+e.code+(e.reason?' reason '+e.reason:''));
+</script>"""
+
+
 async def serve_file(method, target, headers, writer, args):
     path = target.split("?", 1)[0].split("#", 1)[0]
+    if path == "/check":
+        writer.write(b"HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % len(CHECK_PAGE) + CHECK_PAGE)
+        await writer.drain()
+        writer.close()
+        return
     rel = os.path.normpath(path.lstrip("/")) or "index.html"
     if rel in (".", ""):
         rel = "index.html"
@@ -142,6 +163,7 @@ async def main_async(args, godot_proc):
     print("  In a browser:  http://localhost:%d" % args.port)
     for a in lan_addresses():
         print("  Others on your Wi-Fi/network:  http://%s:%d   (desktop game: type %s:%d)" % (a, args.port, a, args.port))
+    print("  Trouble connecting? Open  http://<address>:%d/check  in the browser for a test page." % args.port)
     print("  Press Ctrl+C to stop.\n")
     async with server:
         while True:
