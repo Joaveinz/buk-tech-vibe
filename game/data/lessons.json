@@ -1,0 +1,87 @@
+{
+  "lessons": [
+    {
+      "id": "welcome", "main": true, "requires": [], "at": "ghostbird_nest", "steps": 0, "hat": "feather",
+      "challenge": { "type": "collect", "parts": [
+        { "id": "spark1", "at": [8, 28] }, { "id": "spark2", "at": [22, 36] }, { "id": "spark3", "at": [12, 38] } ] }
+    },
+    {
+      "id": "opencode", "main": true, "requires": ["welcome"], "at": "ember_nest", "steps": 5, "hat": "lantern",
+      "glossary": ["opencode", "model", "free_model", "model_picker"],
+      "challenge": { "type": "quiz", "questions": [ { "answer": 1 }, { "answer": 0 } ] }
+    },
+    {
+      "id": "assistant", "main": true, "requires": ["opencode"], "at": "hazel", "steps": 4, "hat": "headset",
+      "glossary": ["permission", "terminal"],
+      "challenge": { "type": "quiz", "questions": [ { "answer": 2 }, { "answer": 1 }, { "answer": 0 } ] }
+    },
+    {
+      "id": "vscode", "main": true, "requires": ["assistant"], "at": "otto", "steps": 4, "hat": "goggles",
+      "glossary": ["vscode", "folder"],
+      "challenge": { "type": "order", "count": 4 }
+    },
+    {
+      "id": "git", "main": true, "requires": ["vscode"], "at": "beau", "steps": 3, "hat": "hardhat",
+      "glossary": ["git", "terminal"],
+      "challenge": { "type": "terminal", "commands": [ { "accept": ["^git\\s+(--version|-v)$"], "sample": "git --version" } ] }
+    },
+    {
+      "id": "clone", "main": true, "requires": ["git"], "at": "clover", "steps": 4, "hat": "flower",
+      "glossary": ["clone", "repository", "terminal"],
+      "challenge": { "type": "terminal", "commands": [
+        { "accept": ["^git\\s+clone\\s+https://github\\.com/Joaveinz/buk-tech-vibe(\\.git)?/?$"], "sample": "git clone https://github.com/Joaveinz/buk-tech-vibe.git" } ] }
+    },
+    {
+      "id": "openfolder", "main": true, "requires": ["clone"], "at": "molly", "steps": 4, "hat": "wizard",
+      "glossary": ["folder", "agents_md"],
+      "challenge": { "type": "collect", "parts": [
+        { "id": "agents", "at": [87, 34] }, { "id": "config", "at": [95, 41] }, { "id": "docs", "at": [86, 43] } ] }
+    },
+    {
+      "id": "godot", "main": true, "requires": ["openfolder"], "at": "gus", "steps": 4, "hat": "antlers",
+      "glossary": ["godot", "version", "project_godot"],
+      "challenge": { "type": "quiz", "questions": [ { "answer": 1 }, { "answer": 2 } ] }
+    },
+    {
+      "id": "credits", "main": true, "requires": ["godot"], "at": "mags", "steps": 3, "hat": "crown",
+      "glossary": ["openrouter", "api_key", "free_model"],
+      "challenge": { "type": "collect", "parts": [
+        { "id": "free", "at": [31, 55] }, { "id": "key", "at": [42, 56] }, { "id": "switch", "at": [34, 66] } ] }
+    },
+    {
+      "id": "start", "main": true, "requires": ["credits"], "at": "dara", "steps": 4, "hat": "halo",
+      "glossary": ["agents_md", "f5"],
+      "challenge": { "type": "order", "count": 6 }
+    },
+    {
+      "id": "finale", "main": true, "requires": ["start"], "at": "ghostbird_launch", "steps": 0, "hat": "star",
+      "challenge": { "type": "none" }
+    },
+    {
+      "id": "requests", "main": false, "requires": ["start"], "at": "polly", "steps": 3,
+      "challenge": { "type": "quiz", "questions": [ { "answer": 2 }, { "answer": 0 } ] }
+    },
+    {
+      "id": "playtest", "main": false, "requires": ["start"], "at": "tilly", "steps": 3,
+      "challenge": { "type": "quiz", "questions": [ { "answer": 1 }, { "answer": 2 } ] }
+    },
+    {
+      "id": "commits", "main": false, "requires": ["start"], "at": "nuts", "steps": 3, "glossary": ["commit"],
+      "challenge": { "type": "terminal", "commands": [
+        { "accept": ["^git\\s+add\\s+(\\.|-A|--all)$"], "sample": "git add ." },
+        { "accept": ["^git\\s+commit\\s+-m\\s+\\S.*$"], "sample": "git commit -m \"my first save\"" } ] }
+    },
+    {
+      "id": "bugs", "main": false, "requires": ["start"], "at": "dot", "steps": 3, "glossary": ["bug"],
+      "challenge": { "type": "order", "count": 4 }
+    },
+    {
+      "id": "artmusic", "main": false, "requires": ["start"], "at": "ribbit", "steps": 3,
+      "challenge": { "type": "quiz", "questions": [ { "answer": 1 }, { "answer": 1 } ] }
+    },
+    {
+      "id": "share", "main": false, "requires": ["start"], "at": "dove", "steps": 3,
+      "challenge": { "type": "quiz", "questions": [ { "answer": 0 }, { "answer": 2 } ] }
+    }
+  ]
+}

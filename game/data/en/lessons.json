@@ -1,0 +1,563 @@
+{
+  "welcome": {
+    "title": "Welcome to the Grove",
+    "tagline": "Meet Ghostbird and catch three nest sparks.",
+    "story": [
+      "Hoo! A new traveller. Welcome to the Grove.",
+      "I am Ghostbird. Tonight you will learn to set up your computer. Then you can build your own game with an AI helper.",
+      "Walk with W A S D or the arrow keys. Press E near an animal to talk.",
+      "First, please catch the three nest sparks glowing in this clearing. Walk into them."
+    ],
+    "explain": [],
+    "steps": [],
+    "challenge": {
+      "intro": "Catch the three nest sparks. Walk into them.",
+      "parts": {
+        "spark1": { "label": "Nest spark", "text": "Spark caught! Two more." },
+        "spark2": { "label": "Nest spark", "text": "Nice. One more." },
+        "spark3": { "label": "Nest spark", "text": "All three sparks!" }
+      }
+    },
+    "hints": ["Walk into the glowing sparks in the clearing. Look at the minimap in the corner."],
+    "done": "Well done! Now find Ember the Fox, east of here. She makes lanterns. Be careful: the fog starts just past her.",
+    "reward": { "name": "Nest feather", "desc": "A feather from Ghostbird's nest." }
+  },
+
+  "opencode": {
+    "title": "Light the Lantern: OpenCode",
+    "tagline": "Install OpenCode, open it and say your first message.",
+    "story": [
+      "Psst! Over here! I am Ember. I make lanterns, but mine is special.",
+      "It is called OpenCode. It is an AI helper that lives on your computer. You type what you need and it answers, explains and even writes code.",
+      "With it lit, the fog will let you through. And every later lesson gets easier, because you can ask it for help.",
+      "Do the steps on your own computer. Tick each one when it is done. A mentor can help if something is stuck."
+    ],
+    "explain": [
+      "OpenCode is an app. It is where you talk to the AI.",
+      "A model is the AI brain that thinks up the answers. The app is the window you use to talk to it.",
+      "The model picker lets you choose which brain to use. For now we use a free one, so you need no account, key or credit card."
+    ],
+    "steps": [
+      { "text": { "all": "Open your web browser and go to opencode.ai. Find the download for the desktop app. This is the easiest option." } },
+      { "text": {
+        "windows": "Windows: download the Windows (x64) version and run it. Most PCs are x64. Only choose ARM64 if you know your PC has an ARM chip.",
+        "macos": "Mac: download the version for your chip. Click the Apple menu, then About This Mac. If it says Apple M1, M2 or similar, pick Apple Silicon. If it says Intel, pick Intel. Open the file and follow what appears. If it shows the app next to an Applications folder, drag the app into Applications.",
+        "linux": "Linux: download the .deb (Debian, Ubuntu, Mint) or .rpm (Fedora) or the AppImage. Open it with your software installer, or ask a mentor. Prefer a terminal? The docs say: curl -fsSL https://opencode.ai/v2/install | bash"
+      } },
+      { "text": { "all": "Open OpenCode. If it asks you to sign in or connect an account, ask a mentor. You should not need one for the free model." } },
+      { "text": { "all": "Find the model picker near the message box. Choose DeepSeek V4.1 Flash Free, listed under OpenCode. If you cannot see it yet, it appears after you open the starter folder in a later lesson. Tell a mentor and carry on." } },
+      { "text": { "all": "Type a first message, for example: Hi! What can you do? Press Enter and read the answer." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "What is a model?", "options": ["The app window where you type", "The AI brain that makes up the answers", "A kind of Godot game"] },
+        { "q": "Which free model do we start with?", "options": ["DeepSeek V4.1 Flash Free", "A model that needs a credit card", "No model. OpenCode works alone."] }
+      ],
+      "right": "Correct!",
+      "wrong": "Not quite. Think again. You can read the explanation above."
+    },
+    "hints": [
+      "The model picker is next to the box where you type your message.",
+      "Look for DeepSeek V4.1 Flash Free under the name OpenCode.",
+      "If the free model is missing, do not panic. Ask a mentor and go on to the next step."
+    ],
+    "done": "The lantern glows! Take it. The fog will let you through. Follow the path east into Lantern Woods and find Hazel.",
+    "reward": { "name": "Lantern", "desc": "Lights the way through fog." }
+  },
+
+  "assistant": {
+    "title": "Ask for Help: use the assistant",
+    "tagline": "Learn to ask OpenCode for help and to read before you say yes.",
+    "story": [
+      "Oh! A lantern. And you did not drop it. Hello. I am Hazel.",
+      "The plank for the bridge is easy to make. But only if you can ask me for it politely and clearly.",
+      "Now that is the most useful skill here. Your new helper can explain things and do things on your computer. You decide what it does.",
+      "Try asking it the questions in the steps. Remember: read first, then say yes or no."
+    ],
+    "explain": [
+      "You can ask OpenCode things like: How do I install Git on my computer? It explains, step by step, for your operating system.",
+      "Sometimes it wants to run a command or change a file. It asks permission first. Read what it wants. If you understand it and it makes sense, say yes. If you are unsure, say no and ask what it means.",
+      "Saying no is always fine. Nothing breaks if you say no. A mentor can double-check anything you are unsure about."
+    ],
+    "steps": [
+      { "text": { "all": "In OpenCode, type: How do I install Git on my computer? Read the answer. Notice that it names your operating system." } },
+      { "text": { "all": "Ask a follow-up question in your own words, for example: What does Git do? Explain it to a 12-year-old." } },
+      { "text": { "all": "If OpenCode asks for permission to do something (like run a command), read it first. Then choose yes only if it makes sense. If it does not, choose no and ask why." } },
+      { "text": { "all": "Try asking: What does this mean? about something you do not understand. It is okay to ask the same thing twice." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "OpenCode asks to run a command you do not understand. What do you do?", "options": ["Say yes quickly to save time", "Ignore it", "Read it, ask what it does, then decide yes or no"] },
+        { "q": "Who makes the final decision?", "options": ["The AI", "You do. Ask a mentor if unsure.", "Whoever types fastest"] },
+        { "q": "Is it okay to say no to a permission request?", "options": ["Yes, always", "No, it will break the computer", "Only on Tuesdays"] }
+      ],
+      "right": "Correct!",
+      "wrong": "Hmm, not that one. Think about who is in charge."
+    },
+    "hints": [
+      "Type your question into OpenCode like you would text a friend.",
+      "A permission request is a pop-up or message in OpenCode asking Allow or Deny.",
+      "If you are not sure, say no and ask a mentor."
+    ],
+    "done": "Here is your plank! It fits the bridge. Ask clearly and read the answer. Go on across the river.",
+    "reward": { "name": "Helper plank", "desc": "A plank made by asking well." }
+  },
+
+  "vscode": {
+    "title": "Read the Runes: VS Code",
+    "tagline": "Install VS Code so you can look at and edit project files.",
+    "story": [
+      "Splash! Careful, you are dripping on my workbench. I am Otto.",
+      "That door is covered in runes. In the real world, these are the files in your project. You need a good editor to read them.",
+      "Mine is called Visual Studio Code, or VS Code. It is free. Let me help you get your own."
+    ],
+    "explain": [
+      "VS Code is a text editor made for code. It shows folders on the left and files on the right.",
+      "You will use it to look at what the AI wrote and to change small things yourself.",
+      "A folder is a place on your computer that holds files."
+    ],
+    "steps": [
+      { "text": { "all": "Open your web browser and search for: Visual Studio Code download. Pick the official site, code.visualstudio.com." } },
+      { "text": {
+        "windows": "Windows: download the Windows installer and run it. If there are options, the defaults are fine. Then open VS Code from the Start menu.",
+        "macos": "Mac: download the Mac version (the page offers Universal, Intel and Apple silicon). Open the .dmg file, drag Visual Studio Code into Applications, then open it from there.",
+        "linux": "Linux: on Debian or Ubuntu, download the .deb file from code.visualstudio.com and install it. Or, if your system has snap, run: sudo snap install --classic code. Other systems: ask a mentor or OpenCode."
+      } },
+      { "text": { "all": "Open VS Code. Look around: the left bar shows files, the big area shows the file you open." } },
+      { "text": { "all": "Choose File, then Open Folder, and pick any folder, for example your Documents folder. Click a file to look at it." } }
+    ],
+    "challenge": {
+      "intro": "Put these steps in the right order. Tap them one by one from first to last.",
+      "items": [
+        "Download VS Code from code.visualstudio.com",
+        "Install it and open it",
+        "Choose File, then Open Folder",
+        "Click a file in the left bar to read it"
+      ],
+      "right": "That is the right order!",
+      "wrong": "Not quite in order yet. Try again."
+    },
+    "hints": [
+      "The official website is code.visualstudio.com.",
+      "If you cannot find Open Folder, look in the File menu at the top left."
+    ],
+    "done": "Now the runes read: Welcome, reader. Take my spyglass and go through the door.",
+    "reward": { "name": "Spyglass", "desc": "Reads any rune, file or folder." }
+  },
+
+  "git": {
+    "title": "Build the Dam: install Git",
+    "tagline": "Install Git, a tool that keeps a perfect history of your files.",
+    "story": [
+      "Hup! Hello. I am Beau. I built this dam. And every plank I ever placed is written down, so I can undo any mistake.",
+      "That is what Git does for code. It remembers every version of your files. It also helps you copy a project from the internet.",
+      "Clover lives beyond the dam. She copies projects, and copying needs Git. So Git comes first."
+    ],
+    "explain": [
+      "Git is a program that tracks changes to files. It also copies projects from the internet.",
+      "You use Git from a terminal. A terminal is a window where you type commands.",
+      "Tip: ask OpenCode. Type: How do I install Git on my computer?"
+    ],
+    "steps": [
+      { "text": {
+        "windows": "Windows: go to git-scm.com, choose Windows and download the installer (Git for Windows). Run it. The defaults are fine. You can also ask OpenCode to guide you.",
+        "macos": "Mac: open the Terminal app (press Cmd+Space, type Terminal). Type: git --version. If Git is missing, your Mac offers to install it, or type: xcode-select --install. Git's website also lists Homebrew (brew install git).",
+        "linux": "Linux: open a terminal. On Debian or Ubuntu: sudo apt install git. On Fedora: sudo dnf install git. On Arch: sudo pacman -S git. Ask OpenCode if you use something else."
+      } },
+      { "text": {
+        "windows": "Windows: open Git Bash or PowerShell from the Start menu. Type: git --version and press Enter.",
+        "macos": "Mac: in the Terminal, type: git --version and press Enter.",
+        "linux": "Linux: in the terminal, type: git --version and press Enter."
+      } },
+      { "text": { "all": "You should see something like git version 2.56.1 (your number can differ). If you see an error, ask OpenCode or a mentor. Do not worry, this is normal." } }
+    ],
+    "challenge": {
+      "intro": "Try the command on Beau's practice terminal. Type it and press Enter.",
+      "lines": [
+        { "output": "git version 2.56.1", "hint": "Type: git --version" }
+      ],
+      "right": "Git answers! It is installed (in the game, at least).",
+      "wrong": "That command is not what Beau wants."
+    },
+    "hints": [
+      "Open a terminal and type: git --version",
+      "On Windows, look for Git Bash in the Start menu after installing.",
+      "Ask OpenCode: How do I install Git on my computer?"
+    ],
+    "done": "Slap! The dam opens. Clover waits on the other side. Mind the creek!",
+    "reward": { "name": "Builder's hard hat", "desc": "A hard hat. Safe for dams." }
+  },
+
+  "clone": {
+    "title": "Copy the Key: clone the project",
+    "tagline": "Get a copy of the starter project on your computer.",
+    "story": [
+      "Eek! Oh, hello. I am Clover. Careful with the carrots.",
+      "I love copies. If I lose a carrot, I have a spare. Copying a whole project is called cloning.",
+      "The starter project for your game lives on the internet. You make a copy on your computer with Git. That copy is also the key to the gate behind me.",
+      "Can you do it? Here is how."
+    ],
+    "explain": [
+      "To clone is to copy a project from the internet to your computer, with all its history.",
+      "A repository (or repo) is a project folder that Git keeps track of.",
+      "If clone does not work, there is a plan B: on the project page, choose Code, then Download ZIP and unpack it."
+    ],
+    "steps": [
+      { "text": { "all": "Choose where the project goes. For example open your Documents folder." } },
+      { "text": {
+        "windows": "Windows: open Git Bash or PowerShell in that folder. In File Explorer you can right-click and choose Open Git Bash here.",
+        "macos": "Mac: open the Terminal app and type: cd ~/Documents",
+        "linux": "Linux: open a terminal and type: cd ~/Documents"
+      } },
+      { "text": { "all": "Type: git clone https://github.com/Joaveinz/buk-tech-vibe.git and press Enter. Wait until it finishes." } },
+      { "text": { "all": "Plan B if that fails: open github.com/Joaveinz/buk-tech-vibe in your browser, choose Code, then Download ZIP, and unpack it. The folder with AGENTS.md inside is the right one." } }
+    ],
+    "challenge": {
+      "intro": "Try it on Clover's practice terminal. Type the clone command and press Enter.",
+      "lines": [
+        { "output": "Cloning into 'buk-tech-vibe'...\nremote: Enumerating objects... done.\nReceiving objects: 100%. Done.", "hint": "Type: git clone https://github.com/Joaveinz/buk-tech-vibe.git" }
+      ],
+      "right": "Cloned! You have a copy of the project.",
+      "wrong": "Clover tilts her head. That is not the clone command."
+    },
+    "hints": [
+      "The command starts with: git clone",
+      "The address is https://github.com/Joaveinz/buk-tech-vibe.git",
+      "If clone fails, use Download ZIP from the project page, then unpack it."
+    ],
+    "done": "Click! The key turns and the gate swings open. A good copy opens any gate.",
+    "reward": { "name": "Cloned key", "desc": "A copy of the project that fits the lock." }
+  },
+
+  "openfolder": {
+    "title": "Dig in the Right Place: open the folder",
+    "tagline": "Open the project folder in VS Code and in OpenCode.",
+    "story": [
+      "Hm? Who is there? I cannot see well. Oh, a traveller. I am Molly.",
+      "Before I dig, I always check which folder I am in. Dig in the wrong place and you find nothing.",
+      "OpenCode works the same way. It only sees the folder you open. It reads AGENTS.md in that folder to learn the rules of this camp.",
+      "Open the wrong folder and the AI does not know the plan. Let me help you find the right one."
+    ],
+    "explain": [
+      "The right folder is the one with AGENTS.md directly inside it. Look for AGENTS.md, opencode.json and docs.",
+      "Do not open a folder above or below it. One folder too high is a common mistake.",
+      "AGENTS.md is a file with instructions for the AI helper."
+    ],
+    "steps": [
+      { "text": { "all": "In VS Code, choose File, then Open Folder. Pick the folder that contains AGENTS.md (the project you cloned or unpacked)." } },
+      { "text": { "all": "Check the left bar in VS Code. You should see AGENTS.md, opencode.json, README.md and a docs folder, right at the top." } },
+      { "text": { "all": "In OpenCode, open the same folder (look for Open project or Open folder). Check that the folder name is the same as in VS Code." } },
+      { "text": { "all": "Check the model picker again. DeepSeek V4.1 Flash Free should be listed under OpenCode. Ask a mentor if it is missing." } }
+    ],
+    "challenge": {
+      "intro": "Find the three signs of the right folder. Walk into each scroll.",
+      "parts": {
+        "agents": { "label": "AGENTS.md", "text": "AGENTS.md: the rule book for the AI. It must be directly in your folder." },
+        "config": { "label": "opencode.json", "text": "opencode.json: sets up the models you can pick." },
+        "docs": { "label": "docs folder", "text": "docs: a folder with background reading." }
+      }
+    },
+    "hints": [
+      "Look for the file AGENTS.md. Its folder is the one to open.",
+      "In VS Code and OpenCode the folder name should match.",
+      "If the model picker is missing the free model, you may have the wrong folder open."
+    ],
+    "done": "That's it! Right folder, right tunnel. I dug a shortcut around the boulder for you.",
+    "reward": { "name": "Mole's map", "desc": "Shows which folder is the right one." }
+  },
+
+  "godot": {
+    "title": "Climb Mount Godot: install Godot",
+    "tagline": "Install the Godot 4 game engine and learn its version number.",
+    "story": [
+      "Baa-ha! Welcome to my peak. I am Gus. Mind the edge.",
+      "This is Godot, the engine your game will run in. It is free and open source. It needs no installer: you unpack it and start it.",
+      "Your project will say which Godot version it needs, so remember yours. And do not worry that the project file does not exist yet. The AI makes it later."
+    ],
+    "explain": [
+      "Godot is a free game engine. It is where your game runs when you press F5.",
+      "The version looks like 4.8. Only the first two numbers matter.",
+      "project.godot is the file that makes a folder a Godot project. OpenCode creates it for you later."
+    ],
+    "steps": [
+      { "text": { "all": "Open godotengine.org and click Download. Choose Godot 4 (the standard version, not the .NET one)." } },
+      { "text": {
+        "windows": "Windows: download, unpack the ZIP and double-click the Godot program. No installer is needed.",
+        "macos": "Mac: download Godot, unpack it, and open the Godot app. If macOS asks, confirm you want to open it. Moving it into Applications is optional.",
+        "linux": "Linux: download the Linux version, unpack it, and run the Godot file. You may need to mark it as executable first. Ask a mentor or OpenCode."
+      } },
+      { "text": { "all": "Find the version number. It is shown in the window title or the Project Manager. Write it down. Example: 4.8." } },
+      { "text": { "all": "Later, when OpenCode has made your game, choose Import in Godot and pick the project.godot file in your folder. Then press F5 to play. You do not need to do this yet." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "Which Godot do we download?", "options": ["Godot 2", "Godot 4 (standard)", "Any old version"] },
+        { "q": "What is the file that makes a folder a Godot project?", "options": ["AGENTS.md", "README.md", "project.godot"] }
+      ],
+      "right": "Spot on!",
+      "wrong": "Nope. The answer is in my story."
+    },
+    "hints": [
+      "Download Godot from godotengine.org. Pick Godot 4, not the .NET one.",
+      "The version number is in the title bar of the editor or in the Project Manager.",
+      "Godot needs no installer. Unpack it and run it."
+    ],
+    "done": "The lift hums! Down the cliff and on to the market.",
+    "reward": { "name": "Goat horns", "desc": "A sturdy helmet with horns." }
+  },
+
+  "credits": {
+    "title": "Mind your Coins: credits and models",
+    "tagline": "Free model first. Paid models cost money. Keep your key private.",
+    "story": [
+      "Caw! Shiny! Welcome. I am Mags.",
+      "Everything has a price. Your free model costs nothing, so start with it. Paid models cost credits, which come from OpenRouter, using a key.",
+      "That key is like a house key. Never paste it in a file, a chat or a game. Only your OpenCode credential settings.",
+      "Collect the three coins around the market. Each one carries a rule."
+    ],
+    "explain": [
+      "Chats start on DeepSeek V4.1 Flash Free under OpenCode. It is free and needs no key.",
+      "Paid models sit under OpenRouter. Examples: GPT-6.2 Sol (building connected scenes), Claude Sonnet 5.5 (a good second opinion) and GPT-6 Luna (cheap, small tweaks).",
+      "If a stubborn bug appears, or the free model struggles, switch models in the picker and carry on in the same chat."
+    ],
+    "steps": [
+      { "text": { "all": "Open the model picker in OpenCode. Find the two groups: OpenCode (free) and OpenRouter (paid, needs a key)." } },
+      { "text": { "all": "If a mentor gives you an OpenRouter key, put it in OpenCode's credential or connection settings, never in a game file, never in chat. If you have no key, that is fine." } },
+      { "text": { "all": "Try switching the model and back to DeepSeek V4.1 Flash Free in the same chat. Do not spend credits unless you want to." } }
+    ],
+    "challenge": {
+      "intro": "Collect the three coins in the market. Each one holds a rule.",
+      "parts": {
+        "free": { "label": "Coin: free first", "text": "Start every chat on the free model: DeepSeek V4.1 Flash Free, under OpenCode." },
+        "key": { "label": "Coin: private key", "text": "Your OpenRouter key goes only in OpenCode's credential settings. Never in a file or in chat." },
+        "switch": { "label": "Coin: switch smart", "text": "Switch to a paid model when the free one struggles. Pick it in the model picker and carry on in the same chat." }
+      }
+    },
+    "hints": [
+      "Free model: DeepSeek V4.1 Flash Free under OpenCode.",
+      "Never paste your OpenRouter key into chat or a file.",
+      "You can switch models any time in the same chat."
+    ],
+    "done": "Clink! Smart traveller. The gate to the Launch Field is open.",
+    "reward": { "name": "Magpie crown", "desc": "A crown of shiny things." }
+  },
+
+  "start": {
+    "title": "Ready for Launch: start your game",
+    "tagline": "Say Hi, describe your idea, build it, press F5.",
+    "story": [
+      "Welcome to the Launch Field! I am Dara. I have seen hundreds of first games begin right here.",
+      "It is simple. Open your folder in OpenCode and say Hi. The guide asks you one question at a time.",
+      "When the plan sounds right, the guide shows a short summary. You say build it. Then you press F5 in Godot and play.",
+      "Then you say what felt fun, and the game gets better."
+    ],
+    "explain": [
+      "You are the game designer. The guide helps you build, but your ideas decide what is fun.",
+      "Keep the first version small: one loop, clear controls, a way to try again.",
+      "After the first run, tell the guide what felt fun or awkward."
+    ],
+    "steps": [
+      { "text": { "all": "Open the folder that contains AGENTS.md in OpenCode. Start a new chat." } },
+      { "text": { "all": "Say Hi, or describe your game idea. The guide asks one question at a time. Answer in your own words." } },
+      { "text": { "all": "When the guide summarises the first version, read it. If you like it, say: build it. If not, say what to change." } },
+      { "text": { "all": "In Godot, import the project.godot that appeared in your folder, then press F5 to play. Press F6 to test a single scene." } }
+    ],
+    "challenge": {
+      "intro": "Put the steps of your first game in the right order. Tap them first to last.",
+      "items": [
+        "Open the folder in OpenCode and say Hi",
+        "Answer the guide's questions, one at a time",
+        "Read the summary of the first version",
+        "Say: build it",
+        "Press F5 in Godot to play",
+        "Tell the guide what felt fun or awkward"
+      ],
+      "right": "That is exactly how a game gets made!",
+      "wrong": "Close, but not yet. Think about what comes first."
+    },
+    "hints": [
+      "Say Hi in OpenCode with the right folder open.",
+      "The guide wants a plan first. Say build it only after you agree.",
+      "F5 plays the game in Godot. F6 plays one scene."
+    ],
+    "done": "That is the whole recipe! Now go and see Ghostbird at the launch tree. Then you are ready to start.",
+    "reward": { "name": "Launch halo", "desc": "A halo for the ready." }
+  },
+
+  "finale": {
+    "title": "The Launch Tree",
+    "tagline": "Ghostbird says goodbye. Time to build your game!",
+    "story": [
+      "Hoo! You came all this way, and you did it yourself.",
+      "You have OpenCode, VS Code, Git, Godot and a plan for credits. You know how to ask, read and decide.",
+      "Look behind you. The Grove Tree blooms a little for every traveller who finishes. Now it blooms for you.",
+      "Go on. Open OpenCode with your folder and say: Hi. I will be here if you need to remember how it goes."
+    ],
+    "explain": [],
+    "steps": [],
+    "challenge": {},
+    "hints": ["The final step is talking to Ghostbird. Press E next to him."],
+    "done": "Your game is waiting. Go! Hoo-hoo!",
+    "reward": { "name": "Star of the Grove", "desc": "You finished the Grove. Time to make a game." }
+  },
+
+  "requests": {
+    "title": "Say It Clearly: good requests",
+    "tagline": "Short, concrete requests get better results.",
+    "story": [
+      "Squawk! Hello hello! I am Polly. I repeat what I hear, so I am careful what I say.",
+      "The AI is the same. Say what you want, what it is for and what to avoid."
+    ],
+    "explain": ["Good request: Make the player jump when I press space. Bad request: make it better."],
+    "steps": [
+      { "text": { "all": "Think of one small change in your game. Write it as one sentence." } },
+      { "text": { "all": "Add why: what should the player feel? Add one thing to avoid." } },
+      { "text": { "all": "Send it. If the result is not right, say what is different from what you wanted." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "Which request is best?", "options": ["Make it better", "Do the thing", "Make the player jump when I press space, and keep the camera still"] },
+        { "q": "The result is wrong. What do you do?", "options": ["Say what is different from what you wanted", "Give up", "Type it in capitals"] }
+      ],
+      "right": "Squawk! Right!",
+      "wrong": "Not that one."
+    },
+    "hints": ["One change at a time works best.", "Say what you want and what to avoid."],
+    "done": "Clear words, clear games!",
+    "reward": { "name": "Parrot badge", "desc": "A badge for clear requests." }
+  },
+
+  "playtest": {
+    "title": "Try It Twice: playtesting",
+    "tagline": "Let someone else play without coaching.",
+    "story": [
+      "Slooowly now. I am Tilly. I test everything twice.",
+      "When someone else plays your game, say nothing. Watch what they do."
+    ],
+    "explain": ["Watching a friend play shows you things you cannot see yourself."],
+    "steps": [
+      { "text": { "all": "Ask a friend to play your game. Do not explain the controls first." } },
+      { "text": { "all": "Watch where they get stuck or smile. Write two notes." } },
+      { "text": { "all": "Tell the AI one thing to change based on what you saw." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "While your friend plays, you...", "options": ["Explain everything", "Watch and stay quiet", "Take the controller"] },
+        { "q": "What do you do with what you notice?", "options": ["Nothing", "Blame the player", "Pick one change and ask the AI"] }
+      ],
+      "right": "Right!",
+      "wrong": "Hmm, no."
+    },
+    "hints": ["Stay quiet, watch, and take notes."],
+    "done": "Twice tested, twice as good.",
+    "reward": { "name": "Tortoise badge", "desc": "A badge for patient testers." }
+  },
+
+  "commits": {
+    "title": "Save Your Acorns: Git commits",
+    "tagline": "A commit is a save point for your project.",
+    "story": [
+      "Psst. Nuts here. I hide acorns everywhere and write down where.",
+      "A commit is the same for your game: a saved snapshot you can return to."
+    ],
+    "explain": ["Git commits are like save points in a game."],
+    "steps": [
+      { "text": { "all": "In your project folder, open a terminal (or ask OpenCode to do it with your permission)." } },
+      { "text": { "all": "Type: git add . and press Enter. This picks all changed files." } },
+      { "text": { "all": "Type: git commit -m \"my first save\" and press Enter. Now you have a save point." } }
+    ],
+    "challenge": {
+      "intro": "Try both commands on Nuts's practice terminal, one after the other.",
+      "lines": [
+        { "output": "", "hint": "First: git add ." },
+        { "output": "[main 1a2b3c4] my message\n 3 files changed", "hint": "Then: git commit -m \"my first save\"" }
+      ],
+      "right": "Saved! A new save point.",
+      "wrong": "Nuts tilts her head. Try again."
+    },
+    "hints": ["git add . picks the files. git commit -m \"text\" saves them."],
+    "done": "Saved! Never lose your acorns again.",
+    "reward": { "name": "Acorn badge", "desc": "A badge for saving your work." }
+  },
+
+  "bugs": {
+    "title": "Squash the Bug: fixing bugs",
+    "tagline": "A bug is when the game does something you did not mean.",
+    "story": [
+      "Buzz! I am Dot. Bugs are my favourite snack. The code kind, too.",
+      "To fix a bug: see it, say it, test the fix."
+    ],
+    "explain": ["Tell the AI exactly what happened, what you expected and what the error says."],
+    "steps": [
+      { "text": { "all": "Find something in your game that does not work. Write down what you did to make it happen." } },
+      { "text": { "all": "Tell the AI: what you did, what you expected, what happened. Copy any error message in Godot's output." } },
+      { "text": { "all": "Run the game again and check the fix." } }
+    ],
+    "challenge": {
+      "intro": "Put the bug-fixing steps in order.",
+      "items": [
+        "Notice the bug",
+        "Write down what you did",
+        "Tell the AI what you expected and what happened",
+        "Run the game and check the fix"
+      ],
+      "right": "Bug squashed!",
+      "wrong": "Not quite the right order."
+    },
+    "hints": ["Copy the exact error message when you tell the AI."],
+    "done": "One bug fewer in the world!",
+    "reward": { "name": "Ladybird badge", "desc": "A badge for bug hunters." }
+  },
+
+  "artmusic": {
+    "title": "Paint and Sing: art and music",
+    "tagline": "Try one asset first, check how it looks and sounds.",
+    "story": [
+      "Ribbit! I paint on lily pads and sing every night.",
+      "Try one picture or one tune first. If it works, make more."
+    ],
+    "explain": ["Check art at its real size in Godot. For music, listen where the loop restarts."],
+    "steps": [
+      { "text": { "all": "Choose one picture or sound your game needs most." } },
+      { "text": { "all": "Ask the guide to make a simple version. Agree first on what and how much it costs." } },
+      { "text": { "all": "Look at it in the game at its real size. Listen across the loop." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "Before making lots of art, you...", "options": ["Generate everything at once", "Try one asset first", "Skip checking"] },
+        { "q": "Where do you check a sprite?", "options": ["In your head", "At its real size in Godot", "Only in a screenshot"] }
+      ],
+      "right": "Ribbit! Yes.",
+      "wrong": "Not that."
+    },
+    "hints": ["Try one thing first, then decide."],
+    "done": "Beautiful!",
+    "reward": { "name": "Frog badge", "desc": "A badge for artists." }
+  },
+
+  "share": {
+    "title": "Pass It On: share your game",
+    "tagline": "Hand your game to a friend.",
+    "story": [
+      "Coo. I am Dove. A game is best when somebody else plays it.",
+      "Ask the guide how to share your game with a friend."
+    ],
+    "explain": ["Sharing can be as simple as showing it on your screen."],
+    "steps": [
+      { "text": { "all": "Decide who will play: someone nearby is perfect." } },
+      { "text": { "all": "Ask the guide: How can I hand this game to a friend? Read what it suggests before you say yes." } },
+      { "text": { "all": "Let your friend play. Say thank you." } }
+    ],
+    "challenge": {
+      "questions": [
+        { "q": "What is the simplest way to share?", "options": ["Let a friend play on your screen", "Delete the game", "Wait a month"] },
+        { "q": "Who decides what the AI does?", "options": ["Nobody", "The friend", "You"] }
+      ],
+      "right": "Coo! Yes.",
+      "wrong": "Not that."
+    },
+    "hints": ["Start simple: let a friend play on your computer."],
+    "done": "Safe travels, little game!",
+    "reward": { "name": "Dove badge", "desc": "A badge for sharing." }
+  }
+}

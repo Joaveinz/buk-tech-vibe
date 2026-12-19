@@ -1,0 +1,71 @@
+{
+  "areas": {
+    "clearing": "Nest Clearing",
+    "woods": "Lantern Woods",
+    "riverbank": "Riverbank Workshop",
+    "archive": "Archive Hills",
+    "burrow": "Clone Burrows",
+    "moleworks": "Moleworks",
+    "peak": "Mount Godot",
+    "market": "Magpie Market",
+    "launch": "Launch Field",
+    "secret1": "Hidden Hollow",
+    "secret2": "Hidden Hollow",
+    "secret3": "Hidden Hollow"
+  },
+  "gates": {
+    "fog": {
+      "name": "Thick fog",
+      "locked": "The fog is too thick to walk through. Only a lantern shows the way.",
+      "help": "Ember the Fox in the clearing makes lanterns. (Lantern = OpenCode, your AI helper.)",
+      "open": "Your lantern lights a path through the fog."
+    },
+    "bridge": {
+      "name": "Broken bridge",
+      "locked": "A plank is missing and the river is deep. You need a plank that fits.",
+      "help": "Hazel the Hedgehog crafts planks, but only for travellers who ask the right way.",
+      "open": "Hazel's plank fits perfectly. Off you go."
+    },
+    "runes": {
+      "name": "Rune door",
+      "locked": "The door is covered in carved runes. You cannot read them, so you cannot open it.",
+      "help": "Otto the Otter has a spyglass that reads any carved text. (Spyglass = VS Code, which lets you read files.)",
+      "open": "Through Otto's spyglass the runes say: \"Welcome, reader.\""
+    },
+    "dam": {
+      "name": "Beaver dam",
+      "locked": "Beau's dam blocks the creek. Past it, Clover copies things with Git, so you need Git before you can go there.",
+      "help": "Beau the Beaver builds with Git. Visit him in the Archive Hills.",
+      "open": "Beau opens a gap in the dam."
+    },
+    "lock": {
+      "name": "Locked gate",
+      "locked": "The keyhole is shaped like a copy of the project. You have no copy yet, so you have no key.",
+      "help": "Clover the Rabbit knows how to clone the project. (Cloning needs Git, which you already have.)",
+      "open": "Your cloned copy turns the key. Click!"
+    },
+    "boulder": {
+      "name": "Big boulder",
+      "locked": "A boulder blocks the tunnel to the mountain. Molly digs around it, but only for those who know which folder holds the project.",
+      "help": "Molly the Mole lives in the Moleworks, right behind you.",
+      "open": "Molly digs a quick tunnel around the boulder."
+    },
+    "lift": {
+      "name": "Rope lift",
+      "locked": "The rope lift down the cliff only runs for game makers. You need Godot, the game engine, first.",
+      "help": "Gus the Mountain goat runs the lift. Find him on the peak.",
+      "open": "Gus nods and starts the rope lift."
+    },
+    "launch": {
+      "name": "Launch Field gate",
+      "locked": "Dara only lets in travellers who know about credits and models. Nobody should run out of fuel on launch day.",
+      "help": "Mags the Magpie in the market explains credits and models.",
+      "open": "The gate swings open. The Launch Field is just ahead."
+    }
+  },
+  "places": {
+    "grove_tree": "The Grove Tree",
+    "acorn": "Golden acorn",
+    "firefly": "Firefly"
+  }
+}
