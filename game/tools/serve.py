@@ -18,6 +18,7 @@ import gzip
 import mimetypes
 import os
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -160,6 +161,7 @@ def main():
     ap.add_argument("--no-godot", action="store_true", help="do not start Godot; one is already running on the internal port")
     args = ap.parse_args()
     args.internal_port = args.internal_port or args.port + 1
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))   # so the Godot server is stopped too
     proc = None
     if not args.no_godot:
         godot = find_godot(args.godot)

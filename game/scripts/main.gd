@@ -18,6 +18,8 @@ var identity: Identity
 
 func _ready() -> void:
 	args = _parse_args(OS.get_cmdline_user_args())
+	if not args.has("server") and not args.has("bot"):
+		Sfx.start_music()
 	if args.has("lang"):
 		Content.set_language(args["lang"])
 	if args.has("server"):

@@ -11,10 +11,11 @@ Made autonomously during the build. Reverse any of them if they do not suit.
 7. **Gate drawing is per client; gate rules are per player.** Nothing about a gate is shared state.
 8. **Self-reported lessons.** The server still checks proximity, order, ticked steps and the in-game challenge, but nothing about the player's real PC. Steps can be unticked; finished lessons stay finished.
 9. **Mentor code instead of a mentor flag.** Free roaming ignores gates, so it is only given to someone who knows a server-side secret.
-10. **Journey order is the teaching order** (welcome, OpenCode, assistant, VS Code, Git, clone, open folder, Godot, credits, start, finale), one gate per step. In-world reasons are told in `data/en/world.json`. Real dependency is slightly looser (credits only need OpenCode); the chain is kept strict because the brief asks for it.
+10. **Journey order is the teaching order** (welcome, OpenCode, credits and models, assistant, VS Code, Git, clone, open folder, Godot, start, finale; credits moved up to right after OpenCode on request), one gate per step. In-world reasons are told in `data/en/world.json`. Real dependency is slightly looser (credits only need OpenCode); the chain is kept strict because the brief asks for it.
 11. **Art drawn in code** (shapes, outlines, parametrised animals in `animals.json`); no third-party assets, so `docs/ASSETS.md` is short.
 12. **UI built in code**, with tiny `.tscn` files. Easier for mentors' AI helpers to edit than hand-written scene files.
 13. **Lesson setup text is honest about what could not be verified** (see `SOURCES.md`), e.g. whether the free model shows before the starter folder is opened.
 14. **Hand-raise list is visible to everyone;** only people who finished that lesson (or mentors) get a Send hint button.
-15. **Not done:** a Norwegian translation (the format supports it), sound and music, mobile touch controls.
+15. **Sound is synthesised in code** (`scripts/core/sfx.gd`: effects and a looping tune from sine/triangle/square/noise), so no audio files or licences. 16 kHz mono, quiet by default, M key or the button mutes. Silent on servers. Music starts on the title screen.
+15b. **Not done:** a Norwegian translation (the format supports it), mobile touch controls. Sound was written but only checked for errors; nobody listened to it yet.
 16. **Commits unsigned** (`commit.gpgsign=false`) by the maintainer's later instruction, replacing the brief's "never bypass signing".

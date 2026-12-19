@@ -222,6 +222,7 @@ func _on_result(l: String, ok: bool, code: String) -> void:
 		return
 	if PAGES[page] == "challenge":
 		var ct: Dictionary = lesson_text().get("challenge", {})
+		Sfx.play("right" if ok else "wrong")
 		_last_result = ct.get("right", Content.ui("right")) if ok else ct.get("wrong", Content.ui("wrong"))
 		_order_pick = []
 		show_page(2)
@@ -333,6 +334,7 @@ func _build_steps() -> void:
 		cb.text = ("[x] " if cb.button_pressed else "[  ] ") + text
 		cb.toggled.connect(func(on):
 			cb.text = ("[x] " if on else "[  ] ") + text
+			Sfx.play("tick", 1.2 if on else 0.8)
 			client.set_step(lesson, i, on))
 		body.add_child(cb)
 	body.add_child(UiKit.label(Content.ui("steps_help"), 15, Color("b9b1d9"), true))

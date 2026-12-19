@@ -13,6 +13,7 @@ const ACTIONS := {
 	"hand": [KEY_H],
 	"cycle_hat": [KEY_T],
 	"glossary": [KEY_G],
+	"mute": [KEY_M],
 	"emote_1": [KEY_1], "emote_2": [KEY_2], "emote_3": [KEY_3],
 	"emote_4": [KEY_4], "emote_5": [KEY_5], "emote_6": [KEY_6],
 }

@@ -28,6 +28,7 @@ var gate_title: Label
 var gate_text: Label
 var gate_help: Label
 var hand_button: Button
+var sound_button: Button
 var lesson_panel: Control
 var glossary: Control
 var near_animal_id := ""
@@ -135,6 +136,8 @@ func _build_bottom() -> void:
 	hand_button = UiKit.button(Content.ui("raise_hand"), toggle_hand)
 	right.add_child(hand_button)
 	right.add_child(UiKit.button(Content.ui("glossary_button"), toggle_glossary))
+	sound_button = UiKit.button(Content.ui("sound_off" if not Sfx.muted else "sound_on"), toggle_sound)
+	right.add_child(sound_button)
 	right.add_child(UiKit.button(Content.ui("leave"), _leave))
 	root.add_child(right)
 	toasts = VBoxContainer.new()
@@ -226,6 +229,7 @@ func open_for_placement(placement_id: String) -> void:
 
 func toggle_hand() -> void:
 	_hand_up = not _hand_up
+	Sfx.play("hand")
 	client.raise_hand(_hand_up)
 	hand_button.text = Content.ui("lower_hand") if _hand_up else Content.ui("raise_hand")
 	toast(Content.ui("hand_up") if _hand_up else Content.ui("hand_down"), UiKit.INK)
@@ -238,6 +242,11 @@ func cycle_hat() -> void:
 	var cur: String = client.state.get("hat", "")
 	var i := hats.find(cur)
 	client.set_hat("" if i == hats.size() - 1 else hats[i + 1])
+
+
+func toggle_sound() -> void:
+	Sfx.set_muted(not Sfx.muted)
+	sound_button.text = Content.ui("sound_on" if Sfx.muted else "sound_off")
 
 
 func toggle_glossary() -> void:

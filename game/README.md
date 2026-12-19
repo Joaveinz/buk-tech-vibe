@@ -8,7 +8,7 @@ A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: 
 
 - **In a browser:** open the address your mentor gives you, for example `http://192.168.1.20:9080`. Type a name and press **Join the Grove**.
 - **Desktop game:** open the `game/` folder in Godot 4.8 and press F5, then type the same address (`192.168.1.20:9080`).
-- Keys: **WASD** or arrows move, **E** talks, **Enter** chats, **1-6** emotes, **H** raises your hand, **T** changes hat, **G** word list. Mouse: click to walk, click an animal, mouse wheel zooms.
+- Keys: **WASD** or arrows move, **E** talks, **Enter** chats, **1-6** emotes, **H** raises your hand, **T** changes hat, **G** word list, **M** sound on/off. Mouse: click to walk, click an animal, mouse wheel zooms.
 
 No account, key or card is needed. Never type secrets into the game.
 

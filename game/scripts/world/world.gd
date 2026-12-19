@@ -36,6 +36,9 @@ var _pending_pickups: Dictionary = {}
 var _area := ""
 var _t := 0.0
 var _web_timer := 0.0
+var _state_seen := false   # first state is the welcome; do not play pickup sounds for old progress
+var _step_timer := 0.0
+var _last_step_pos := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -70,6 +73,8 @@ func _ready() -> void:
 	client.state_changed.connect(_on_state)
 	client.chat_received.connect(_on_chat)
 	client.emote_received.connect(_on_emote)
+	client.hint_received.connect(func(_f, _l, _i): Sfx.play("hint"))
+	client.lesson_result.connect(_on_lesson_result)
 	Net.disconnected.connect(_on_disconnected)
 	_on_roster()
 	_on_state()
@@ -167,6 +172,11 @@ func _physics_process(delta: float) -> void:
 		me.moving = dir != Vector2.ZERO or (bot_driven and client.remote.has(client.my_id) and client.remote[client.my_id]["dir"] != Vector2.ZERO)
 		if dir.x != 0.0:
 			me.facing = 1 if dir.x > 0 else -1
+	_step_timer -= delta
+	if _step_timer <= 0.0 and my_pos.distance_to(_last_step_pos) > 1.0:
+		Sfx.play("step", randf_range(0.8, 1.2))
+		_step_timer = 0.3
+	_last_step_pos = my_pos
 	camera.position = my_pos
 	_update_nearby()
 	_publish_for_tests(delta)
@@ -257,6 +267,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.toggle_hand()
 	elif event.is_action_pressed("cycle_hat"):
 		hud.cycle_hat()
+	elif event.is_action_pressed("mute"):
+		hud.toggle_sound()
 	elif event.is_action_pressed("glossary"):
 		hud.toggle_glossary()
 	elif event.is_action_pressed("chat"):
@@ -289,6 +301,8 @@ func _click(at: Vector2) -> void:
 # ------------------------------------------------------------------ network events
 
 func _on_roster() -> void:
+	if avatars.size() > 0 and client.roster.size() > avatars.size():
+		Sfx.play("join")
 	for id in client.roster:
 		var e: Dictionary = client.roster[id]
 		var a: Node2D = avatars.get(id)
@@ -320,10 +334,18 @@ func _on_snapshot() -> void:
 			avatars[id].target = client.remote[id]["pos"]
 
 
+func _on_lesson_result(_lesson: String, ok: bool, _code: String) -> void:
+	if ok:
+		Sfx.play("fanfare")
+
+
 func _on_state() -> void:
 	var done := client.done()
 	for i in gate_nodes.size():
-		gate_nodes[i].set_open(map.gate_open(i, done))
+		var open := map.gate_open(i, done)
+		if open and not gate_nodes[i].is_open and _state_seen:
+			Sfx.play("gate")
+		gate_nodes[i].set_open(open)
 	var st := client.state
 	for key in pickups:
 		var p: Node2D = pickups[key]
@@ -340,12 +362,15 @@ func _on_state() -> void:
 				for r in Content.lessons[bits[0]].get("requires", []):
 					if not done.has(r):
 						visible_now = false
+		if got and not p.collected and _state_seen:
+			Sfx.play("part" if p.kind == "part" else "pickup")
 		p.collected = got
 		p.visible = visible_now and not got
 		if got:
 			_pending_pickups.erase(key)
 	for id in animals:
 		animals[id].marker = _marker_for(id)
+	_state_seen = true
 
 
 func _marker_for(placement_id: String) -> String:
@@ -363,11 +388,14 @@ func _marker_for(placement_id: String) -> String:
 
 
 func _on_chat(peer: int, text: String) -> void:
+	if peer != client.my_id:
+		Sfx.play("chat")
 	if avatars.has(peer):
 		avatars[peer].say(text)
 
 
 func _on_emote(peer: int, index: int) -> void:
+	Sfx.play("pop", 1.0 + index * 0.06)
 	if avatars.has(peer):
 		avatars[peer].do_emote(index)
 

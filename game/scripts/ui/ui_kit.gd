@@ -75,6 +75,7 @@ static func button(text: String, callback: Callable, min_size := Vector2.ZERO) -
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = min_size
+	b.pressed.connect(func(): Sfx.play("click"))
 	b.pressed.connect(callback)
 	b.focus_mode = Control.FOCUS_NONE   # keeps WASD and E working after a click
 	return b

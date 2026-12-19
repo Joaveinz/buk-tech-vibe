@@ -15,7 +15,7 @@ scenes/main.tscn -> scripts/main.gd        reads the command line, shows title o
       lesson_panel.gd, glossary_panel.gd, minimap.gd, emote_icon.gd, hat_icon.gd, ui_kit.gd (theme/helpers)
 ```
 
-Autoloads: `Content` (loads and validates data, text helpers) and `Net` (peer set-up and every RPC).
+Autoloads: `Content` (loads and validates data, text helpers), `Net` (peer set-up and every RPC) and `Sfx` (sound effects and music, generated in code).
 
 Plain classes: `WorldMap` (terrain, gates, movement rules; used by server AND client), `GameServer` (all authority), `ProgressStore` (JSON save), `GameClient` (what this computer knows), `Art` (all drawing), `TileArt`, `Identity`, `Web` (browser helpers), `Bot` (scripted player).
 
