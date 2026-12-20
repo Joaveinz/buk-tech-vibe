@@ -13,7 +13,7 @@
  {"do":"walk","to":[20,31],"timeout":15},
  {"do":"ui","show":"lesson","id":"opencode","page":1},
  {"do":"shot","file":"/tmp/opencode/shots2/lesson_steps.png"},
- {"do":"ui","show":"lesson","id":"opencode","page":2},
+ {"do":"ui","show":"lesson","id":"opencode","page":1},
  {"do":"shot","file":"/tmp/opencode/shots2/lesson_quiz.png"},
  {"do":"ui","show":"close"},
  {"do":"walk","to":[27,32],"timeout":15},

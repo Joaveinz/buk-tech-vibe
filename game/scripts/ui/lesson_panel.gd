@@ -3,7 +3,8 @@ extends Control
 ## Everything shown comes from the data files. Ticking a step, passing a challenge and finishing
 ## are all requests to the server; this panel only shows what the server accepted.
 
-const PAGES := ["talk", "steps", "challenge", "finish"]
+## Two views: the story (talk), then one scrolling page with everything to do (work).
+const PAGES := ["talk", "work"]
 
 var hud: Node
 var client: GameClient
@@ -12,11 +13,10 @@ var page := 0
 var story_index := 0
 var os_name := "linux"
 var title_label: Label
-var tab_row: HBoxContainer
 var body: VBoxContainer
 var scroll: ScrollContainer
 var portrait: Control
-var _tab_buttons: Array = []
+var _finishing := false      # true while waiting for the server to answer the Finish button
 var _last_result := ""       # text shown after the last challenge attempt
 var _order_pick: Array = []
 var _order_shuffle: Array = []
@@ -69,12 +69,6 @@ func _ready() -> void:
 	head.add_child(title_label)
 	head.add_child(UiKit.button(Content.ui("close") + " (Esc)", close))
 	frame.add_child(head)
-	tab_row = HBoxContainer.new()
-	for i in PAGES.size():
-		var b := UiKit.button(Content.ui("tab_" + PAGES[i]), func(): show_page(i))
-		tab_row.add_child(b)
-		_tab_buttons.append(b)
-	frame.add_child(tab_row)
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.custom_minimum_size = Vector2(950, 470)
@@ -123,7 +117,7 @@ func open(lesson_id: String) -> void:
 	if _done() or _is_locked():
 		show_page(0)
 	elif _steps_ticked() > 0 or not client.state.get("parts", {}).get(lesson, []).is_empty():
-		show_page(1 if _step_count() > 0 else 2)
+		show_page(1)
 	else:
 		show_page(0)
 
@@ -170,66 +164,59 @@ func _ready_to_finish() -> bool:
 
 
 func show_page(n: int) -> void:
+	var keep := scroll.scroll_vertical if n == page else 0
 	page = clampi(n, 0, PAGES.size() - 1)
 	UiKit.clear(body)
 	_finish_btn = null
 	_status_label = null
-	match PAGES[page]:
-		"talk":
-			_build_talk()
-		"steps":
-			_build_steps()
-		"challenge":
-			_build_challenge()
-		"finish":
-			_build_finish()
-	_refresh_tabs()
-	scroll.scroll_vertical = 0
+	if PAGES[page] == "talk":
+		_build_talk()
+	else:
+		_build_work()
+	scroll.set_deferred("scroll_vertical", keep)
 
 
-func _refresh_tabs() -> void:
-	var locked := _is_locked()
-	for i in _tab_buttons.size():
-		var b: Button = _tab_buttons[i]
-		var label := Content.ui("tab_" + PAGES[i])
-		match PAGES[i]:
-			"steps":
-				b.visible = _step_count() > 0
-				if _step_count() > 0 and _steps_ticked() >= _step_count():
-					label += " ✓"
-			"challenge":
-				b.visible = _challenge_type() != "none"
-				if _challenge_ok():
-					label += " ✓"
-		b.text = label
-		b.disabled = locked and i > 0
+## Everything to do, in one place: steps, then the challenge, then the finish button.
+func _build_work() -> void:
+	if _done():
+		_build_finish()
+		body.add_child(HSeparator.new())
+	if _step_count() > 0:
+		_build_steps()
+	if _challenge_type() != "none":
+		body.add_child(HSeparator.new())
+		_build_challenge()
+	if not _done():
+		body.add_child(HSeparator.new())
+		_build_finish()
 
 
 func _on_state() -> void:
 	if not visible:
 		return
-	_refresh_tabs()
 	if _status_label != null:
 		_status_label.text = _status_text()
 	if _finish_btn != null:
 		_finish_btn.disabled = not _ready_to_finish() or _done()
-	if page == 2 and _challenge_type() == "collect":
-		show_page(2)
+	if page == 1 and _challenge_type() == "collect":
+		show_page(1)
 
 
 func _on_result(l: String, ok: bool, code: String) -> void:
-	if l != lesson or not visible:
+	if l != lesson or not visible or page != 1:
 		return
-	if PAGES[page] == "challenge":
-		var ct: Dictionary = lesson_text().get("challenge", {})
-		Sfx.play("right" if ok else "wrong")
-		_last_result = ct.get("right", Content.ui("right")) if ok else ct.get("wrong", Content.ui("wrong"))
-		_order_pick = []
-		show_page(2)
-	elif PAGES[page] == "finish" and not ok:
-		toast_code(code)
-	elif PAGES[page] == "finish" and ok:
-		show_page(3)
+	if _finishing:
+		_finishing = false
+		if ok:
+			show_page(1)
+		else:
+			toast_code(code)
+		return
+	var ct: Dictionary = lesson_text().get("challenge", {})
+	Sfx.play("right" if ok else "wrong")
+	_last_result = ct.get("right", Content.ui("right")) if ok else ct.get("wrong", Content.ui("wrong"))
+	_order_pick = []
+	show_page(1)
 
 
 func toast_code(code: String) -> void:
@@ -271,13 +258,13 @@ func _build_talk() -> void:
 	elif _done():
 		text = "%s\n\n%s" % [lesson_text().get("done", ""), animal.get("after", "")]
 		next_label = Content.ui("review")
-		action = func(): show_page(1 if _step_count() > 0 else (2 if _challenge_type() != "none" else 3))
+		action = func(): show_page(1)
 	else:
 		var lines: Array = lesson_text().get("story", [])
 		text = lines[mini(story_index, lines.size() - 1)] if lines.size() > 0 else ""
 		if story_index >= lines.size() - 1:
 			next_label = Content.ui("lets_go")
-			action = func(): show_page(1 if _step_count() > 0 else (2 if _challenge_type() != "none" else 3))
+			action = func(): show_page(1)
 		else:
 			action = func():
 				story_index += 1
@@ -338,10 +325,6 @@ func _build_steps() -> void:
 			client.set_step(lesson, i, on))
 		body.add_child(cb)
 	body.add_child(UiKit.label(Content.ui("steps_help"), 15, Color("b9b1d9"), true))
-	var nxt := UiKit.button(Content.ui("next"), func(): show_page(2 if _challenge_type() != "none" else 3), Vector2(200, 44))
-	body.add_child(nxt)
-
-
 # ------------------------------------------------------------------ challenge
 
 func _build_challenge() -> void:
@@ -359,7 +342,6 @@ func _build_challenge() -> void:
 			_build_terminal(ct)
 		"collect":
 			_build_collect(ct)
-	body.add_child(UiKit.button(Content.ui("next"), func(): show_page(3), Vector2(200, 44)))
 
 
 func _build_quiz(ct: Dictionary) -> void:
@@ -417,7 +399,7 @@ func _build_order(ct: Dictionary) -> void:
 	body.add_child(UiKit.button(Content.ui("start_over"), func():
 		_order_pick = []
 		_last_result = ""
-		show_page(2)))
+		show_page(1)))
 
 
 func _pick_order(idx: int, total: int) -> void:
@@ -426,7 +408,7 @@ func _pick_order(idx: int, total: int) -> void:
 	if _order_pick.size() == total:
 		client.submit(lesson, _order_pick.duplicate())
 	else:
-		show_page(2)
+		show_page(1)
 
 
 func _build_terminal(ct: Dictionary) -> void:
@@ -473,7 +455,7 @@ func _run_command(text: String, ct: Dictionary, cmds: Array) -> void:
 			return
 	else:
 		_term_log += Content.ui("terminal_no", [lines[_term_index].get("hint", "")]) + "\n"
-	show_page(2)
+	show_page(1)
 
 
 func _build_collect(ct: Dictionary) -> void:
@@ -512,7 +494,9 @@ func _build_finish() -> void:
 		return
 	_add_text(Content.ui("finish_intro"), 20, Color("d9d3f2"))
 	_status_label = _add_text(_status_text(), 20, UiKit.INK)
-	_finish_btn = UiKit.button(Content.ui("i_did_it"), func(): client.finish(lesson), Vector2(260, 52))
+	_finish_btn = UiKit.button(Content.ui("i_did_it"), func():
+		_finishing = true
+		client.finish(lesson), Vector2(260, 52))
 	_finish_btn.disabled = not _ready_to_finish()
 	body.add_child(_finish_btn)
 	_add_text(Content.ui("honest_note"), 15, Color("b9b1d9"))
