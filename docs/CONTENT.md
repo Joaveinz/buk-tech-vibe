@@ -22,7 +22,7 @@ All files are plain JSON in `game/data/`. Structure (ids, rules, answers) is lan
 
 - `quiz`: `questions: [{"answer": index}]`; text has `questions: [{q, options[]}]`.
 - `order`: `count`; text `items` listed in the correct order (the game shuffles them).
-- `terminal`: `commands: [{accept: [regex], sample}]`; text `lines: [{output, hint}]`.
+- `terminal`: `commands: [{accept: [regex], sample}]` (start a regex with `(?i)` to ignore upper/lower case); text `lines: [{output, hint}]`.
 - `collect`: `parts: [{id, at:[tx,ty]}]`; text `parts: {id: {label, text}}`.
 - `none`.
 

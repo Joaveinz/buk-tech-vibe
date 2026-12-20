@@ -194,6 +194,7 @@ func _test_server_rules() -> void:
 	ok(a.rec["done"].has("opencode"), "right quiz answers finish the lesson")
 	# Terminal commands.
 	ok(s._command_matches("git   clone https://github.com/Joaveinz/buk-tech-vibe.git", Content.lessons["clone"]["challenge"]["commands"][0]["accept"]), "terminal accepts the clone command (extra spaces fine)")
+	ok(s._command_matches("GIT Clone HTTPS://GitHub.com/joaveinz/BUK-tech-vibe.git", Content.lessons["clone"]["challenge"]["commands"][0]["accept"]), "terminal ignores upper and lower case")
 	ok(not s._command_matches("git clone https://evil.example/x.git", Content.lessons["clone"]["challenge"]["commands"][0]["accept"]), "terminal refuses another address")
 	# Unticking is allowed.
 	s.on_set_step(2, "opencode", 0, false)

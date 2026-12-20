@@ -166,7 +166,7 @@
     "commands": [
      {
       "accept": [
-       "^git\\s+(--version|-v)$"
+       "(?i)^git\\s+(--version|-v)$"
       ],
       "sample": "git --version"
      }
@@ -192,7 +192,7 @@
     "commands": [
      {
       "accept": [
-       "^git\\s+clone\\s+https://github\\.com/Joaveinz/buk-tech-vibe(\\.git)?/?$"
+       "(?i)^git\\s+clone\\s+https://github\\.com/Joaveinz/buk-tech-vibe(\\.git)?/?$"
       ],
       "sample": "git clone https://github.com/Joaveinz/buk-tech-vibe.git"
      }
@@ -352,13 +352,13 @@
     "commands": [
      {
       "accept": [
-       "^git\\s+add\\s+(\\.|-A|--all)$"
+       "(?i)^git\\s+add\\s+(\\.|-A|--all)$"
       ],
       "sample": "git add ."
      },
      {
       "accept": [
-       "^git\\s+commit\\s+-m\\s+\\S.*$"
+       "(?i)^git\\s+commit\\s+-m\\s+\\S.*$"
       ],
       "sample": "git commit -m \"my first save\""
      }
