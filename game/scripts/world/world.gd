@@ -274,6 +274,8 @@ func _draw() -> void:
 # ------------------------------------------------------------------ input
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and hud.chat_input.has_focus():
+		hud.chat_input.release_focus()   # clicking the world leaves the chat box
 	if hud.blocks_input():
 		return
 	if event.is_action_pressed("interact"):

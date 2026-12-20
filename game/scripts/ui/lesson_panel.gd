@@ -24,7 +24,7 @@ var _term_index := 0
 var _term_typed: Array = []
 var _term_log := ""
 var _quiz_buttons: Array = []
-var _finish_btn: Button
+var _last_finish_try := -10000
 var _status_label: Label
 var _term_out: Label
 var _term_input: LineEdit
@@ -167,7 +167,6 @@ func show_page(n: int) -> void:
 	var keep := scroll.scroll_vertical if n == page else 0
 	page = clampi(n, 0, PAGES.size() - 1)
 	UiKit.clear(body)
-	_finish_btn = null
 	_status_label = null
 	if PAGES[page] == "talk":
 		_build_talk()
@@ -196,8 +195,7 @@ func _on_state() -> void:
 		return
 	if _status_label != null:
 		_status_label.text = _status_text()
-	if _finish_btn != null:
-		_finish_btn.disabled = not _ready_to_finish() or _done()
+	_try_auto_finish()
 	if page == 1 and _challenge_type() == "collect":
 		show_page(1)
 
@@ -209,7 +207,7 @@ func _on_result(l: String, ok: bool, code: String) -> void:
 		_finishing = false
 		if ok:
 			show_page(1)
-		else:
+		elif code == "far":
 			toast_code(code)
 		return
 	var ct: Dictionary = lesson_text().get("challenge", {})
@@ -492,14 +490,21 @@ func _build_finish() -> void:
 		_add_text(lesson_text().get("done", ""), 21)
 		body.add_child(UiKit.button(Content.ui("close"), close, Vector2(200, 46)))
 		return
-	_add_text(Content.ui("finish_intro"), 20, Color("d9d3f2"))
+	# No button: the lesson finishes by itself once the steps are ticked and the challenge is passed.
 	_status_label = _add_text(_status_text(), 20, UiKit.INK)
-	_finish_btn = UiKit.button(Content.ui("i_did_it"), func():
-		_finishing = true
-		client.finish(lesson), Vector2(260, 52))
-	_finish_btn.disabled = not _ready_to_finish()
-	body.add_child(_finish_btn)
-	_add_text(Content.ui("honest_note"), 15, Color("b9b1d9"))
+	_add_text(Content.ui("finish_intro"), 17, Color("b9b1d9"))
+	_try_auto_finish()
+
+
+## Finishing is implicit: when everything is done the server is asked once (and again after a pause if it said no).
+func _try_auto_finish() -> void:
+	if not visible or page != 1 or _done() or _is_locked() or _finishing or not _ready_to_finish():
+		return
+	if Time.get_ticks_msec() - _last_finish_try < 1500:
+		return
+	_last_finish_try = Time.get_ticks_msec()
+	_finishing = true
+	client.finish(lesson)
 
 
 func _hat_icon(hat: String) -> Control:

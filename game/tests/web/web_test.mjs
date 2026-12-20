@@ -71,7 +71,7 @@ async function walkTo(page, tx, ty, ms = 80000) {
   const t0 = Date.now(); let still = 0, last = await get(page);
   while (Date.now() - t0 < ms) {
     const s = await get(page); const dx = tgt.x - s.x, dy = tgt.y - s.y;
-    if (Math.hypot(dx, dy) < 16) { await hold(page, []); return { reached: true, s }; }
+    if (Math.hypot(dx, dy) < 16 || (Math.abs(dx) < 40 && Math.abs(dy) < 16)) { await hold(page, []); return { reached: true, s }; }
     const dirs = []; if (dx > 10) dirs.push('right'); if (dx < -10) dirs.push('left'); if (dy > 10) dirs.push('down'); if (dy < -10) dirs.push('up');
     await hold(page, dirs); await sleep(120);
     still = Math.hypot(s.x - last.x, s.y - last.y) < 1 ? still + 120 : 0; last = s;

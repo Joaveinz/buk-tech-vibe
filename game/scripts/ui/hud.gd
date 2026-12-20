@@ -410,10 +410,12 @@ func _add_chat_line(text: String, color: Color) -> void:
 
 
 func _on_chat_submit(text: String) -> void:
-	if text.strip_edges() != "":
-		client.say(text)
 	chat_input.text = ""
-	chat_input.release_focus()
+	if text.strip_edges() == "":
+		chat_input.release_focus()   # Enter on an empty box leaves the chat
+		return
+	client.say(text)
+	chat_input.call_deferred("grab_focus")   # stay in the box for a follow-up; Esc leaves
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
