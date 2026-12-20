@@ -162,7 +162,7 @@ func _physics_process(delta: float) -> void:
 		my_pos = map.step(my_pos, dir, delta, client.done(), client.is_mentor)
 		_reconcile()
 		_send_timer += delta
-		if dir != _last_dir or _send_timer >= 0.05:
+		if dir != _last_dir or _send_timer >= 0.2:
 			client.send_input(dir)
 			_last_dir = dir
 			_send_timer = 0.0
@@ -207,10 +207,16 @@ func _follow_server() -> void:
 func _reconcile() -> void:
 	if not client.remote.has(client.my_id):
 		return
+	# The server's position is always a little old (network delay), so while I am moving it is
+	# normally BEHIND me. Only a gap much bigger than that means the server really disagrees.
+	# Then the server wins: snap if it is far off, otherwise ease back so it does not jerk.
 	var sp: Vector2 = client.remote[client.my_id]["pos"]
 	var gap := my_pos.distance_to(sp)
-	if gap > 90.0:
-		my_pos = sp   # the server disagrees: it wins, always
+	var moving: bool = _last_dir != Vector2.ZERO
+	if gap > (260.0 if moving else 60.0):
+		my_pos = sp
+	elif not moving and gap > 6.0:
+		my_pos = my_pos.lerp(sp, 0.15)
 
 
 func _update_nearby() -> void:
@@ -239,8 +245,10 @@ func _update_nearby() -> void:
 		hud.show_area(area)
 	for key in pickups:
 		var p: Node2D = pickups[key]
-		if p.visible and not p.collected and not _pending_pickups.has(key) and my_pos.distance_to(p.position) < PICKUP_RANGE:
-			_pending_pickups[key] = true
+		# Ask again after a second if the server said no (its view of my position can lag behind mine).
+		var asked: float = _pending_pickups.get(key, -10.0)
+		if p.visible and not p.collected and _t - asked > 1.0 and my_pos.distance_to(p.position) < PICKUP_RANGE:
+			_pending_pickups[key] = _t
 			client.pickup(p.kind, p.key)
 
 

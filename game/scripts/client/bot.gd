@@ -28,7 +28,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# Keep sending the current direction like a held key would.
 	_input_acc += delta
-	if _input_acc >= 0.05 and Net.client != null and Net.mode != Net.Mode.NONE:
+	if _input_acc >= 0.2 and Net.client != null and Net.mode != Net.Mode.NONE:
 		_input_acc = 0.0
 		Net.client.send_input(hold_dir)
 

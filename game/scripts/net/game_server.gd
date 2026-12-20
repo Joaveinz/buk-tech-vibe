@@ -6,9 +6,9 @@ extends Node
 
 const SNAPSHOT_HZ := 15.0
 const SAVE_EVERY := 5.0
-const INPUT_TIMEOUT := 0.4      ## no input for this long means "stand still"
+const INPUT_TIMEOUT := 1.0      ## no input for this long means "stand still" (clients repeat every 0.2 s)
 const NEAR_ANIMAL := 150.0      ## how close you must be to work on a lesson
-const NEAR_PICKUP := 64.0
+const NEAR_PICKUP := 96.0      ## generous: the server sees a player a little behind where their screen shows them
 const JOIN_TIMEOUT := 6.0
 const MAX_PLAYERS := 60
 const MAX_CHAT := 80
