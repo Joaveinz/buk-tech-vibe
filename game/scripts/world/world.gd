@@ -31,6 +31,7 @@ var click_target := Vector2.ZERO
 var has_click_target := false
 var bot_driven := false           # a bot script supplies the movement, not the keyboard
 var _last_dir := Vector2.ZERO
+var _still_time := 0.0
 var _send_timer := 0.0
 var _pending_pickups: Dictionary = {}
 var _area := ""
@@ -207,16 +208,22 @@ func _follow_server() -> void:
 func _reconcile() -> void:
 	if not client.remote.has(client.my_id):
 		return
-	# The server's position is always a little old (network delay), so while I am moving it is
-	# normally BEHIND me. Only a gap much bigger than that means the server really disagrees.
-	# Then the server wins: snap if it is far off, otherwise ease back so it does not jerk.
+	# The server's position reaches me late, sometimes by more than a second on a slow link, so while
+	# a key is held it can look far BEHIND me even though nothing is wrong. Correcting then made the
+	# player jump back again and again. So: never correct while moving unless the gap is enormous
+	# (a real teleport), and when I stop, glide to the server's position (it always wins).
 	var sp: Vector2 = client.remote[client.my_id]["pos"]
 	var gap := my_pos.distance_to(sp)
 	var moving: bool = _last_dir != Vector2.ZERO
-	if gap > (260.0 if moving else 60.0):
+	if gap > 900.0:
 		my_pos = sp
-	elif not moving and gap > 6.0:
-		my_pos = my_pos.lerp(sp, 0.15)
+	elif not moving:
+		_still_time += get_physics_process_delta_time()
+		# Wait a moment after stopping so the server has caught up with my last steps.
+		if _still_time > 0.6 and gap > 4.0:
+			my_pos = my_pos.lerp(sp, 0.12) if gap < 80.0 else sp
+	else:
+		_still_time = 0.0
 
 
 func _update_nearby() -> void:
