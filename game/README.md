@@ -12,6 +12,11 @@ A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: 
 
 No account, key or card is needed. Never type secrets into the game.
 
+### Black screen in a browser?
+
+- **Firefox with a black screen and `Could not create render target, status: 36054` in the console:** reproduced here with Firefox's `privacy.resistFingerprinting` turned on (even an empty Godot 4.8 web project fails the same way, so it is not specific to this game). Fix: turn that setting off, or exempt the server address in `about:config` (`privacy.resistFingerprinting.exemptedDomains`), or use Chrome/Chromium/Edge. Hardware acceleration off or a very old GPU driver can cause the same error.
+- **"Could not connect":** some browser security add-ons block `ws://` addresses on plain HTTP pages. Open `http://<address>:9080/check` to test the connection outside the game.
+
 ## Run a server (mentors)
 
 You need Godot 4.8 and Python 3 on one laptop. Everyone must be on the same Wi-Fi.
