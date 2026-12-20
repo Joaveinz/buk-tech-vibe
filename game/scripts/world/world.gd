@@ -103,6 +103,7 @@ func _build_gates() -> void:
 		var node := GateNode.new()
 		node.setup(g)
 		add_child(node)
+		move_child(node, entities.get_index())   # under the players, so people walk over and through obstacles
 		gate_nodes.append(node)
 
 
@@ -362,6 +363,8 @@ func _on_state() -> void:
 		var open := map.gate_open(i, done)
 		if open and not gate_nodes[i].is_open and _state_seen:
 			Sfx.play("gate")
+			var gt: Dictionary = Content.t_world.get("gates", {}).get(map.gates[i]["id"], {})
+			hud.toast(Content.ui("skill_gained", [gt.get("skill", "?"), gt.get("name", "")]), UiKit.ACCENT)
 		gate_nodes[i].set_open(open)
 	var st := client.state
 	for key in pickups:

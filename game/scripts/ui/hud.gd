@@ -194,7 +194,7 @@ func set_near_gate(index: int) -> void:
 		return
 	var g: Dictionary = world.map.gates[index]
 	var t: Dictionary = Content.t_world.get("gates", {}).get(g["id"], {})
-	gate_title.text = t.get("name", g["id"])
+	gate_title.text = "%s: %s" % [t.get("name", g["id"]), Content.ui("skill_needed", [t.get("skill", "?")])]
 	gate_text.text = t.get("locked", "")
 	gate_help.text = t.get("help", "")
 	gate_panel.visible = true

@@ -87,5 +87,7 @@
   "hat_firefly": "Firefly halo",
   "hosting": "You are the host. Others join with: {0}",
   "sound_off": "Sound: on (M)",
-  "sound_on": "Sound: off (M)"
+  "sound_on": "Sound: off (M)",
+  "skill_needed": "Skill needed: {0}",
+  "skill_gained": "New skill: {0}. You can now pass: {1}"
 }

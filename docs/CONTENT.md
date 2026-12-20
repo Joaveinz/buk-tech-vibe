@@ -4,11 +4,11 @@ All files are plain JSON in `game/data/`. Structure (ids, rules, answers) is lan
 
 | File | What it holds |
 | --- | --- |
-| `world.json` | Map size, `carve` rectangles (terrain, in order), `gates` (rect, `requires` lesson ids, `helper` placement), `placements` (animal positions), acorns, spawn, Grove Tree. Tile coordinates, 32 px per tile. Everything not carved is forest. |
+| `world.json` | Map size, `carve` rectangles (terrain, in order), `gates` (rect, `requires` lesson ids = the skill needed, `helper` placement; the obstacle always looks the same, `kind` picks its drawing), `placements` (animal positions), acorns, spawn, Grove Tree. Tile coordinates, 32 px per tile. Everything not carved is forest. |
 | `lessons.json` | Per lesson: `id`, `main` (journey) or side quest, `requires`, `at` (placement id), `steps` (count), `hat`, `glossary` ids, and the `challenge`. |
 | `animals.json` | Art parameters per species (colours, ears, tail, face). |
 | `en/lessons.json` | Per lesson id: `title`, `tagline`, `story` (lines), `explain`, `steps`, `challenge` texts, `hints`, `done`, `reward`. |
-| `en/animals.json`, `en/world.json` | Animal names and bios. Area names, and per gate: `name`, `locked` (why), `help` (who and where), `open`. |
+| `en/animals.json`, `en/world.json` | Animal names and bios. Area names, and per gate: `name`, `skill` (the skill that lets you pass), `locked` (why you cannot pass), `help` (who and where), `open` (why you can pass once you have the skill). |
 | `en/ui.json`, `en/glossary.json` | Interface strings (`{0}` = value), word list. |
 
 ## Add or change a lesson

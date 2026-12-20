@@ -16,51 +16,59 @@
   "gates": {
     "fog": {
       "name": "Thick fog",
-      "locked": "The fog is too thick to walk through. Only a lantern shows the way.",
+      "locked": "Thick fog covers the path. Without the Lantern light skill you cannot find your way through it.",
       "help": "Ember the Fox in the clearing makes lanterns. (Lantern = OpenCode, your AI helper.)",
-      "open": "Your lantern lights a path through the fog."
+      "open": "With your lantern you can see the path through the fog.",
+      "skill": "Lantern light"
     },
     "bridge": {
       "name": "Toll bridge",
-      "locked": "The river is deep and the bridge keeper wants coins. Nobody crosses without knowing about credits and models, so nobody runs out of fuel later.",
+      "locked": "The bridge has a gap and a toll keeper. Without Coin sense (knowing about credits and models) you cannot cross.",
       "help": "Mags the Magpie at the Magpie Market explains credits and models. Fetch her coins first.",
-      "open": "Mags waves you over. The bridge is yours."
+      "open": "Coin sense: you know the price, so the toll keeper lets you cross.",
+      "skill": "Coin sense"
     },
     "runes": {
       "name": "Rune door",
-      "locked": "The door is covered in carved runes. You cannot open it until you can ask for help, because the runes only open for a clear question.",
+      "locked": "The door is covered in runes that only open for a clear question. You need the skill Asking well.",
       "help": "Hazel the Hedgehog teaches how to ask the AI helper and when to say yes or no.",
-      "open": "Hazel's plank slides in. The runes read: \"Please come in.\""
+      "open": "Asking well: the runes read \"Please come in\" and you pass.",
+      "skill": "Asking well"
     },
     "dam": {
       "name": "Beaver dam",
-      "locked": "The dam is covered in written rules. You need a spyglass to read them, and an editor is the spyglass for files.",
+      "locked": "The dam is covered in tiny writing. You need the skill Reading files, from an editor, to find the way over.",
       "help": "Otto the Otter lends spyglasses. (Spyglass = VS Code, which lets you read files.)",
-      "open": "Through Otto's spyglass the sign says: \"Gap open.\" Beau opens it."
+      "open": "Reading files: your spyglass shows the path across the dam.",
+      "skill": "Reading files"
     },
     "lock": {
-      "name": "Locked gate",
-      "locked": "Clover's burrows lie beyond, and this lock is Git-shaped. Cloning is done with Git, so Git has to come first.",
+      "name": "Git lock",
+      "locked": "This lock is Git-shaped and Clover's burrows lie beyond. Cloning needs Git, so you need the Git skill first.",
       "help": "Beau the Beaver builds with Git. Visit him in the Beaver Dam Valley.",
-      "open": "Git fits the lock. Click!"
+      "open": "Git: the lock knows you and lets you by.",
+      "skill": "Git"
     },
     "boulder": {
       "name": "Big boulder",
-      "locked": "A boulder blocks the tunnel. Its keyhole fits a cloned copy of the project, and you have no copy yet.",
+      "locked": "A boulder fills the tunnel. Only those who can clone the project know the trick to squeeze past.",
       "help": "Clover the Rabbit knows how to clone the project. She is right behind you.",
-      "open": "Your cloned copy fits. The boulder rolls aside."
+      "open": "Cloning: you know the trick and squeeze past the boulder.",
+      "skill": "Cloning"
     },
     "lift": {
       "name": "Rope lift",
-      "locked": "The rope lift only runs for those who know which folder holds the project. Wrong folder, wrong lift.",
+      "locked": "The rope lift only works for those who know which folder holds the project. You need the Right folder skill.",
       "help": "Molly the Mole shows which folder to open. Find her in the Moleworks Hills.",
-      "open": "Molly pulls the lever. Up you go."
+      "open": "Right folder: you ride the lift up.",
+      "skill": "Right folder"
     },
     "launch": {
       "name": "Launch Field gate",
-      "locked": "Dara only lets in game makers. You need Godot, the game engine, first.",
+      "locked": "Dara only lets in game makers. You need the Godot skill first.",
       "help": "Gus the Mountain goat teaches Godot on Mount Godot.",
-      "open": "The gate swings open. The Launch Field is just ahead."
+      "open": "Godot: the gate recognises a game maker.",
+      "skill": "Godot"
     }
   },
   "places": {
