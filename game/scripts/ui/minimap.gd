@@ -1,5 +1,5 @@
 extends Control
-## A small map: ground colours, animals, closed gates (red), open gates (green), me and the others.
+## A small map: ground colours, animals, obstacles you cannot pass yet (red) or can (green), me and the others.
 
 var world: Node2D
 var tex: ImageTexture

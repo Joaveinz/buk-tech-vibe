@@ -18,56 +18,56 @@
       "name": "Thick fog",
       "locked": "Thick fog covers the path. Without the Lantern light skill you cannot find your way through it.",
       "help": "Ember the Fox in the clearing makes lanterns. (Lantern = OpenCode, your AI helper.)",
-      "open": "With your lantern you can see the path through the fog.",
+      "open": "Your lantern lights a bubble of clear air around you, so you can walk through the fog.",
       "skill": "Lantern light"
     },
-    "bridge": {
-      "name": "Toll bridge",
-      "locked": "The bridge has a gap and a toll keeper. Without Coin sense (knowing about credits and models) you cannot cross.",
+    "river": {
+      "name": "Deep river",
+      "locked": "The river is far too deep to wade. Without Coin sense (knowing about credits and models) you cannot cross it.",
       "help": "Mags the Magpie at the Magpie Market explains credits and models. Fetch her coins first.",
-      "open": "Coin sense: you know the price, so the toll keeper lets you cross.",
+      "open": "Coin sense: golden coins rise under your feet like stepping stones.",
       "skill": "Coin sense"
     },
-    "runes": {
-      "name": "Rune door",
-      "locked": "The door is covered in runes that only open for a clear question. You need the skill Asking well.",
+    "hedge": {
+      "name": "Whispering hedge",
+      "locked": "A thorny hedge whispers questions at you. It only lets through those who know how to ask well.",
       "help": "Hazel the Hedgehog teaches how to ask the AI helper and when to say yes or no.",
-      "open": "Asking well: the runes read \"Please come in\" and you pass.",
+      "open": "Asking well: the hedge hears a clear question and the thorns lean away.",
       "skill": "Asking well"
     },
-    "dam": {
-      "name": "Beaver dam",
-      "locked": "The dam is covered in tiny writing. You need the skill Reading files, from an editor, to find the way over.",
+    "ravine": {
+      "name": "Misty ravine",
+      "locked": "A misty ravine drops away into the dark. Only a spyglass shows where the solid path is hidden.",
       "help": "Otto the Otter lends spyglasses. (Spyglass = VS Code, which lets you read files.)",
-      "open": "Reading files: your spyglass shows the path across the dam.",
+      "open": "Reading files: through your spyglass you can see the hidden path and follow it.",
       "skill": "Reading files"
     },
-    "lock": {
-      "name": "Git lock",
-      "locked": "This lock is Git-shaped and Clover's burrows lie beyond. Cloning needs Git, so you need the Git skill first.",
+    "thicket": {
+      "name": "Tangle of branches",
+      "locked": "A thicket of tangled branches blocks the way. Only someone who knows Git can follow the right branch through.",
       "help": "Beau the Beaver builds with Git. Visit him in the Beaver Dam Valley.",
-      "open": "Git: the lock knows you and lets you by.",
+      "open": "Git: you know your branches, and the right one leads you through.",
       "skill": "Git"
     },
-    "boulder": {
-      "name": "Big boulder",
-      "locked": "A boulder fills the tunnel. Only those who can clone the project know the trick to squeeze past.",
+    "rockfall": {
+      "name": "Rockfall",
+      "locked": "Rocks have fallen and filled the tunnel. Only someone who can clone things knows how to slip a copy of themselves past.",
       "help": "Clover the Rabbit knows how to clone the project. She is right behind you.",
-      "open": "Cloning: you know the trick and squeeze past the boulder.",
+      "open": "Cloning: a copy of you slips between the rocks, and you follow.",
       "skill": "Cloning"
     },
-    "lift": {
-      "name": "Rope lift",
-      "locked": "The rope lift only works for those who know which folder holds the project. You need the Right folder skill.",
+    "cliff": {
+      "name": "Cliff face",
+      "locked": "A sheer cliff. You can only climb it if you know which folder holds the project, because the rope hangs from there.",
       "help": "Molly the Mole shows which folder to open. Find her in the Moleworks Hills.",
-      "open": "Right folder: you ride the lift up.",
+      "open": "Right folder: you find the rope and climb the cliff.",
       "skill": "Right folder"
     },
-    "launch": {
-      "name": "Launch Field gate",
-      "locked": "Dara only lets in game makers. You need the Godot skill first.",
+    "gorge": {
+      "name": "Starless gorge",
+      "locked": "A gorge as dark as the night sky with no stars. Only game makers who have Godot can light the way across.",
       "help": "Gus the Mountain goat teaches Godot on Mount Godot.",
-      "open": "Godot: the gate recognises a game maker.",
+      "open": "Godot: a trail of stars lights your way across the gorge.",
       "skill": "Godot"
     }
   },

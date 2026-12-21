@@ -4,7 +4,7 @@ All files are plain JSON in `game/data/`. Structure (ids, rules, answers) is lan
 
 | File | What it holds |
 | --- | --- |
-| `world.json` | Map size, `carve` rectangles (terrain, in order), `gates` (rect, `requires` lesson ids = the skill needed, `helper` placement; the obstacle always looks the same, `kind` picks its drawing), `placements` (animal positions), acorns, spawn, Grove Tree. Tile coordinates, 32 px per tile. Everything not carved is forest. |
+| `world.json` | Map size, `carve` rectangles (terrain, in order), `gates` (rect, `requires` lesson ids = the skill needed, `helper` placement, `kind` one of `fog`, `river`, `hedge`, `ravine`, `thicket`, `rockfall`, `cliff`, `gorge` for the terrain drawing and the avatar skill effect; the obstacle always looks the same), `placements` (animal positions), acorns, spawn, Grove Tree. Tile coordinates, 32 px per tile. Everything not carved is forest. |
 | `lessons.json` | Per lesson: `id`, `main` (journey) or side quest, `requires`, `at` (placement id), `steps` (count), `hat`, `glossary` ids, and the `challenge`. |
 | `animals.json` | Art parameters per species (colours, ears, tail, face). |
 | `en/lessons.json` | Per lesson id: `title`, `tagline`, `story` (lines), `explain`, `steps`, `challenge` texts, `hints`, `done`, `reward`. |

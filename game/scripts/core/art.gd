@@ -357,3 +357,48 @@ static func marker(c: CanvasItem, kind: String, at: Vector2, t: float) -> void:
 			blob(c, p, 12, 12, Color("a6a6b8"), 3.0)
 			c.draw_rect(Rect2(p + Vector2(-5, -1), Vector2(10, 8)), OUTLINE)
 			c.draw_arc(p + Vector2(0, -2), 4, PI, TAU, 8, OUTLINE, 2.0)
+
+
+## What a skilled player's avatar shows while crossing an obstacle. phase "under" is drawn before the
+## body (on the ground), "over" after it. Origin (0,0) is the feet. Obstacle kinds match gate_node.gd.
+static func skill_effect(c: CanvasItem, kind: String, t: float, phase: String) -> void:
+	match [kind, phase]:
+		["fog", "over"]:
+			c.draw_circle(Vector2(0, -30), 78, Color(1.0, 0.92, 0.55, 0.14))
+			c.draw_circle(Vector2(0, -30), 50, Color(1.0, 0.92, 0.55, 0.2))
+			c.draw_circle(Vector2(0, -30), 28, Color(1.0, 0.95, 0.7, 0.25))
+		["river", "under"]:
+			for p in [Vector2(-16, -4), Vector2(12, 4), Vector2(-2, 14), Vector2(20, -10)]:
+				blob(c, p + Vector2(0, sin(t * 3.0 + p.x) * 1.5), 11, 6, Color("ffd23f"), 2.5)
+				c.draw_line(p + Vector2(-5, 0), p + Vector2(5, 0), Color("c9961a"), 2.0)
+		["hedge", "over"]:
+			emote(c, 2, Vector2(0, -92 + sin(t * 4.0) * 3.0))
+			for i in 4:
+				var a := t * 1.5 + i * TAU / 4.0
+				c.draw_circle(Vector2(cos(a) * 26, -30 + sin(a) * 30), 3.0, Color(0.85, 0.6, 1.0, 0.9))
+		["ravine", "under"]:
+			c.draw_rect(Rect2(-22, -10, 44, 20), Color(1.0, 0.85, 0.4, 0.45))
+			c.draw_rect(Rect2(-22, -10, 44, 20), Color(1.0, 0.95, 0.7, 0.8), false, 2.0)
+		["ravine", "over"]:
+			c.draw_arc(Vector2(24, -34), 12, 0, TAU, 20, OUTLINE, 5.0)
+			c.draw_arc(Vector2(24, -34), 12, 0, TAU, 20, Color("9be4ff"), 2.5)
+			thick_line(c, Vector2(32, -26), Vector2(40, -16), Color("c9a050"), 3.0)
+		["thicket", "under"]:
+			var nodes := [Vector2(0, 0), Vector2(-16, 12), Vector2(16, 12), Vector2(-26, 24), Vector2(6, 26)]
+			for e in [[0, 1], [0, 2], [1, 3], [2, 4]]:
+				c.draw_line(nodes[e[0]], nodes[e[1]], Color("ffd23f"), 3.0)
+			for i in nodes.size():
+				blob(c, nodes[i], 5, 5, Color("5fd068") if i % 2 == 0 else Color("ffd23f"), 1.5)
+		["rockfall", "over"]:
+			for off in [Vector2(20, -44), Vector2(28, -36)]:
+				c.draw_rect(Rect2(off, Vector2(14, 18)), OUTLINE)
+				c.draw_rect(Rect2(off + Vector2(1.5, 1.5), Vector2(11, 15)), Color("e9f0ff"))
+			c.draw_line(Vector2(31, -30), Vector2(40, -30), Color("6a7aa8"), 1.5)
+		["cliff", "over"]:
+			var top := -150.0 + sin(t * 2.0) * 2.0
+			thick_line(c, Vector2(8, -52), Vector2(8, top), Color("d8b070"), 3.0)
+			blob(c, Vector2(8, top), 5, 5, Color("c9ccd6"), 2.0)
+		["gorge", "under"]:
+			for i in 5:
+				var a := t * 1.2 + i * TAU / 5.0
+				star(c, Vector2(cos(a) * 22, 6 + sin(a) * 8), 5.0, Color("ffe14d"))

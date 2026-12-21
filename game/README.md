@@ -1,6 +1,6 @@
 # Vibe Grove
 
-A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: OpenCode, VS Code, Git, the project folder, Godot, credits and models, and starting their own game. Walk a 2D world together, talk to animals, finish small challenges, and learn the skills that let you pass the obstacles on the way. Obstacles never move; only players who learned the skill can cross them.
+A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: OpenCode, VS Code, Git, the project folder, Godot, credits and models, and starting their own game. Walk a 2D world together, talk to animals, finish small challenges, and learn the skills that let you cross the terrain in your way: fog, rivers, hedges, ravines, thickets, rockfalls, cliffs and gorges. The terrain never moves; only players who learned the skill can cross it, and their character shows how while they do.
 
 ![fog gate](../docs/grove-screenshots/fog_locked.png)
 

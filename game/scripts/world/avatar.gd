@@ -11,6 +11,7 @@ var hand := false
 var mentor := false
 var is_me := false
 var target := Vector2.ZERO
+var effect := ""          # the obstacle this player is crossing with the skill ("" = none)
 var moving := false
 var facing := 1
 var _t := 0.0
@@ -49,7 +50,11 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
+	if effect != "":
+		Art.skill_effect(self, effect, _t, "under")
 	Art.player(self, color, "crown" if (finished and hat == "") else hat, _t, moving, facing)
+	if effect != "":
+		Art.skill_effect(self, effect, _t, "over")
 	if finished:
 		Art.star(self, Vector2(-26, -52), 7, Color("ffe14d"))
 	# Name tag with a dark outline so it reads on any ground.

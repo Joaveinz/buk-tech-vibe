@@ -78,7 +78,7 @@
    ]
   },
   {
-   "t": "bridge",
+   "t": "path",
    "rect": [
     58,
     31,
@@ -284,12 +284,12 @@
    "helper": "ember_nest"
   },
   {
-   "id": "bridge",
-   "kind": "bridge",
+   "id": "river",
+   "kind": "river",
    "rect": [
-    59,
+    58,
     31,
-    2,
+    4,
     4
    ],
    "requires": [
@@ -298,8 +298,8 @@
    "helper": "mags"
   },
   {
-   "id": "runes",
-   "kind": "runes",
+   "id": "hedge",
+   "kind": "hedge",
    "rect": [
     70,
     18,
@@ -312,8 +312,8 @@
    "helper": "hazel"
   },
   {
-   "id": "dam",
-   "kind": "dam",
+   "id": "ravine",
+   "kind": "ravine",
    "rect": [
     81,
     6,
@@ -326,8 +326,8 @@
    "helper": "otto"
   },
   {
-   "id": "lock",
-   "kind": "lock",
+   "id": "thicket",
+   "kind": "thicket",
    "rect": [
     90,
     22,
@@ -340,8 +340,8 @@
    "helper": "beau"
   },
   {
-   "id": "boulder",
-   "kind": "boulder",
+   "id": "rockfall",
+   "kind": "rockfall",
    "rect": [
     88,
     49,
@@ -354,8 +354,8 @@
    "helper": "clover"
   },
   {
-   "id": "lift",
-   "kind": "lift",
+   "id": "cliff",
+   "kind": "cliff",
    "rect": [
     51,
     58,
@@ -368,8 +368,8 @@
    "helper": "molly"
   },
   {
-   "id": "launch",
-   "kind": "launch",
+   "id": "gorge",
+   "kind": "gorge",
    "rect": [
     23,
     58,

@@ -129,6 +129,8 @@ func validate() -> Array:
 	var gate_ids := {}
 	for g in world.get("gates", []):
 		gate_ids[g["id"]] = true
+		if not ["fog", "river", "hedge", "ravine", "thicket", "rockfall", "cliff", "gorge"].has(g.get("kind", "")):
+			errs.append("gate %s has unknown kind %s" % [g["id"], g.get("kind", "")])
 		for r in g.get("requires", []):
 			if not lessons.has(r):
 				errs.append("gate %s requires unknown lesson %s" % [g["id"], r])

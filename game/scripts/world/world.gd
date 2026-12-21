@@ -179,6 +179,7 @@ func _physics_process(delta: float) -> void:
 		Sfx.play("step", randf_range(0.8, 1.2))
 		_step_timer = 0.3
 	_last_step_pos = my_pos
+	_update_effects()
 	camera.position = my_pos
 	_update_nearby()
 	_publish_for_tests(delta)
@@ -225,6 +226,23 @@ func _reconcile() -> void:
 			my_pos = my_pos.lerp(sp, 0.12) if gap < 80.0 else sp
 	else:
 		_still_time = 0.0
+
+
+## While a player stands inside an obstacle they may pass, their avatar shows the skill.
+func _update_effects() -> void:
+	for id in avatars:
+		var a: Node2D = avatars[id]
+		var done_set: Dictionary = client.done()
+		if id != client.my_id:
+			done_set = {}
+			for lid in client.roster.get(id, {}).get("done", []):
+				done_set[lid] = true
+		a.effect = ""
+		for i in map.gates.size():
+			var r: Rect2i = map.gates[i]["rect"]
+			var px := Rect2(r.position * WorldMap.TILE, r.size * WorldMap.TILE).grow(6)
+			if px.has_point(a.position) and map.gate_open(i, done_set):
+				a.effect = map.gates[i]["kind"]
 
 
 func _update_nearby() -> void:
