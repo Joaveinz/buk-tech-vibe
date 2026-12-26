@@ -17,11 +17,14 @@ import asyncio
 import gzip
 import mimetypes
 import os
+from pathlib import Path
+import re
 import shutil
 import signal
 import socket
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.dirname(HERE)
@@ -41,6 +44,46 @@ def find_godot(explicit):
         if found:
             return found
     return None
+
+
+def camp_url(saved):
+    address = os.environ.get("VIBE_ACTIVATION_URL", "").strip()
+    if not address:
+        previous = saved.read_text(encoding="utf-8").strip() if saved.is_file() else ""
+        hint = " [%s]" % previous if previous else ""
+        address = input("Activation HTTPS address from the camp desk%s: " % hint).strip() or previous
+    address = address.removesuffix("/")
+    if len(address) > 255 or not re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+", address):
+        sys.exit("Use the HTTPS address only, without a path, query, port or card code.")
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    saved.write_text(address + "\n", encoding="utf-8")
+    return address
+
+
+def check_host(godot, web_root):
+    try:
+        version = subprocess.check_output([godot, "--version"], text=True, timeout=15).strip()
+    except (OSError, subprocess.SubprocessError):
+        sys.exit("Cannot run Godot. Set GODOT to the Godot 4.8 executable.")
+    if not version.startswith("4.8."):
+        sys.exit("This build needs Godot 4.8. Found " + version)
+    for name in ("index.html", "index.js", "index.wasm", "index.pck"):
+        path = Path(web_root) / name
+        if not path.is_file() or path.stat().st_size < 1024:
+            sys.exit("Missing or incomplete web export: " + name)
+    print("Python %s, Godot %s and browser files found." % (sys.version.split()[0], version), flush=True)
+    # A fresh checkout needs Godot's script class cache before a headless launch.
+    subprocess.run([godot, "--headless", "--path", GAME, "--import"], check=True)
+    with TemporaryDirectory() as tmp:
+        for suite in ("data", "rules"):
+            result = subprocess.run([godot, "--headless", "--path", GAME, "res://tests/run_tests.tscn"],
+                                    env=dict(os.environ, TEST_ONLY=suite, TEST_TMP=tmp), timeout=90,
+                                    text=True, errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            summary = re.search(r"\d+ checks, 0 failed", result.stdout)
+            if result.returncode or not summary or "SCRIPT ERROR:" in result.stdout:
+                sys.exit(result.stdout + "\nGodot " + suite + " checks failed.")
+            print(suite, summary.group())
+    print("Host checks passed. Test Wi-Fi from another laptop after starting the game.")
 
 
 def lan_addresses():
@@ -175,6 +218,9 @@ async def main_async(args, godot_proc):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="check the host setup without serving the game")
+    mode.add_argument("--camp", action="store_true", help="set or reuse the camp desk's activation address")
     ap.add_argument("--port", type=int, default=9080, help="public port (default 9080)")
     ap.add_argument("--internal-port", type=int, default=0, help="private port for the Godot server (default: port + 1)")
     ap.add_argument("--godot", help="path to the Godot 4 program (or set GODOT)")
@@ -183,6 +229,8 @@ def main():
     ap.add_argument("--mentor-code", default="", help="secret word that lets mentors roam freely")
     ap.add_argument("--no-godot", action="store_true", help="do not start Godot; one is already running on the internal port")
     args = ap.parse_args()
+    if args.no_godot and (args.camp or args.check):
+        ap.error("--camp and --check require a local Godot installation")
     args.internal_port = args.internal_port or args.port + 1
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))   # so the Godot server is stopped too
     proc = None
@@ -190,6 +238,15 @@ def main():
         godot = find_godot(args.godot)
         if not godot:
             sys.exit("Godot was not found. Install Godot 4, then run:  python3 tools/serve.py --godot /path/to/godot   (or set GODOT)")
+        if args.check:
+            check_host(godot, args.web_root)
+            return
+        if args.camp:
+            cache = Path(GAME) / ".godot"
+            if not (cache / "global_script_class_cache.cfg").is_file():
+                check_host(godot, args.web_root)
+            os.environ["VIBE_ACTIVATION_URL"] = camp_url(cache / "activation-url.txt")
+            print("Molly's activation link:", os.environ["VIBE_ACTIVATION_URL"])
         cmd = [godot, "--headless", "--path", GAME, "--", "--server", "--port", str(args.internal_port), "--bind", "127.0.0.1"]
         if args.save:
             cmd += ["--save", args.save]

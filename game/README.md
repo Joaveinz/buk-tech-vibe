@@ -10,7 +10,7 @@ A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: 
 - **Desktop game:** open the `game/` folder in Godot 4.8 and press F5, then type the same address (`192.168.1.20:9080`).
 - Keys: **WASD** or arrows move, **E** talks, **Enter** chats, **1-6** emotes, **H** raises your hand, **T** changes hat, **G** word list, **M** sound on/off. Mouse: click to walk, click an animal, mouse wheel zooms.
 
-No account, key or card is needed. Never type secrets into the game.
+No account, key or card is needed to play. Never type secrets into the game. If your mentor offers card activation, open the starter folder in OpenCode first. Tick that step in Molly's lesson and choose **Activate card**. Check the browser address with your mentor, then enter the code on the separate page. Copy the key into the project's OpenRouter connection. Return to the game when connected.
 
 ### Black screen in a browser?
 
@@ -18,6 +18,23 @@ No account, key or card is needed. Never type secrets into the game.
 - **"Could not connect":** some browser security add-ons block `ws://` addresses on plain HTTP pages. Open `http://<address>:9080/check` to test the connection outside the game.
 
 ## Run a server (mentors)
+
+### Host the camp game on a second laptop
+
+Use Python 3.9+ and Godot 4.8. The browser build is included. From the repository root, run
+
+```sh
+python3 game/tools/serve.py --check
+python3 game/tools/serve.py --camp
+```
+
+On Windows use `py -3` in place of `python3`. If Godot is outside PATH, add `--godot "/path/to/godot"` to each command. The first command checks the web files, imports the project and runs the data and rules tests without opening a game server.
+
+For rehearsal add `--save "$HOME/grove-rehearsal.json"` to the second command so the real session starts clean. Paste the HTTPS address shown on the other laptop's camp desk. The game remembers it locally. On restart compare it with the desk and press Enter to reuse it, or paste a replacement. An existing `VIBE_ACTIVATION_URL` overrides the prompt. No keys, participant list or ngrok installation are needed here.
+
+Share the printed **Wi-Fi game address** on port 9080. Test `/check` and join from a second computer. If guest Wi-Fi isolates participants, ask the venue for a network that permits access to the host on TCP 9080. Show the separate activation address so players can compare it with Molly's link before entering a code. During rehearsal confirm the page says **PRACTICE ONLY**. Use a sample card from the desk. Stop with Ctrl+C and restart once to check saved progress.
+
+### Other ways to host
 
 You need Godot 4.8 and Python 3 on one laptop. Everyone must be on the same Wi-Fi.
 
@@ -35,6 +52,10 @@ It prints the addresses to give out. One port (9080) serves the web page and the
 - **Without Python (desktop clients only):** `godot --headless --path game -- --server --port 9080 --mentor-code WORD`.
 - **Small group, no server laptop:** press **Host a Grove here** on the title screen (desktop game only). Others join with the host's address.
 - Progress is saved on the server in a JSON file, so restarting the server or reconnecting keeps everyone's progress. Players keep an identity in their own `identity.json` (the browser keeps it in its own storage). Do not share it; it is the key to their progress.
+
+## Optional activation link
+
+Set `VIBE_ACTIVATION_URL` in the game server's environment before launching it. Use the same HTTPS origin shown on the admin laptop, for example `https://cards.example.org`. For a rehearsal on one computer, use `http://127.0.0.1:9183`. Leave it unset to run without the button. The game sends only the public link to players. It never needs a management key or a roster. The separate activation server handles the printed codes and one-time key delivery.
 
 ## Build the web version
 

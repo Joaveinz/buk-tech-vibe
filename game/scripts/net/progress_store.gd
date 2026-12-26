@@ -22,6 +22,11 @@ func load_file() -> void:
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	if parsed is Dictionary and parsed.get("version", 0) == VERSION:
 		records = parsed.get("players", {})
+		# JSON decodes numbers as floats. Step checkboxes and activation use integer indices.
+		for rec in records.values():
+			for steps in rec.get("steps", {}).values():
+				for i in steps.size():
+					steps[i] = int(steps[i])
 
 
 func save_file() -> bool:

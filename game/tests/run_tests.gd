@@ -27,6 +27,7 @@ func _main() -> void:
 		_test_data()
 	if only == "" or only == "rules":
 		_test_world_rules()
+		_test_activation()
 		_test_server_rules()
 	if only == "" or only == "live":
 		await _test_live()
@@ -147,6 +148,35 @@ func _join(s: GameServer, peer: int, pid: String, code := "") -> void:
 	s.on_join(peer, pid, "Tester%d" % peer, 1, "linux", code, GameServer.PROTOCOL)
 
 
+func _test_activation() -> void:
+	var url := "https://cards.example.org"
+	ok(Web.activation_url(url + "/") == url, "HTTPS activation address")
+	for value in ["http://192.168.1.10:9182", "file:///tmp", url + "?code=abc", url + "/admin", "https://a@b.io", 7]:
+		ok(Web.activation_url(value).is_empty(), "unsafe activation address rejected")
+	var panel := preload("res://scripts/ui/lesson_panel.gd").new()
+	panel.client = GameClient.new()
+	panel.lesson = "openfolder"
+	panel.body = VBoxContainer.new()
+	panel.client.state = {"activation_url": url, "steps": {}}
+	panel._build_steps()
+	var buttons := panel.body.get_child_count()
+	var save := tmp + "/activation.json"
+	var store := ProgressStore.new(save)
+	store.get_or_create("test").steps.openfolder = [0, 1, 2]
+	ok(store.save_file(), "save project steps")
+	panel.client.state.steps = ProgressStore.new(save).records["test"].steps
+	UiKit.clear(panel.body)
+	panel._build_steps()
+	ok(panel.body.get_child_count() == buttons + 2, "card link appears after opening the project")
+	panel.client.state.activation_url = ""
+	UiKit.clear(panel.body)
+	panel._build_steps()
+	ok(panel.body.get_child_count() == buttons, "activation is optional")
+	panel.client.free()
+	panel.body.free()
+	panel.free()
+
+
 func _test_server_rules() -> void:
 	print("\n== server rules ==")
 	var save := tmp + "/rules.json"
@@ -158,6 +188,8 @@ func _test_server_rules() -> void:
 	_join(s, 3, "playerbbbbbbbb02")
 	var a: GameServer.Player = s.players[2]
 	var b: GameServer.Player = s.players[3]
+	s.activation_url = "https://cards.example.org"
+	ok(s.public_state(a)["activation_url"] == s.activation_url and not a.rec.has("activation_url"), "activation link stays out of saves")
 	ok(a.pos == s.world.spawn, "new player spawns at the nest")
 	# Without finishing welcome, opencode is locked.
 	a.pos = s.world.placements["ember_nest"]["pos"]

@@ -365,6 +365,8 @@
   },
   "openfolder": {
     "title": "Dig in the Right Place: open the folder",
+    "activate": "Activate card · Open in browser",
+    "check_address": "Check this address with your mentor before entering a code. If the button does not work, visit",
     "tagline": "Open the project folder in VS Code and in OpenCode.",
     "story": [
       "Hm? Who is there? I cannot see well. Oh, a traveller. I am Molly.",
@@ -395,7 +397,7 @@
       },
       {
         "text": {
-          "all": "Check the model picker again. DeepSeek V4.1 Flash Free should be listed under OpenCode. Ask a mentor if it is missing."
+          "all": "Find DeepSeek V4.1 Flash Free in the model picker. If you have a card, activate it below or ask a mentor for the link. Connect OpenRouter inside this project, then return here. You can also keep playing for free."
         }
       }
     ],
@@ -514,17 +516,17 @@
     "steps": [
       {
         "text": {
-          "all": "Open the model picker in OpenCode. Find the two groups: OpenCode (free) and OpenRouter (paid, needs a key)."
+          "all": "Remember the two groups: OpenCode (free) and OpenRouter (paid, needs a key). The camp models appear when you open the starter folder later."
         }
       },
       {
         "text": {
-          "all": "If a mentor gives you an OpenRouter key, put it in OpenCode's credential or connection settings, never in a game file, never in chat. If you have no key, that is fine."
+          "all": "Keep your card private. Wait until Molly helps you open the starter folder before you activate it. Never put a code or key in game chat."
         }
       },
       {
         "text": {
-          "all": "Try switching the model and back to DeepSeek V4.1 Flash Free in the same chat. Do not spend credits unless you want to."
+          "all": "Find the model picker. When you need to save credits, switch back to DeepSeek V4.1 Flash Free in the same chat."
         }
       }
     ],

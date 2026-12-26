@@ -9,6 +9,17 @@ static func available() -> bool:
 	return OS.has_feature("web")
 
 
+## Only the public page address travels through the game, never a code or key.
+static func activation_url(value: Variant) -> String:
+	if not value is String:
+		return ""
+	var url: String = value.strip_edges().trim_suffix("/")
+	if url == "http://127.0.0.1:9183":
+		return url
+	var allowed := RegEx.create_from_string("^https://[a-z0-9-]+(?:[.][a-z0-9-]+)+$")
+	return url if url.length() <= 255 and allowed.search(url) != null else ""
+
+
 ## ?name=Ana  ->  query("name") == "Ana"
 static func query(key: String) -> String:
 	if not available():

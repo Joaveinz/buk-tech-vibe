@@ -32,6 +32,7 @@ class Player extends RefCounted:
 var world: WorldMap
 var store: ProgressStore
 var mentor_code := ""
+var activation_url := ""
 var sender: Callable = Callable()        ## (peer_id: int, method: String, args: Array)
 var kicker: Callable = Callable()        ## (peer_id: int)
 var players: Dictionary = {}             ## peer id -> Player
@@ -47,6 +48,7 @@ func setup(save_path: String, code: String = "") -> void:
 	world = WorldMap.new(Content.world, Content.lessons)
 	store = ProgressStore.new(save_path)
 	mentor_code = code
+	activation_url = Web.activation_url(OS.get_environment("VIBE_ACTIVATION_URL"))
 
 
 func _physics_process(delta: float) -> void:
@@ -432,6 +434,7 @@ func public_state(p: Player) -> Dictionary:
 		"done": r["done"], "steps": r["steps"], "challenge_ok": r["challenge_ok"], "parts": r["parts"],
 		"fireflies": r["fireflies"], "acorns": r["acorns"], "hat": r["hat"], "hats": unlocked_hats(r),
 		"os": r["os"], "name": r["name"], "color": r["color"],
+		"activation_url": activation_url,
 	}
 
 

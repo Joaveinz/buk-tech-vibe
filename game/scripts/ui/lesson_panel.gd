@@ -322,6 +322,11 @@ func _build_steps() -> void:
 			Sfx.play("tick", 1.2 if on else 0.8)
 			client.set_step(lesson, i, on))
 		body.add_child(cb)
+	if lesson == "openfolder" and (2 in ticked or _done()):
+		var url := Web.activation_url(client.state.get("activation_url", ""))
+		if url != "":
+			body.add_child(UiKit.button(t["activate"], func(): OS.shell_open(url)))
+			_add_text(t["check_address"] + " " + url, 17, UiKit.ACCENT)
 	body.add_child(UiKit.label(Content.ui("steps_help"), 15, Color("b9b1d9"), true))
 # ------------------------------------------------------------------ challenge
 
