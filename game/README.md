@@ -10,7 +10,7 @@ A multiplayer Godot 4.8 game that teaches camp participants to set up their PC: 
 - **Desktop game:** open the `game/` folder in Godot 4.8 and press F5, then type the same address (`192.168.1.20:9080`).
 - Keys: **WASD** or arrows move, **E** talks, **Enter** chats, **1-6** emotes, **H** raises your hand, **T** changes hat, **G** word list, **M** sound on/off. Mouse: click to walk, click an animal, mouse wheel zooms.
 
-No account, key or card is needed to play. Never type secrets into the game. If your mentor offers card activation, open the starter folder in OpenCode first. Tick that step in Molly's lesson and choose **Activate card**. Check the browser address with your mentor, then enter the code on the separate page. Copy the key into the project's OpenRouter connection. Return to the game when connected.
+You need a camp card to finish Molly's lesson. Open the starter folder in OpenCode, tick that step and choose **Activate my card in browser**. If the button is missing, ask a mentor for the activation page. Check the address with your mentor. Enter the code only on that page and copy the key into the project's OpenRouter connection. Never enter a code or key in the game. If you're already connected, keep using your existing key. Confirm activation in the fifth checkbox. Finish all five steps, collect the three scrolls and talk to Molly again.
 
 ### Black screen in a browser?
 
@@ -53,9 +53,9 @@ It prints the addresses to give out. One port (9080) serves the web page and the
 - **Small group, no server laptop:** press **Host a Grove here** on the title screen (desktop game only). Others join with the host's address.
 - Progress is saved on the server in a JSON file, so restarting the server or reconnecting keeps everyone's progress. Players keep an identity in their own `identity.json` (the browser keeps it in its own storage). Do not share it; it is the key to their progress.
 
-## Optional activation link
+## Camp card activation
 
-Set `VIBE_ACTIVATION_URL` in the game server's environment before launching it. Use the HTTPS address of the activation page, with an optional path, for example `https://cards.example.org` or `https://grove.ghostbird.nl/activate`. For a rehearsal on one computer, use `http://127.0.0.1:9183`. Leave it unset to run without the button. The game sends only the public link to players. It never needs a management key or a roster. The separate activation server handles the printed codes and one-time key delivery.
+Set `VIBE_ACTIVATION_URL` in the game server's environment before launching it. Use the HTTPS address of the activation page, with an optional path, for example `https://cards.example.org` or `https://grove.ghostbird.nl/activate`. For a rehearsal on one computer, use `http://127.0.0.1:9183` and a practice card. Without a URL, Molly directs players to a mentor. The game requires the player's confirmation in both cases. Only the separate activation server verifies codes and delivers keys. The game never needs a management key or a roster.
 
 ## Build the web version
 

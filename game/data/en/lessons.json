@@ -11,7 +11,8 @@
     "explain": [],
     "steps": [],
     "challenge": {
-      "intro": "Catch the three nest sparks. Walk into them.",
+      "intro": "Walk into the three nest sparks, then come back and talk to me.",
+      "objective": "Catch the nest sparks",
       "parts": {
         "spark1": {
           "label": "Nest spark",
@@ -353,45 +354,52 @@
     }
   },
   "openfolder": {
-    "title": "Dig in the Right Place: open the folder",
-    "activate": "Activate card · Open in browser",
-    "check_address": "Check this address with your mentor before entering a code. If the button does not work, visit",
-    "tagline": "Open the project folder in VS Code and in OpenCode.",
+    "title": "Open your project folder",
+    "start": "Let's find my project!",
+    "steps_heading": "Tick each step as you go",
+    "card": "Camp card required",
+    "card_locked": "Open the folder in OpenCode and tick step 3 to activate your card.",
+    "card_help": "Activate your card, then add the key to OpenRouter in OpenCode.",
+    "card_mentor": "Ask a mentor for the activation page. Never enter a code or key in the game.",
+    "activate": "Activate my card in browser",
+    "check_address": "Before entering your code, check this address with a mentor:",
+    "tagline": "Open the same project in VS Code and OpenCode.",
     "story": [
-      "Hm? Who is there? I cannot see well. Oh, a traveller. I am Molly.",
-      "Before I dig, I always check which folder I am in. Dig in the wrong place and you find nothing.",
-      "OpenCode works the same way. It only sees the folder you open. It reads AGENTS.md in that folder to learn the rules of this camp.",
-      "Open the wrong folder and the AI does not know the plan. Let me help you find the right one."
-    ],
-    "explain": [
-      "The right folder is the one with AGENTS.md directly inside it. Look for AGENTS.md, opencode.json and docs.",
-      "Do not open a folder above or below it. One folder too high is a common mistake.",
-      "AGENTS.md is a file with instructions for the AI helper."
+      "Oh! A visitor! I'm Molly. I once dug a whole tunnel in the wrong place. Now I always check where I start.",
+      "Remember the project you downloaded with Clover? Let's make sure OpenCode starts in the right folder.",
+      "Look for AGENTS.md. That's where your AI helper finds the camp instructions. Open the folder that has that file right inside it."
     ],
     "steps": [
       {
         "text": {
-          "all": "In VS Code, choose File, then Open Folder. Pick the folder that contains AGENTS.md (the project you cloned or unpacked)."
+          "all": "In VS Code, choose File > Open Folder and select the project you cloned or unpacked."
         }
       },
       {
         "text": {
-          "all": "Check the left bar in VS Code. You should see AGENTS.md, opencode.json, README.md and a docs folder, right at the top."
+          "all": "Check that AGENTS.md, opencode.json and docs appear directly inside that folder."
         }
       },
       {
         "text": {
-          "all": "In OpenCode, open the same folder (look for Open project or Open folder). Check that the folder name is the same as in VS Code."
+          "all": "In OpenCode, choose Open project or Open folder and select the same folder."
         }
       },
       {
         "text": {
-          "all": "Find DeepSeek V4.1 Flash Free in the model picker. If you have a card, activate it below or ask a mentor for the link. Connect OpenRouter inside this project, then return here. You can also keep playing for free."
+          "all": "Find DeepSeek V4.1 Flash Free under OpenCode in the model picker."
+        }
+      },
+      {
+        "text": {
+          "all": "I've activated my camp card."
         }
       }
     ],
     "challenge": {
-      "intro": "Find the three signs of the right folder. Walk into each scroll.",
+      "objective": "Collect Molly's scrolls",
+      "intro": "Walk into the three scrolls nearby, then come back and talk to me!",
+      "action": "Go find the scrolls",
       "parts": {
         "agents": {
           "label": "AGENTS.md",
@@ -412,7 +420,7 @@
       "In VS Code and OpenCode the folder name should match.",
       "If the model picker is missing the free model, you may have the wrong folder open."
     ],
-    "done": "That's it! Right folder, right lift. Molly pulls the lever up to Mount Godot.",
+    "done": "You found the right folder! Now you can climb the cliff and meet Gus on Mount Godot.",
     "reward": {
       "name": "Mole's map",
       "desc": "Shows which folder is the right one."
@@ -520,7 +528,8 @@
       }
     ],
     "challenge": {
-      "intro": "Collect the three coins in the market. Each one holds a rule.",
+      "intro": "Collect the three coins in the market. Each one holds a rule. Come back and talk to me when you have all three.",
+      "objective": "Collect the market coins",
       "parts": {
         "free": {
           "label": "Coin: free first",

@@ -27,7 +27,9 @@ func _main() -> void:
 		_test_data()
 	if only == "" or only == "rules":
 		_test_world_rules()
+		_test_drawing()
 		_test_activation()
+		await _test_molly()
 		_test_server_rules()
 	if only == "" or only == "live":
 		await _test_live()
@@ -121,6 +123,24 @@ func _test_world_rules() -> void:
 	ok(all_gates_locked, "every gate is closed for a new player")
 
 
+func _test_drawing() -> void:
+	var node := Node2D.new()
+	add_child(node)
+	var bounds := Rect2(-50, -40, 100, 80)
+	node.position = Vector2(-30, 100)
+	ok(Art.in_view(node, bounds), "partially visible artwork still animates")
+	node.position.x = -60
+	ok(not Art.in_view(node, bounds), "offscreen artwork skips redraw")
+	node.scale = Vector2(2, 2)
+	ok(Art.in_view(node, bounds), "scaled artwork resumes redraw on entering the view")
+	node.hide()
+	ok(not Art.in_view(node, bounds), "hidden pickups skip redraw")
+	node.free()
+	var shape := Art.ellipse(Vector2(10, 20), 4, 2, 8)
+	Art.ellipse(Vector2.ZERO, 1, 1, 8)
+	ok(shape.size() == 8 and shape[0].is_equal_approx(Vector2(14, 20)) and shape[2].is_equal_approx(Vector2(10, 22)), "cached circles preserve ellipse size and position")
+
+
 # ---------------------------------------------------------------- server rules without a network
 
 class Outbox extends RefCounted:
@@ -154,28 +174,88 @@ func _test_activation() -> void:
 	ok(Web.activation_url(url + "/activate/") == url + "/activate", "activation address with a path")
 	for value in ["http://192.168.1.10:9182", "file:///tmp", url + "?code=abc", url + "/../admin", "https://a@b.io", 7]:
 		ok(Web.activation_url(value).is_empty(), "unsafe activation address rejected")
-	var panel := preload("res://scripts/ui/lesson_panel.gd").new()
-	panel.client = GameClient.new()
-	panel.lesson = "openfolder"
-	panel.body = VBoxContainer.new()
-	panel.client.state = {"activation_url": url, "steps": {}}
-	panel._build_steps()
-	var buttons := panel.body.get_child_count()
+
+
+class LessonClient extends GameClient:
+	var requested := ""
+	func finish(lesson: String) -> void:
+		requested = lesson
+
+
+func _button(body: Control, text: String) -> Button:
+	for b in body.find_children("*", "Button", true, false):
+		if b.text == text:
+			return b
+	return null
+
+
+func _test_molly() -> void:
+	print("\n== Molly's lesson ==")
+	var world := preload("res://scripts/world/world.gd").new()
+	var client := LessonClient.new()
+	world.client = client
+	world.map = WorldMap.new(Content.world, Content.lessons)
+	client.state = {"activation_url": "https://cards.example.org/activate", "steps": {},
+		"done": {}, "parts": {"openfolder": ["config"]}}
+	for id in Content.main_lessons():
+		if id == "openfolder":
+			break
+		client.state.done[id] = true
+	var hud := preload("res://scripts/ui/hud.gd").new()
+	hud.setup(world)
+	add_child(hud)
+	var panel = hud.lesson_panel
+	var t := Content.lesson_text("openfolder")
+	var molly: Vector2 = world.map.placements["molly"]["pos"]
+	panel.open("openfolder")
+	ok(panel.page == 0 and hud.compass_target() == molly, "an early scroll doesn't skip Molly")
+	panel.show_page(1)
+	ok(hud.quest_sub.text.contains("1/3") and hud.compass_target() == WorldMap.cell_center(Vector2i(70, 58)), "track remaining scrolls")
+	panel.close()
+	panel.open("openfolder")
+	ok(panel.page == 1, "resume the checklist after meeting Molly even before ticking a step")
+	ok(_button(panel.body, t.activate) == null, "card stays hidden until the project is open")
+	var confirmation := "[  ] " + Content.step_text("openfolder", 4, "windows")
+	ok(_button(panel.body, confirmation).disabled, "open the project before confirming activation")
 	var save := tmp + "/activation.json"
 	var store := ProgressStore.new(save)
 	store.get_or_create("test").steps.openfolder = [0, 1, 2]
 	ok(store.save_file(), "save project steps")
-	panel.client.state.steps = ProgressStore.new(save).records["test"].steps
-	UiKit.clear(panel.body)
-	panel._build_steps()
-	ok(panel.body.get_child_count() == buttons + 2, "card link appears after opening the project")
-	panel.client.state.activation_url = ""
-	UiKit.clear(panel.body)
-	panel._build_steps()
-	ok(panel.body.get_child_count() == buttons, "activation is optional")
-	panel.client.free()
-	panel.body.free()
-	panel.free()
+	client.state.steps = ProgressStore.new(save).records["test"].steps
+	client.state_changed.emit()
+	for i in 4:
+		await get_tree().process_frame
+	var card := _button(panel.body, t.activate)
+	ok(card != null and panel.scroll.get_global_rect().encloses(card.get_global_rect()), "card visible without scrolling after restoring step three")
+	var action := _button(panel.body, t.challenge.action)
+	ok(action != null and panel.scroll.get_global_rect().encloses(action.get_global_rect()), "scroll challenge fits below the card")
+	client.state.activation_url = ""
+	client.state_changed.emit()
+	ok(_button(panel.body, t.activate) == null and not _button(panel.body, confirmation).disabled, "mentor can supply a missing activation link")
+	ok(panel.body.get_children().any(func(c): return c is Label and c.text == t.card_mentor), "show mentor instructions without a link")
+	panel.close()
+	client.state.parts.openfolder.append_array(["agents", "docs"])
+	client.state_changed.emit()
+	ok(hud.compass_target() == molly and hud.quest_sub.text == Content.ui("return_to", ["Molly"]), "return to Molly after all scrolls")
+	panel.open("openfolder")
+	ok(panel.page == 1 and _button(panel.body, t.challenge.action) == null and client.requested == "", "no more scrolls needed")
+	client.state.steps.openfolder.append(3)
+	client.state_changed.emit()
+	ok(client.requested == "", "four saved steps and all scrolls still require a camp card")
+	client.state.steps.openfolder.append(4)
+	client.state_changed.emit()
+	ok(client.requested == "openfolder", "finish after confirming card activation")
+	client.state.done.openfolder = true
+	client.state_changed.emit()
+	client.lesson_result.emit("openfolder", true, "")
+	await get_tree().process_frame
+	ok(panel.body.get_child(0).text == Content.ui("lesson_done") and panel.scroll.scroll_vertical == 0, "reward appears first")
+	ok(hud.compass_target() == world.map.placements["gus"]["pos"], "guide the player to Gus")
+	_button(panel.body, Content.ui("review")).pressed.emit()
+	ok(_button(panel.body, t.challenge.action) == null, "review never sends players after collected scrolls")
+	hud.free()
+	client.free()
+	world.free()
 
 
 func _test_server_rules() -> void:
@@ -270,6 +350,16 @@ func _test_server_rules() -> void:
 	s.on_peer_disconnected(3)
 	_join(s, 7, "playerbbbbbbbb02")
 	ok(s.players[7].pos == s.world.spawn, "a saved position behind a closed gate sends the player to the spawn")
+	var player: GameServer.Player = s.players[7]
+	player.pos = s.world.placements["molly"]["pos"]
+	player.rec.done.clone = true
+	player.rec.parts.openfolder = ["agents", "config", "docs"]
+	player.rec.steps.openfolder = [0, 1, 2, 3]
+	s.on_finish(7, "openfolder")
+	ok(not player.rec.done.has("openfolder"), "server refuses to finish Molly without the card step")
+	s.on_set_step(7, "openfolder", 4, true)
+	s.on_finish(7, "openfolder")
+	ok(player.rec.done.has("openfolder"), "server accepts the card confirmation and all other requirements")
 	s.free()
 
 

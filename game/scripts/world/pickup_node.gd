@@ -15,7 +15,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	queue_redraw()
+	if Art.in_view(self, Rect2(-100, -80, 200, 96)):
+		queue_redraw()
 
 
 func _draw() -> void:

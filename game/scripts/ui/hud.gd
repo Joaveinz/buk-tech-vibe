@@ -15,6 +15,7 @@ var root: Control
 var quest_title: Label
 var quest_sub: Label
 var quest_step: Label
+var _quest_target := Vector2.ZERO
 var area_label: Label
 var stats_label: Label
 var chat_log: VBoxContainer
@@ -160,6 +161,7 @@ func _build_overlays() -> void:
 	root.add_child(gate_panel)
 	lesson_panel = LessonPanel.new()
 	lesson_panel.setup(self)
+	lesson_panel.collection_started.connect(_refresh_quest)
 	lesson_panel.visible = false
 	root.add_child(lesson_panel)
 	glossary = Glossary.new()
@@ -178,10 +180,7 @@ func lesson_open() -> bool:
 
 
 func compass_target() -> Vector2:
-	var next := Content.next_lesson(client.done())
-	if next == "":
-		return Vector2.ZERO
-	return world.map.placements[Content.lessons[next]["at"]]["pos"]
+	return _quest_target
 
 
 func set_near_animal(id: String) -> void:
@@ -282,11 +281,21 @@ func toast(text: String, color := UiKit.INK) -> void:
 # ------------------------------------------------------------------ refreshing
 
 func _refresh() -> void:
+	_refresh_quest()
+	_refresh_items()
+	_toast_new_parts()
+	if client.done().has("finale") and not _celebrated:
+		_celebrated = true
+		_celebrate()
+
+
+func _refresh_quest() -> void:
 	var done := client.done()
 	var next := Content.next_lesson(done)
 	var mains := Content.main_lessons()
 	var n_done := mains.filter(func(id): return done.has(id)).size()
 	if next == "":
+		_quest_target = Vector2.ZERO
 		quest_step.text = Content.ui("all_done_step")
 		quest_title.text = Content.ui("all_done")
 		quest_sub.text = Content.ui("all_done_sub")
@@ -296,11 +305,17 @@ func _refresh() -> void:
 		quest_step.text = Content.ui("journey_step", [n_done + 1 if l.get("main", false) else n_done, mains.size()]) if l.get("main", false) else Content.ui("side_quest")
 		quest_title.text = Content.lesson_text(next).get("title", next)
 		quest_sub.text = Content.ui("go_to", [animal])
-	_refresh_items()
-	_toast_new_parts()
-	if done.has("finale") and not _celebrated:
-		_celebrated = true
-		_celebrate()
+		_quest_target = world.map.placements[l["at"]]["pos"]
+		var challenge: Dictionary = l.get("challenge", {})
+		if challenge.get("type") == "collect" and lesson_panel.has_started(next):
+			var got: Array = client.state.get("parts", {}).get(next, [])
+			for part in challenge["parts"]:
+				if part["id"] not in got:
+					var objective: String = Content.lesson_text(next)["challenge"].get("objective", quest_title.text)
+					quest_sub.text = Content.ui("collect_progress", [objective, got.size(), challenge["parts"].size()])
+					_quest_target = WorldMap.cell_center(Vector2i(part["at"][0], part["at"][1]))
+					return
+			quest_sub.text = Content.ui("return_to", [animal])
 
 
 ## Each collected part shows its one-line lesson text. Skipped on the first call so a rejoin does not replay old ones.

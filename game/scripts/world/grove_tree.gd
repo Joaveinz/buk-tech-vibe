@@ -9,7 +9,8 @@ var _t := 0.0
 
 func _process(delta: float) -> void:
 	_t += delta
-	queue_redraw()
+	if Art.in_view(self, Rect2(-112, -180, 224, 220)):
+		queue_redraw()
 
 
 func _draw() -> void:

@@ -45,7 +45,8 @@ func _process(delta: float) -> void:
 			facing = 1 if d.x > 0 else -1
 	_say_left = maxf(0.0, _say_left - delta)
 	_emote_left = maxf(0.0, _emote_left - delta)
-	queue_redraw()
+	if Art.in_view(self, Rect2(-180, -340, 360, 400)):
+		queue_redraw()
 
 
 func _draw() -> void:

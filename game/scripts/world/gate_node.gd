@@ -11,6 +11,7 @@ var is_open := false         # true when THIS player has the skill (affects only
 var _t := 0.0
 var _seed := 0
 var _hat := ""
+var _badge := Node2D.new()
 
 
 func setup(gate: Dictionary) -> void:
@@ -20,16 +21,23 @@ func setup(gate: Dictionary) -> void:
 	_seed = hash(gate["id"])
 	_hat = Content.lessons.get(gate["requires"][0], {}).get("hat", "")
 	position = rect.position
+	# Keep the static terrain's draw commands when only the badge animates.
+	_badge.position = Vector2(rect.size.x / 2.0, -26.0)
+	_badge.draw.connect(_sigil)
+	add_child(_badge)
 
 
 func set_open(value: bool) -> void:
 	is_open = value
-	queue_redraw()
+	_badge.queue_redraw()
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	queue_redraw()
+	if Art.in_view(self, Rect2(Vector2.ZERO, rect.size).grow(72)):
+		_badge.queue_redraw()
+		if kind not in ["thicket", "rockfall", "cliff"]:
+			queue_redraw()
 
 
 func _rng() -> RandomNumberGenerator:
@@ -57,7 +65,6 @@ func _draw() -> void:
 			_cliff(r)
 		"gorge":
 			_gorge(r)
-	_sigil(r)
 
 
 func _fog(r: Rect2) -> void:
@@ -196,12 +203,11 @@ func _gorge(r: Rect2) -> void:
 
 
 ## The skill sigil: a padlock before you have the skill, the skill's badge glowing once you do.
-func _sigil(r: Rect2) -> void:
-	var at := Vector2(r.size.x / 2.0, -26.0)
+func _sigil() -> void:
 	if is_open:
 		var pulse := 0.5 + 0.5 * sin(_t * 3.0)
-		draw_circle(at, 26.0 + pulse * 4.0, Color(1.0, 0.85, 0.3, 0.18 + 0.1 * pulse))
-		Art.blob(self, at, 15, 15, Color("fff3c4"), 3.0)
-		Art.draw_hat(self, _hat, at + Vector2(0, 8), _t)
+		_badge.draw_circle(Vector2.ZERO, 26.0 + pulse * 4.0, Color(1.0, 0.85, 0.3, 0.18 + 0.1 * pulse))
+		Art.blob(_badge, Vector2.ZERO, 15, 15, Color("fff3c4"), 3.0)
+		Art.draw_hat(_badge, _hat, Vector2(0, 8), _t)
 	else:
-		Art.marker(self, "locked", at, _t)
+		Art.marker(_badge, "locked", Vector2.ZERO, _t)

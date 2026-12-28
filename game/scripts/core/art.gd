@@ -10,12 +10,22 @@ const SKIN := Color("f2c9a0")
 const PLAYER_COLORS := [Color("e5484d"), Color("f5a524"), Color("3ec1a3"), Color("3e8fd4"), Color("8e5fd8"), Color("e96bb0"), Color("6fbf3b"), Color("f2e14b")]
 
 
+## Godot culls drawing, but queue_redraw still rebuilds the shapes in GDScript.
+## Keep animation clocks running and include labels and effects in the local bounds.
+static func in_view(node: CanvasItem, bounds: Rect2) -> bool:
+	return node.is_visible_in_tree() and node.get_viewport_rect().intersects(node.get_global_transform_with_canvas() * bounds)
+
+
+static var _circles := {}
+
+
 static func ellipse(center: Vector2, rx: float, ry: float, n := 28) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i in n:
-		var a := TAU * i / n
-		pts.append(center + Vector2(cos(a) * rx, sin(a) * ry))
-	return pts
+	if not _circles.has(n):
+		var pts := PackedVector2Array()
+		for i in n:
+			pts.append(Vector2.from_angle(TAU * i / n))
+		_circles[n] = pts
+	return Transform2D(Vector2(rx, 0), Vector2(0, ry), center) * _circles[n]
 
 
 static func blob(c: CanvasItem, center: Vector2, rx: float, ry: float, color: Color, ow := 2.5) -> void:

@@ -1,9 +1,10 @@
 extends Control
-## The lesson dialog. Four pages: Talk, Steps, Challenge, Finish.
+## The lesson dialog. Talk first, then show the steps and challenge.
 ## Everything shown comes from the data files. Ticking a step, passing a challenge and finishing
 ## are all requests to the server; this panel only shows what the server accepted.
 
-## Two views: the story (talk), then one scrolling page with everything to do (work).
+signal collection_started
+
 const PAGES := ["talk", "work"]
 
 var hud: Node
@@ -16,7 +17,9 @@ var title_label: Label
 var body: VBoxContainer
 var scroll: ScrollContainer
 var portrait: Control
-var _finishing := false      # true while waiting for the server to answer the Finish button
+var _introduced := {}       # Picking up an item doesn't mean we've met its animal.
+var _reviewing := false
+var _finishing := false
 var _last_result := ""       # text shown after the last challenge attempt
 var _order_pick: Array = []
 var _order_shuffle: Array = []
@@ -101,12 +104,19 @@ func _done() -> bool:
 	return client.done().has(lesson)
 
 
+func has_started(id: String) -> bool:
+	return _introduced.has(id) or not client.state.get("steps", {}).get(id, []).is_empty()
+
+
 func open(lesson_id: String) -> void:
 	lesson = lesson_id
 	os_name = client.os_name if client.os_name != "" else _detect_os()
 	var animal := Content.animal_text(Content.placement(_structure()["at"])["animal"])
 	title_label.text = "%s: %s" % [animal.get("name", ""), lesson_text().get("title", lesson)]
 	story_index = 0
+	_reviewing = _done()
+	_finishing = false
+	_last_finish_try = -10000
 	_last_result = ""
 	_order_pick = []
 	_order_shuffle = []
@@ -114,12 +124,7 @@ func open(lesson_id: String) -> void:
 	_term_typed = []
 	_term_log = ""
 	visible = true
-	if _done() or _is_locked():
-		show_page(0)
-	elif _steps_ticked() > 0 or not client.state.get("parts", {}).get(lesson, []).is_empty():
-		show_page(1)
-	else:
-		show_page(0)
+	show_page(1 if not _done() and not _is_locked() and has_started(lesson) else 0)
 
 
 func _detect_os() -> String:
@@ -164,28 +169,42 @@ func _ready_to_finish() -> bool:
 
 
 func show_page(n: int) -> void:
-	var keep := scroll.scroll_vertical if n == page else 0
+	var keep := scroll.scroll_vertical if n == page and (not _done() or _reviewing) else 0
 	page = clampi(n, 0, PAGES.size() - 1)
 	UiKit.clear(body)
 	_status_label = null
 	if PAGES[page] == "talk":
 		_build_talk()
 	else:
+		if _challenge_type() == "collect" and not _introduced.has(lesson):
+			_introduced[lesson] = true
+			collection_started.emit()
 		_build_work()
 	scroll.set_deferred("scroll_vertical", keep)
 
 
-## Everything to do, in one place: steps, then the challenge, then the finish button.
 func _build_work() -> void:
-	if _done():
+	var collect := _challenge_type() == "collect"
+	if _done() and not (collect and _reviewing):
 		_build_finish()
+		if collect:
+			body.add_child(UiKit.button(Content.ui("review"), func():
+				_reviewing = true
+				show_page(1)))
+			return
 		body.add_child(HSeparator.new())
 	if _step_count() > 0:
 		_build_steps()
 	if _challenge_type() != "none":
 		body.add_child(HSeparator.new())
 		_build_challenge()
-	if not _done():
+	if _done():
+		return
+	if collect:
+		if _challenge_ok() and _steps_ticked() < _step_count():
+			_add_text(Content.ui("finish_steps"), 17, UiKit.ACCENT)
+		_try_auto_finish()
+	else:
 		body.add_child(HSeparator.new())
 		_build_finish()
 
@@ -264,7 +283,7 @@ func _build_talk() -> void:
 		var lines: Array = lesson_text().get("story", [])
 		text = lines[mini(story_index, lines.size() - 1)] if lines.size() > 0 else ""
 		if story_index >= lines.size() - 1:
-			next_label = Content.ui("lets_go")
+			next_label = lesson_text().get("start", Content.ui("lets_go"))
 			action = func(): show_page(1)
 		else:
 			action = func():
@@ -285,8 +304,7 @@ func _build_talk() -> void:
 
 # ------------------------------------------------------------------ steps
 
-func _build_steps() -> void:
-	var t := lesson_text()
+func _build_os_row() -> void:
 	var os_row := HBoxContainer.new()
 	os_row.add_child(UiKit.label(Content.ui("my_system"), 18, Color("b9b1d9")))
 	for k in ["windows", "macos", "linux"]:
@@ -297,11 +315,21 @@ func _build_steps() -> void:
 		b.disabled = os_name == k
 		os_row.add_child(b)
 	body.add_child(os_row)
+
+
+func _build_steps() -> void:
+	var t := lesson_text()
+	if lesson != "openfolder":
+		_build_os_row()
 	for para in t.get("explain", []):
 		_add_text(para, 19, Color("d9d3f2"))
 	var terms: Array = _structure().get("glossary", [])
 	if not terms.is_empty():
 		var tr := HBoxContainer.new()
+		if t.has("steps_heading") and not _done():
+			var heading := UiKit.label(t["steps_heading"], 20, UiKit.ACCENT)
+			heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			tr.add_child(heading)
 		tr.add_child(UiKit.label(Content.ui("words"), 16, Color("b9b1d9")))
 		for term in terms:
 			if Content.t_glossary.has(term):
@@ -324,13 +352,35 @@ func _build_steps() -> void:
 			cb.text = ("[x] " if on else "[  ] ") + text
 			Sfx.play("tick", 1.2 if on else 0.8)
 			client.set_step(lesson, i, on))
-		body.add_child(cb)
-	if lesson == "openfolder" and (2 in ticked or _done()):
-		var url := Web.activation_url(client.state.get("activation_url", ""))
-		if url != "":
-			body.add_child(UiKit.button(t["activate"], func(): OS.shell_open(url)))
-			_add_text(t["check_address"] + " " + url, 17, UiKit.ACCENT)
-	body.add_child(UiKit.label(Content.ui("steps_help"), 15, Color("b9b1d9"), true))
+		if lesson == "openfolder" and i == 4:
+			_build_card(t, cb, 2 in ticked or _done())
+		else:
+			body.add_child(cb)
+	if lesson != "openfolder":
+		body.add_child(UiKit.label(Content.ui("steps_help"), 15, Color("b9b1d9"), true))
+
+
+func _build_card(t: Dictionary, confirmation: Button, folder_open: bool) -> void:
+	var url := Web.activation_url(client.state.get("activation_url", ""))
+	body.add_child(HSeparator.new())
+	var heading := HBoxContainer.new()
+	heading.add_child(UiKit.label(t["card"], 18, UiKit.ACCENT))
+	heading.add_child(UiKit.label(t["card_help"] if folder_open else t["card_locked"], 16))
+	body.add_child(heading)
+	var row := HBoxContainer.new()
+	confirmation.disabled = not folder_open
+	confirmation.custom_minimum_size.x = 0
+	confirmation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(confirmation)
+	body.add_child(row)
+	if folder_open:
+		if url.is_empty():
+			_add_text(t["card_mentor"], 16, UiKit.ACCENT)
+		else:
+			row.add_child(UiKit.button(t["activate"], func(): OS.shell_open(url)))
+			_add_text(t["check_address"] + " " + url, 16, UiKit.ACCENT)
+
+
 # ------------------------------------------------------------------ challenge
 
 func _build_challenge() -> void:
@@ -465,12 +515,19 @@ func _run_command(text: String, ct: Dictionary, cmds: Array) -> void:
 
 
 func _build_collect(ct: Dictionary) -> void:
-	_add_text(ct.get("intro", Content.ui("collect_intro")), 20, Color("d9d3f2"))
+	var complete := _challenge_ok()
+	if not complete:
+		_add_text(ct.get("intro", Content.ui("collect_intro")), 20, Color("d9d3f2"))
 	var got: Array = client.state.get("parts", {}).get(lesson, [])
+	var row := HBoxContainer.new()
 	for p in _structure()["challenge"]["parts"]:
 		var label: String = ct.get("parts", {}).get(p["id"], {}).get("label", p["id"])
-		_add_text(("[x] " if p["id"] in got else "[  ] ") + label, 20, UiKit.GOOD if p["id"] in got else UiKit.INK)
-	body.add_child(UiKit.button(Content.ui("go_collect"), close, Vector2(260, 46)))
+		var item := UiKit.label(("[x] " if p["id"] in got else "[  ] ") + label, 18, UiKit.GOOD if p["id"] in got else UiKit.INK, true)
+		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(item)
+	body.add_child(row)
+	if not complete:
+		body.add_child(UiKit.button(ct.get("action", Content.ui("go_collect")), close, Vector2(260, 46)))
 
 
 # ------------------------------------------------------------------ finish
@@ -498,7 +555,6 @@ func _build_finish() -> void:
 		_add_text(lesson_text().get("done", ""), 21)
 		body.add_child(UiKit.button(Content.ui("close"), close, Vector2(200, 46)))
 		return
-	# No button: the lesson finishes by itself once the steps are ticked and the challenge is passed.
 	_status_label = _add_text(_status_text(), 20, UiKit.INK)
 	_add_text(Content.ui("finish_intro"), 17, Color("b9b1d9"))
 	_try_auto_finish()
