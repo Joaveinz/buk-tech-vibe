@@ -55,7 +55,7 @@ It prints the addresses to give out. One port (9080) serves the web page and the
 
 ## Optional activation link
 
-Set `VIBE_ACTIVATION_URL` in the game server's environment before launching it. Use the same HTTPS origin shown on the admin laptop, for example `https://cards.example.org`. For a rehearsal on one computer, use `http://127.0.0.1:9183`. Leave it unset to run without the button. The game sends only the public link to players. It never needs a management key or a roster. The separate activation server handles the printed codes and one-time key delivery.
+Set `VIBE_ACTIVATION_URL` in the game server's environment before launching it. Use the HTTPS address of the activation page, with an optional path, for example `https://cards.example.org` or `https://grove.ghostbird.nl/activate`. For a rehearsal on one computer, use `http://127.0.0.1:9183`. Leave it unset to run without the button. The game sends only the public link to players. It never needs a management key or a roster. The separate activation server handles the printed codes and one-time key delivery.
 
 ## Build the web version
 

@@ -53,8 +53,8 @@ def camp_url(saved):
         hint = " [%s]" % previous if previous else ""
         address = input("Activation HTTPS address from the camp desk%s: " % hint).strip() or previous
     address = address.removesuffix("/")
-    if len(address) > 255 or not re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+", address):
-        sys.exit("Use the HTTPS address only, without a path, query, port or card code.")
+    if len(address) > 255 or not re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[a-z0-9-]+)*", address):
+        sys.exit("Use the HTTPS address only, without a query, port or card code.")
     saved.parent.mkdir(parents=True, exist_ok=True)
     saved.write_text(address + "\n", encoding="utf-8")
     return address

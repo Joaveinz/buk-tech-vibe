@@ -151,7 +151,8 @@ func _join(s: GameServer, peer: int, pid: String, code := "") -> void:
 func _test_activation() -> void:
 	var url := "https://cards.example.org"
 	ok(Web.activation_url(url + "/") == url, "HTTPS activation address")
-	for value in ["http://192.168.1.10:9182", "file:///tmp", url + "?code=abc", url + "/admin", "https://a@b.io", 7]:
+	ok(Web.activation_url(url + "/activate/") == url + "/activate", "activation address with a path")
+	for value in ["http://192.168.1.10:9182", "file:///tmp", url + "?code=abc", url + "/../admin", "https://a@b.io", 7]:
 		ok(Web.activation_url(value).is_empty(), "unsafe activation address rejected")
 	var panel := preload("res://scripts/ui/lesson_panel.gd").new()
 	panel.client = GameClient.new()
