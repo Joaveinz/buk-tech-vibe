@@ -1,0 +1,18 @@
+{
+  "ghostbird": { "scale": 1.15, "body": "#e9e2d0", "belly": "#fff7e0", "dark": "#2a2438", "ears": "tuft", "tail": "short", "face": "beak", "beak": "#f2a33a", "disc": "#fff7e0", "eyes": "big", "accent": "#8a7bd6" },
+  "ember":     { "scale": 1.0, "body": "#e8742a", "belly": "#fff1dc", "dark": "#2a1a14", "ears": "pointy", "tail": "bushy", "face": "snout", "tail_tip": "#fff1dc", "socks": "#3a2418", "eyes": "normal", "accent": "#f2c14e" },
+  "hazel":     { "scale": 0.95, "body": "#a9764a", "belly": "#f1d9b0", "dark": "#2d1d12", "ears": "round", "tail": "none", "face": "snout", "spikes": "#5b3a22", "eyes": "normal", "accent": "#7fb069" },
+  "otto":      { "scale": 1.0, "body": "#6b4a2f", "belly": "#d9c1a0", "dark": "#1f140c", "ears": "small", "tail": "long", "face": "snout", "whiskers": true, "eyes": "normal", "accent": "#4aa3df" },
+  "beau":      { "scale": 1.05, "body": "#8a5a2b", "belly": "#d8b98a", "dark": "#24160a", "ears": "round", "tail": "flat", "face": "teeth", "tail_color": "#3d2a18", "eyes": "normal", "accent": "#c9a227" },
+  "clover":    { "scale": 1.0, "body": "#f0eee8", "belly": "#ffffff", "dark": "#2b2b38", "ears": "long", "tail": "puff", "face": "snout", "inner": "#f4a6b8", "eyes": "normal", "accent": "#5cc46a" },
+  "molly":     { "scale": 0.95, "body": "#5e5870", "belly": "#a39db3", "dark": "#17141f", "ears": "none", "tail": "short", "face": "star", "nose": "#f08aa8", "claws": true, "eyes": "tiny", "accent": "#ffd23f" },
+  "gus":       { "scale": 1.1, "body": "#d8d4c8", "belly": "#ffffff", "dark": "#2a2822", "ears": "horns", "tail": "short", "face": "snout", "beard": true, "eyes": "normal", "accent": "#e4572e" },
+  "mags":      { "scale": 1.0, "body": "#1f2a44", "belly": "#f4f4f4", "dark": "#0b0f1c", "ears": "none", "tail": "long", "face": "beak", "beak": "#2a2a2a", "wing": "#2f6fb0", "eyes": "normal", "accent": "#ffd23f" },
+  "dara":      { "scale": 1.1, "body": "#b9803f", "belly": "#f4e2bf", "dark": "#2a1a0a", "ears": "antlers", "tail": "short", "face": "snout", "spots": "#fff1d0", "eyes": "normal", "accent": "#d94f70" },
+  "polly":     { "scale": 1.0, "body": "#2fb36b", "belly": "#a8e6a1", "dark": "#10281a", "ears": "crest", "tail": "long", "face": "beak", "beak": "#f2554a", "wing": "#f2c14e", "eyes": "normal", "accent": "#f2554a" },
+  "tilly":     { "scale": 1.0, "body": "#7ba05b", "belly": "#d9e3a8", "dark": "#1b2812", "ears": "none", "tail": "short", "face": "snout", "shell": "#4f7a3a", "eyes": "normal", "accent": "#e9c46a" },
+  "nuts":      { "scale": 0.95, "body": "#c9703a", "belly": "#f6dcb8", "dark": "#2d160b", "ears": "pointy", "tail": "bushy", "face": "snout", "tail_tip": "#f6dcb8", "eyes": "big", "accent": "#8a5a2b" },
+  "dot":       { "scale": 0.9, "body": "#e03131", "belly": "#2a2a2a", "dark": "#14090a", "ears": "antennae", "tail": "none", "face": "snout", "dots": "#1a1a1a", "head": "#2a2a2a", "eyes": "big", "accent": "#ffffff" },
+  "ribbit":    { "scale": 0.95, "body": "#4fb34f", "belly": "#d6f0b0", "dark": "#123012", "ears": "eyes_top", "tail": "none", "face": "wide", "cheek": "#f4a6b8", "eyes": "big", "accent": "#ffd23f" },
+  "dove":      { "scale": 1.0, "body": "#f4f4fa", "belly": "#ffffff", "dark": "#33334a", "ears": "none", "tail": "long", "face": "beak", "beak": "#f2a33a", "wing": "#c9d3ea", "eyes": "normal", "accent": "#8fd3f4" }
+}

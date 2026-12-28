@@ -1,0 +1,79 @@
+{
+  "areas": {
+    "clearing": "Nest Clearing",
+    "woods": "Magpie Market",
+    "riverbank": "Hedgehog Hollow",
+    "archive": "Riverbank Workshop",
+    "burrow": "Beaver Dam Valley",
+    "moleworks": "Clone Burrows",
+    "peak": "Moleworks Hills",
+    "market": "Mount Godot",
+    "launch": "Launch Field",
+    "secret1": "Hidden Hollow",
+    "secret2": "Hidden Hollow",
+    "secret3": "Hidden Hollow"
+  },
+  "gates": {
+    "fog": {
+      "name": "Thick fog",
+      "locked": "Thick fog covers the path. Without the Lantern light skill you cannot find your way through it.",
+      "help": "Ember the Fox in the clearing makes lanterns. (Lantern = OpenCode, your AI helper.)",
+      "open": "Your lantern lights a bubble of clear air around you, so you can walk through the fog.",
+      "skill": "Lantern light"
+    },
+    "river": {
+      "name": "Deep river",
+      "locked": "The river is far too deep to wade. Without Coin sense (knowing about credits and models) you cannot cross it.",
+      "help": "Mags the Magpie at the Magpie Market explains credits and models. Fetch her coins first.",
+      "open": "Coin sense: golden coins rise under your feet like stepping stones.",
+      "skill": "Coin sense"
+    },
+    "hedge": {
+      "name": "Whispering hedge",
+      "locked": "A thorny hedge whispers questions at you. It only lets through those who know how to ask well.",
+      "help": "Hazel the Hedgehog teaches how to ask the AI helper and when to say yes or no.",
+      "open": "Asking well: the hedge hears a clear question and the thorns lean away.",
+      "skill": "Asking well"
+    },
+    "ravine": {
+      "name": "Misty ravine",
+      "locked": "A misty ravine drops away into the dark. Only a spyglass shows where the solid path is hidden.",
+      "help": "Otto the Otter lends spyglasses. (Spyglass = VS Code, which lets you read files.)",
+      "open": "Reading files: through your spyglass you can see the hidden path and follow it.",
+      "skill": "Reading files"
+    },
+    "thicket": {
+      "name": "Tangle of branches",
+      "locked": "A thicket of tangled branches blocks the way. Only someone who knows Git can follow the right branch through.",
+      "help": "Beau the Beaver builds with Git. Visit him in the Beaver Dam Valley.",
+      "open": "Git: you know your branches, and the right one leads you through.",
+      "skill": "Git"
+    },
+    "rockfall": {
+      "name": "Rockfall",
+      "locked": "Rocks have fallen and filled the tunnel. Only someone who can clone things knows how to slip a copy of themselves past.",
+      "help": "Clover the Rabbit knows how to clone the project. She is right behind you.",
+      "open": "Cloning: a copy of you slips between the rocks, and you follow.",
+      "skill": "Cloning"
+    },
+    "cliff": {
+      "name": "Cliff face",
+      "locked": "A sheer cliff. You can only climb it if you know which folder holds the project, because the rope hangs from there.",
+      "help": "Molly the Mole shows which folder to open. Find her in the Moleworks Hills.",
+      "open": "Right folder: you find the rope and climb the cliff.",
+      "skill": "Right folder"
+    },
+    "gorge": {
+      "name": "Starless gorge",
+      "locked": "A gorge as dark as the night sky with no stars. Only game makers who have Godot can light the way across.",
+      "help": "Gus the Mountain goat teaches Godot on Mount Godot.",
+      "open": "Godot: a trail of stars lights your way across the gorge.",
+      "skill": "Godot"
+    }
+  },
+  "places": {
+    "grove_tree": "The Grove Tree",
+    "acorn": "Golden acorn",
+    "firefly": "Firefly"
+  }
+}

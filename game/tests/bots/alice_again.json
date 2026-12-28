@@ -1,0 +1,6 @@
+[
+ {"do":"join","name":"Alice"},
+ {"do":"assert_done","lesson":"opencode","value":true,"name":"alice kept her progress across a server restart"},
+ {"do":"assert_pos","min_x":1100,"name":"alice is restored to a legal place past the gate"},
+ {"do":"quit"}
+]

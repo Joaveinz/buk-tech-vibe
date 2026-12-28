@@ -1,0 +1,9 @@
+[
+ {"do":"join","name":"Alice"},
+ {"do":"lesson","id":"welcome"},
+ {"do":"lesson","id":"opencode"},
+ {"do":"walk","to":[26,32],"expect":"reach","name":"alice reaches the fog"},
+ {"do":"walk","to":[36,32],"expect":"reach","name":"alice passes the open fog gate"},
+ {"do":"assert_pos","min_x":1100,"name":"alice is past the gate"},
+ {"do":"quit"}
+]

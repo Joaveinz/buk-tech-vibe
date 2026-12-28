@@ -1,0 +1,18 @@
+{
+  "ghostbird": { "name": "Ghostbird", "species": "Owl", "bio": "Wise old owl of the Grove. Sleeps by day, guides by night. Loves it when someone finishes their first game.", "after": "Hoo! Take your time. The Grove is yours." },
+  "ember":     { "name": "Ember", "species": "Fox", "bio": "Lantern-maker. Her fur glows orange in the fog. She wants every traveller to carry a light.", "after": "Your lantern looks great on you!" },
+  "hazel":     { "name": "Hazel", "species": "Hedgehog", "bio": "Hazel is shy, but she will talk for hours about asking good questions. She keeps her spikes up around strangers who never say please.", "after": "Ask. Read. Decide. That is all there is to it." },
+  "otto":      { "name": "Otto", "species": "Otter", "bio": "Otto runs the riverside workshop. He can read anything carved in stone, wood or runes.", "after": "Splendid! Now you can read like an otter." },
+  "beau":      { "name": "Beau", "species": "Beaver", "bio": "Builder of dams. Beau keeps a perfect history of every plank he ever placed, and he will never lose one.", "after": "Slap! That is a beaver's applause." },
+  "clover":    { "name": "Clover", "species": "Rabbit", "bio": "Clover loves copying things. She has copied her burrow nine times, just in case.", "after": "Two copies are better than one!" },
+  "molly":     { "name": "Molly", "species": "Mole", "bio": "Molly digs tunnels and cannot see very well. She always checks she is in the right place before she digs.", "after": "Right folder, right tunnel. Happy digging!" },
+  "gus":       { "name": "Gus", "species": "Mountain goat", "bio": "Gus lives on the peak and hops across every cliff. He built his own game engine out of rope and pulleys. Almost.", "after": "Keep your version number handy. It saves trouble." },
+  "mags":      { "name": "Mags", "species": "Magpie", "bio": "Shiny things are Mags's weakness. She knows the price of everything and which coins to guard.", "after": "Guard your key like a shiny secret!" },
+  "dara":      { "name": "Dara", "species": "Deer", "bio": "Dara waits at the Launch Field for every first-time game maker. She has watched hundreds of first games begin.", "after": "Go on, tell the guide your idea!" },
+  "polly":     { "name": "Polly", "species": "Parrot", "bio": "Polly repeats what she hears, so she knows how important clear words are.", "after": "Say it clearly, say it once!" },
+  "tilly":     { "name": "Tilly", "species": "Tortoise", "bio": "Slow and thorough. Tilly tests everything twice, then once more.", "after": "No rush. Try it again." },
+  "nuts":      { "name": "Nuts", "species": "Squirrel", "bio": "Nuts hides acorns everywhere. Thanks to her labelled map, she can always find them.", "after": "Saved! Never lose your acorns again." },
+  "dot":       { "name": "Dot", "species": "Ladybird", "bio": "Dot loves hunting bugs. The real ones, and the ones in code. Bugs are her favourite snack.", "after": "One bug fewer in the world!" },
+  "ribbit":    { "name": "Ribbit", "species": "Frog", "bio": "Ribbit sings in the pond every evening and paints on lily pads.", "after": "Croak! Beautiful." },
+  "dove":      { "name": "Dove", "species": "Dove", "bio": "Dove carries messages between friends. She is happiest when a game gets passed to someone new.", "after": "Safe travels, little game!" }
+}
