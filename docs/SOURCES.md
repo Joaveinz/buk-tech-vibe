@@ -6,7 +6,7 @@
 | VS Code | https://code.visualstudio.com/docs/setup/mac and /linux | Mac: open the .dmg, drag to Applications. Linux: .deb via `apt install ./file.deb`, or `snap install --classic code`. |
 | Git | https://git-scm.com/install/windows, /mac, /linux | Windows installer (Git for Windows); macOS `xcode-select --install` or `brew install git`; Linux `apt`, `dnf`, `pacman` packages. |
 | Godot | https://godotengine.org/download/windows/ | Godot 4.8 current; standard and .NET builds; "extract and run", no installation. |
-| Project facts | this repository's `README.md`, `AGENTS.md`, `opencode.json` | Model names and where they appear (DeepSeek V4.1 Flash Free under OpenCode; GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6 Luna under OpenRouter), key privacy, clone URL, F5/F6. |
+| Project facts | this repository's `README.md`, `AGENTS.md`, `opencode.json` | Model names and where they appear (DeepSeek V4.1 Flash Free and MiMo V2.6 Flash Free under OpenCode; GPT-6.2 Sol, Claude Sonnet 5.6, GPT-6 Luna under OpenRouter), key privacy, clone URL, F5/F6. |
 
 ## Not verified (wording in the lessons is hedged)
 

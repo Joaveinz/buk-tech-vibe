@@ -506,8 +506,8 @@
       "Collect the three coins around the market. Each one carries a rule."
     ],
     "explain": [
-      "Chats start on DeepSeek V4.1 Flash Free under OpenCode. It is free and needs no key.",
-      "Paid models sit under OpenRouter. Examples: GPT-6.2 Sol (building connected scenes), Claude Sonnet 5.5 (a good second opinion) and GPT-6 Luna (cheap, small tweaks).",
+      "Chats start on DeepSeek V4.1 Flash Free under OpenCode. It is free and needs no key. If DeepSeek is unavailable, use MiMo V2.6 Flash Free, also under OpenCode.",
+      "Paid models sit under OpenRouter. Examples: GPT-6.2 Sol (building connected scenes), Claude Sonnet 5.6 (a good second opinion) and GPT-6 Luna (cheap, small tweaks).",
       "If a stubborn bug appears, or the free model struggles, switch models in the picker and carry on in the same chat."
     ],
     "steps": [
