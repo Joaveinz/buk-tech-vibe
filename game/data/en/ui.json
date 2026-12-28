@@ -69,6 +69,8 @@
   "wrong": "Not quite. Try again.",
   "start_over": "Start over",
   "type_command": "type the command and press Enter",
+  "yes_done": "done",
+  "not_yet": "not yet",
   "terminal_no": "That is not it. Hint: {0}",
   "collect_intro": "Find the glowing items in the world.",
   "go_collect": "Close and go find them",

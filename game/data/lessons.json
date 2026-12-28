@@ -160,18 +160,7 @@
    "glossary": [
     "git",
     "terminal"
-   ],
-   "challenge": {
-    "type": "terminal",
-    "commands": [
-     {
-      "accept": [
-       "(?i)^git\\s+(--version|-v)$"
-      ],
-      "sample": "git --version"
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "clone",

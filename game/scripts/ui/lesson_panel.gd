@@ -210,6 +210,9 @@ func _on_result(l: String, ok: bool, code: String) -> void:
 		elif code == "far":
 			toast_code(code)
 		return
+	if not ok and code != "challenge":      # e.g. a step tick refused: not a wrong answer
+		toast_code(code)
+		return
 	var ct: Dictionary = lesson_text().get("challenge", {})
 	Sfx.play("right" if ok else "wrong")
 	_last_result = ct.get("right", Content.ui("right")) if ok else ct.get("wrong", Content.ui("wrong"))
@@ -333,7 +336,7 @@ func _build_steps() -> void:
 func _build_challenge() -> void:
 	var ct: Dictionary = lesson_text().get("challenge", {})
 	if _challenge_ok() and _last_result == "":
-		_add_text("✓ " + Content.ui("challenge_passed"), 22, UiKit.GOOD)
+		_add_text(Content.ui("challenge_passed"), 22, UiKit.GOOD)
 	if _last_result != "":
 		_add_text(_last_result, 22, UiKit.GOOD if _challenge_ok() else UiKit.BAD)
 	match _challenge_type():
@@ -466,7 +469,7 @@ func _build_collect(ct: Dictionary) -> void:
 	var got: Array = client.state.get("parts", {}).get(lesson, [])
 	for p in _structure()["challenge"]["parts"]:
 		var label: String = ct.get("parts", {}).get(p["id"], {}).get("label", p["id"])
-		_add_text(("✓ " if p["id"] in got else "○ ") + label, 20, UiKit.GOOD if p["id"] in got else UiKit.INK)
+		_add_text(("[x] " if p["id"] in got else "[  ] ") + label, 20, UiKit.GOOD if p["id"] in got else UiKit.INK)
 	body.add_child(UiKit.button(Content.ui("go_collect"), close, Vector2(260, 46)))
 
 
@@ -477,14 +480,14 @@ func _status_text() -> String:
 	if _step_count() > 0:
 		parts.append(Content.ui("status_steps", [_steps_ticked(), _step_count()]))
 	if _challenge_type() != "none":
-		parts.append(Content.ui("status_challenge", ["✓" if _challenge_ok() else "✗"]))
+		parts.append(Content.ui("status_challenge", [Content.ui("yes_done" if _challenge_ok() else "not_yet")]))
 	return "\n".join(parts)
 
 
 func _build_finish() -> void:
 	if _done():
 		var reward: Dictionary = lesson_text().get("reward", {})
-		_add_text("✓ " + Content.ui("lesson_done"), 26, UiKit.GOOD)
+		_add_text(Content.ui("lesson_done"), 26, UiKit.GOOD)
 		if reward.has("name"):
 			_add_text(Content.ui("you_got", [reward["name"]]), 22, UiKit.ACCENT)
 			_add_text(reward.get("desc", ""), 18, Color("d9d3f2"))

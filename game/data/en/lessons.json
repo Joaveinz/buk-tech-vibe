@@ -281,17 +281,6 @@
         }
       }
     ],
-    "challenge": {
-      "intro": "Try the command on Beau's practice terminal. Type it and press Enter.",
-      "lines": [
-        {
-          "output": "git version 2.56.1",
-          "hint": "Type: git --version"
-        }
-      ],
-      "right": "Git answers! It is installed (in the game, at least).",
-      "wrong": "That command is not what Beau wants."
-    },
     "hints": [
       "Open a terminal and type: git --version",
       "On Windows, look for Git Bash in the Start menu after installing.",
