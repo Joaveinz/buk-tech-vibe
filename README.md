@@ -28,8 +28,8 @@ This folder is your workspace. You bring the idea; OpenCode asks questions, sugg
 
 Chats start on **DeepSeek V4.1 Flash Free** under **OpenCode**. It is free and needs no account or key, so you can brainstorm right away. To save credits or keep going when a key runs out, select it in the model picker and resend your last message in the same chat.
 
-- **Screenshot feedback:** select **Nemotron 3.5 Super VL Free**, attach the image, and describe what you want help with.
-- **Building connected scenes or mechanics:** the guide may recommend **GPT-6.2 Sol** under **OpenRouter**, or **Claude Sonnet 5.5** if you prefer Claude. These use your own OpenRouter key.
+- **Screenshot feedback:** attach the image in DeepSeek and describe what you want help with. If DeepSeek is unavailable, try **MiMo V2.6 Flash Free** under **OpenCode**.
+- **Building connected scenes or mechanics:** the guide may recommend **GPT-6.2 Sol** under **OpenRouter**, or **Claude Sonnet 5.6** if you prefer Claude. These use your own OpenRouter key.
 - **Small, well-defined tweaks:** **GPT-6 Luna** is a cheap paid choice when the free model struggles.
 - **Music loops:** **Lyria 3 Clip** is available for a separate, single-clip generation. Agree on the asset and cost before generating.
 

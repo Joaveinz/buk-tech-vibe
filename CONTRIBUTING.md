@@ -50,8 +50,8 @@ When you change agent behavior, edit `AGENTS.md` first. Keep it short and behavi
 `opencode.json` is the camp's model picker and provider allow-list. It is not a general-purpose OpenCode config.
 
 - The default is `camp-free/deepseek-v4.1-flash-free` (`DeepSeek V4.1 Flash Free` under the OpenCode provider). It is free and needs no key, so a participant can start immediately.
-- `camp-free` exposes `deepseek-v4.1-flash-free` and `nemotron-3.5-super-vl-free` (screenshot feedback).
-- `camp` (display name OpenRouter) exposes the paid models: `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-sonnet-5.5`, and the audio model `google/lyria-3-clip-preview`.
+- `camp-free` exposes `deepseek-v4.1-flash-free` and `mimo-v2.6-flash-free` as a backup. Both accept screenshots.
+- `camp` (display name OpenRouter) exposes the paid models: `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `anthropic/claude-sonnet-5.6`, and the audio model `google/lyria-3-clip-preview`.
 - The `policies` block denies reconnecting the `openrouter` and `opencode` providers directly, so the camp aliases (`camp` and `camp-free`) stay in control of the picker.
 - Keep the `limit.output` values consistent (8192) when adding a chat model, unless there is a reason to change them.
 - Every model change must be reflected in `README.md` (participant-facing model guidance) and in `AGENTS.md` (when the agent should recommend it).
