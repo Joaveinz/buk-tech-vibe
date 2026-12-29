@@ -22,8 +22,14 @@ func setup(w: Node2D) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func _process(_delta: float) -> void:
-	queue_redraw()
+var _wait := 0.0
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait <= 0.0:
+		_wait = 0.1
+		queue_redraw()
 
 
 func _draw() -> void:

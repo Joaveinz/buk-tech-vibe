@@ -25,7 +25,7 @@ The server holds each player's record (`done`, `steps`, `challenge_ok`, `parts`,
 
 Join: the saved position is used only if `WorldMap.is_legal` (not blocked AND reachable from the spawn through gates this player opened); otherwise the player spawns at the nest. Joining again with the same id replaces the old connection.
 
-## Network protocol (WebSocket, `WebSocketMultiplayerPeer`, protocol version 1)
+## Network protocol (WebSocket, `WebSocketMultiplayerPeer`, protocol version 2)
 
 Client to server (`@rpc any_peer`; the server uses the real sender id):
 
@@ -43,7 +43,7 @@ Client to server (`@rpc any_peer`; the server uses the real sender id):
 | `c_set_hat(hat)` | hat is unlocked for this player |
 | `c_hint(target, lesson, i)` | target has a raised hand, sender finished that lesson (or is a mentor), 3 s apart; only text is delivered |
 
-Server to client (`@rpc authority`): `s_welcome(id, mentor, pos, state, n)`, `s_rejected(reason)`, `s_snapshot(entries)` (15 Hz, unreliable: `[id, x, y, dx, dy]`), `s_state(state)` (your own progress), `s_roster(entries, team)` (names, hats, hands, lesson, shared Grove totals), `s_chat`, `s_emote`, `s_hint`, `s_notice`, `s_lesson_result(lesson, ok, code)`, `s_event("lesson_done", peer, lesson)`.
+Server to client (`@rpc authority`): `s_welcome(id, mentor, pos, state, n)`, `s_rejected(reason)`, `s_snapshot(data)` (15 Hz, 10 bytes per player, see `core/snapshot.gd`; skipped for a player whose outgoing buffer is backed up), `s_state(state)` (your own progress), `s_roster(entries, team)` (names, hats, hands, lesson, shared Grove totals; at most twice a second), `s_chat`, `s_emote`, `s_hint`, `s_notice`, `s_lesson_result(lesson, ok, code)`, `s_event("lesson_done", peer, lesson)`.
 
 When a player hosts from the title screen, server and client share one program (peer id 1) and `Net.to_server` / `Net.to_client` call each other directly instead of using RPC.
 

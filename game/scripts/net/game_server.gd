@@ -6,6 +6,7 @@ extends Node
 
 const SNAPSHOT_HZ := 15.0
 const SAVE_EVERY := 5.0
+const ROSTER_EVERY := 0.5   ## the roster is large, so changes are collected and sent at most this often
 const INPUT_TIMEOUT := 1.0      ## no input for this long means "stand still" (clients repeat every 0.2 s)
 const NEAR_ANIMAL := 150.0      ## how close you must be to work on a lesson
 const NEAR_PICKUP := 96.0      ## generous: the server sees a player a little behind where their screen shows them
@@ -13,7 +14,7 @@ const JOIN_TIMEOUT := 6.0
 const MAX_PLAYERS := 60
 const MAX_CHAT := 80
 const MAX_NAME := 16
-const PROTOCOL := 1
+const PROTOCOL := 2
 const EMOTES := 6
 const HATS_FROM_PICKUPS := {"acorn": 3, "firefly": 12}   # pickups needed for the cosmetic hats
 
@@ -41,6 +42,7 @@ var clock := 0.0
 var _snap_acc := 0.0
 var _save_acc := 0.0
 var _roster_dirty := false
+var _roster_wait := 0.0
 var _dirty := false
 
 
@@ -70,8 +72,10 @@ func tick(delta: float) -> void:
 	if _snap_acc >= 1.0 / SNAPSHOT_HZ:
 		_snap_acc = 0.0
 		_send_snapshot()
-	if _roster_dirty:
+	_roster_wait -= delta
+	if _roster_dirty and _roster_wait <= 0.0:
 		_roster_dirty = false
+		_roster_wait = ROSTER_EVERY
 		_broadcast_roster()
 	_save_acc += delta
 	if _save_acc >= SAVE_EVERY and _dirty:
@@ -468,8 +472,9 @@ func _broadcast_roster() -> void:
 func _send_snapshot() -> void:
 	if players.is_empty():
 		return
-	var snap: Array = []
+	var entries: Array = []
 	for p: Player in players.values():
-		snap.append([p.peer, snappedf(p.pos.x, 0.1), snappedf(p.pos.y, 0.1), snappedf(p.dir.x, 0.01), snappedf(p.dir.y, 0.01)])
+		entries.append([p.peer, p.pos, p.dir])
+	var snap := Snapshot.pack(entries)
 	for peer in players.keys():
 		_send(peer, "s_snapshot", [snap])

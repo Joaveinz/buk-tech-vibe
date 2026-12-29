@@ -19,6 +19,7 @@ var _say := ""
 var _say_left := 0.0
 var _emote := -1
 var _emote_left := 0.0
+var _since_draw := 0.0
 
 
 func _ready() -> void:
@@ -45,7 +46,10 @@ func _process(delta: float) -> void:
 			facing = 1 if d.x > 0 else -1
 	_say_left = maxf(0.0, _say_left - delta)
 	_emote_left = maxf(0.0, _emote_left - delta)
-	if Art.in_view(self, Rect2(-180, -340, 360, 400)):
+	# Moving a node is cheap, rebuilding its shapes is not: others animate at 12 frames a second.
+	_since_draw += delta
+	if (is_me or _since_draw >= 1.0 / 12.0) and Art.in_view(self, Rect2(-180, -340, 360, 400)):
+		_since_draw = 0.0
 		queue_redraw()
 
 

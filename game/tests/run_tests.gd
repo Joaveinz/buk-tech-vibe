@@ -27,6 +27,7 @@ func _main() -> void:
 		_test_data()
 	if only == "" or only == "rules":
 		_test_world_rules()
+		_test_snapshot()
 		_test_drawing()
 		_test_activation()
 		await _test_molly()
@@ -121,6 +122,15 @@ func _test_world_rules() -> void:
 		if world.gate_open(i, {}):
 			all_gates_locked = false
 	ok(all_gates_locked, "every gate is closed for a new player")
+
+
+func _test_snapshot() -> void:
+	print("\n== Snapshot ==")
+	var sent := [[2147483600, Vector2(1846.8, 1040.0), Vector2(1, -1)], [7, Vector2(0, 0), Vector2.ZERO]]
+	var data := Snapshot.pack(sent)
+	var got := Snapshot.unpack(data)
+	ok(data.size() == 20 and got.size() == 2, "ten bytes per player")
+	ok(got[0][0] == 2147483600 and got[0][1].distance_to(sent[0][1]) < 0.2 and got[0][2].is_equal_approx(Vector2(1, -1)), "a player survives packing")
 
 
 func _test_drawing() -> void:

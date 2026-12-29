@@ -12,6 +12,8 @@ signal disconnected
 enum Mode { NONE, CLIENT, HOST, DEDICATED }
 
 const DEFAULT_PORT := 9080
+const BUFFER_SIZE := 1 << 20      ## the 64 KB default overflows with a crowd, and messages are lost
+const MAX_BACKLOG := 4096         ## a player this far behind gets no more positions until caught up
 
 var mode := Mode.NONE
 var server: GameServer
@@ -44,6 +46,7 @@ func start_host(port: int, save_path: String, mentor_code: String) -> Error:
 func _start_server(new_mode: Mode, port: int, save_path: String, mentor_code: String, bind := "*") -> Error:
 	stop()
 	var peer := WebSocketMultiplayerPeer.new()
+	peer.outbound_buffer_size = BUFFER_SIZE
 	var err := peer.create_server(port, bind)
 	if err != OK:
 		return err
@@ -84,6 +87,7 @@ func join(address: String) -> Error:
 	if host == "" or port <= 0:
 		return ERR_INVALID_PARAMETER
 	var peer := WebSocketMultiplayerPeer.new()
+	peer.inbound_buffer_size = BUFFER_SIZE
 	var err := peer.create_client("%s://%s:%d" % [scheme, host, port])
 	if err != OK:
 		return err
@@ -142,7 +146,18 @@ func to_client(peer: int, method: String, args: Array) -> void:
 	if peer == 1 and mode == Mode.HOST:
 		callv(method, args)
 	elif peer != 1:
+		# A WebSocket delivers everything in order, so old positions queued for a slow
+		# player would only delay the new ones.
+		if method == "s_snapshot" and _backlog(peer) > MAX_BACKLOG:
+			return
 		callv("rpc_id", [peer, method] + args)
+
+
+func _backlog(peer: int) -> int:
+	var socket := multiplayer.multiplayer_peer as WebSocketMultiplayerPeer
+	if socket == null or peer not in multiplayer.get_peers():
+		return 0
+	return socket.get_peer(peer).get_current_outbound_buffered_amount()
 
 
 func _sender() -> int:
@@ -265,9 +280,9 @@ func s_rejected(reason: String) -> void:
 
 
 @rpc("authority", "call_remote", "unreliable_ordered")
-func s_snapshot(entries: Array) -> void:
+func s_snapshot(data: PackedByteArray) -> void:
 	if client != null:
-		client.on_snapshot(entries)
+		client.on_snapshot(data)
 
 
 @rpc("authority", "call_remote", "reliable")

@@ -57,9 +57,9 @@ func on_roster(entries: Array, new_team: Dictionary) -> void:
 	roster_changed.emit()
 
 
-func on_snapshot(entries: Array) -> void:
-	for e in entries:
-		remote[int(e[0])] = {"pos": Vector2(e[1], e[2]), "dir": Vector2(e[3], e[4])}
+func on_snapshot(data: PackedByteArray) -> void:
+	for e in Snapshot.unpack(data):
+		remote[e[0]] = {"pos": e[1], "dir": e[2]}
 	snapshot_received.emit()
 
 
