@@ -10,7 +10,7 @@
 
 ## Not verified (wording in the lessons is hedged)
 
-- Whether **DeepSeek V4.1 Flash Free** appears in the model picker *before* the starter folder is open (the repo's `opencode.json` defines it). The lesson says so.
+- Whether **DeepSeek V4.1 Flash Free** appears in the model picker *before* the starter folder is open (the repo's `opencode.json` defines it), and whether **Claude Sonnet 5.6** is listed before a key is connected. The lessons say so.
 - The exact look of the OpenCode desktop installer and first-run screens on each system, and the Mac Gatekeeper prompt for Godot.
 - VS Code Windows installer options (the lesson says "defaults are fine").
 - Godot on Linux (marking the file executable) and macOS first launch; the lesson sends players to a mentor.

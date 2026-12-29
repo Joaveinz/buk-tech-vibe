@@ -8,7 +8,7 @@ This folder is your workspace. You bring the idea; OpenCode asks questions, sugg
 
 - **Godot 4** — the game editor, installed on your computer.
 - **OpenCode** — the AI coding client, with this folder open.
-- No account or API key is needed to start.
+- **A camp card**, which gets you the OpenRouter key for Claude Sonnet 5.6. Vibe Grove walks you through activating it.
 
 ## Get started
 
@@ -26,11 +26,13 @@ This folder is your workspace. You bring the idea; OpenCode asks questions, sugg
 
 ## Models and credits
 
-Chats start on **DeepSeek V4.1 Flash Free** under **OpenCode**. It is free and needs no account or key, so you can brainstorm right away. To save credits or keep going when a key runs out, select it in the model picker and resend your last message in the same chat.
+Always use **Claude Sonnet 5.6** under **OpenRouter**. It is the default and uses the key from your camp card, for brainstorming, building and screenshot feedback.
 
-- **Screenshot feedback:** attach the image in DeepSeek and describe what you want help with. If DeepSeek is unavailable, try **MiMo V2.6 Flash Free** under **OpenCode**.
-- **Building connected scenes or mechanics:** the guide may recommend **GPT-6.2 Sol** under **OpenRouter**, or **Claude Sonnet 5.6** if you prefer Claude. These use your own OpenRouter key.
-- **Small, well-defined tweaks:** **GPT-6 Luna** is a cheap paid choice when the free model struggles.
+Only fall back to a cheaper model when your credits run short. Select it in the model picker and resend your last message in the same chat.
+
+- **Running low:** **GPT-6 Luna** under **OpenRouter**.
+- **Run out:** **DeepSeek V4.1 Flash Free** under **OpenCode**. It is free and needs no key.
+- **DeepSeek unavailable:** **MiMo V2.6 Flash Free** under **OpenCode**.
 - **Music loops:** **Lyria 3 Clip** is available for a separate, single-clip generation. Agree on the asset and cost before generating.
 
 You choose the model in the picker. Keep your OpenRouter key in your client's credential settings — never in the game files.

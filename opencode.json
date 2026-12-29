@@ -1,5 +1,5 @@
 {
-  "model": "camp-free/deepseek-v4.1-flash-free",
+  "model": "camp/anthropic/claude-sonnet-5.6",
   "policies": [
     { "action": "provider.use", "resource": "openrouter", "effect": "deny" },
     { "action": "provider.use", "resource": "opencode", "effect": "deny" },

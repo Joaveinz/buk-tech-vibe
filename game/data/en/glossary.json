@@ -2,7 +2,7 @@
   "opencode": { "term": "OpenCode", "text": "An app where you chat with an AI helper. It can explain things, write code and, with your permission, run commands on your computer." },
   "model": { "term": "Model", "text": "The AI brain behind the answers. Different models are better at different jobs. You choose one in the model picker." },
   "model_picker": { "term": "Model picker", "text": "A menu in OpenCode where you choose which model to talk to." },
-  "free_model": { "term": "Free model", "text": "A model that costs nothing and needs no account or key. We start with DeepSeek V4.1 Flash Free, under OpenCode." },
+  "free_model": { "term": "Free model", "text": "A model that costs nothing and needs no account or key. It is our backup when credits run out: DeepSeek V4.1 Flash Free, under OpenCode." },
   "permission": { "term": "Permission request", "text": "When the AI wants to run a command or change a file it asks first. Read it, then choose yes or no. No is always safe." },
   "terminal": { "term": "Terminal", "text": "A window where you type commands instead of clicking. Also called the command line, shell, PowerShell or Git Bash." },
   "vscode": { "term": "VS Code", "text": "Visual Studio Code. A free editor for reading and changing the files of a project." },

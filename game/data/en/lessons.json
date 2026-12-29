@@ -49,7 +49,7 @@
     "explain": [
       "OpenCode is an app. It is where you talk to the AI.",
       "A model is the AI brain that thinks up the answers. The app is the window you use to talk to it.",
-      "The model picker lets you choose which brain to use. For now we use a free one, so you need no account, key or credit card."
+      "The model picker lets you choose which brain to use. At camp we always use Claude Sonnet 5.6. It needs the key from your camp card, which you set up with Molly. A free model is fine for this first hello."
     ],
     "steps": [
       {
@@ -66,12 +66,12 @@
       },
       {
         "text": {
-          "all": "Open OpenCode. If it asks you to sign in or connect an account, ask a mentor. You should not need one for the free model."
+          "all": "Open OpenCode. If it asks you to sign in or connect an account, ask a mentor. You do not need one yet: your camp card comes later."
         }
       },
       {
         "text": {
-          "all": "Find the model picker near the message box. Choose DeepSeek V4.1 Flash Free, listed under OpenCode. If you cannot see it yet, it appears after you open the starter folder in a later lesson. Tell a mentor and carry on."
+          "all": "Find the model picker near the message box. For this first message, choose DeepSeek V4.1 Flash Free, listed under OpenCode. You switch to Claude Sonnet 5.6 once you have your key. If you cannot see any camp models yet, they appear after you open the starter folder. Tell a mentor and carry on."
         }
       },
       {
@@ -91,10 +91,10 @@
           ]
         },
         {
-          "q": "Which free model do we start with?",
+          "q": "Which model do we use to build our game?",
           "options": [
-            "DeepSeek V4.1 Flash Free",
-            "A model that needs a credit card",
+            "Claude Sonnet 5.6",
+            "Whichever is first in the list",
             "No model. OpenCode works alone."
           ]
         }
@@ -104,8 +104,8 @@
     },
     "hints": [
       "The model picker is next to the box where you type your message.",
-      "Look for DeepSeek V4.1 Flash Free under the name OpenCode.",
-      "If the free model is missing, do not panic. Ask a mentor and go on to the next step."
+      "For your first hello, look for DeepSeek V4.1 Flash Free under the name OpenCode.",
+      "If the camp models are missing, do not panic. Ask a mentor and go on to the next step."
     ],
     "done": "The lantern glows! Take it. The fog will let you through. Follow the path east to the Magpie Market and find Mags. Everything costs something, even AI.",
     "reward": {
@@ -387,7 +387,7 @@
       },
       {
         "text": {
-          "all": "Find DeepSeek V4.1 Flash Free under OpenCode in the model picker."
+          "all": "Pick Claude Sonnet 5.6 (OpenRouter). It needs your card."
         }
       },
       {
@@ -418,7 +418,7 @@
     "hints": [
       "Look for the file AGENTS.md. Its folder is the one to open.",
       "In VS Code and OpenCode the folder name should match.",
-      "If the model picker is missing the free model, you may have the wrong folder open."
+      "If the model picker is missing the camp models, you may have the wrong folder open."
     ],
     "done": "You found the right folder! Now you can climb the cliff and meet Gus on Mount Godot.",
     "reward": {
@@ -498,22 +498,22 @@
   },
   "credits": {
     "title": "Mind your Coins: credits and models",
-    "tagline": "Free model first. Paid models cost money. Keep your key private.",
+    "tagline": "Claude Sonnet 5.6 first. Cheaper models when credits run out. Keep your key private.",
     "story": [
       "Caw! Shiny! Welcome. I am Mags.",
-      "Everything has a price. Your free model costs nothing, so start with it. Paid models cost credits, which come from OpenRouter, using a key.",
+      "Everything has a price. Always build with Claude Sonnet 5.6. It costs credits, which come from OpenRouter, using a key. Your camp card gets you one.",
       "That key is like a house key. Never paste it in a file, a chat or a game. Only your OpenCode credential settings.",
       "Collect the three coins around the market. Each one carries a rule."
     ],
     "explain": [
-      "Chats start on DeepSeek V4.1 Flash Free under OpenCode. It is free and needs no key. If DeepSeek is unavailable, use MiMo V2.6 Flash Free, also under OpenCode.",
-      "Paid models sit under OpenRouter. Examples: GPT-6.2 Sol (building connected scenes), Claude Sonnet 5.6 (a good second opinion) and GPT-6 Luna (cheap, small tweaks).",
-      "If a stubborn bug appears, or the free model struggles, switch models in the picker and carry on in the same chat."
+      "Always use Claude Sonnet 5.6, listed under OpenRouter. It uses the camp credits on your key.",
+      "Running low on credits? Switch to GPT-6 Luna, a cheaper model under OpenRouter.",
+      "Out of credits? Switch to DeepSeek V4.1 Flash Free under OpenCode, or MiMo V2.6 Flash Free if DeepSeek is unavailable. Pick it in the model picker and carry on in the same chat."
     ],
     "steps": [
       {
         "text": {
-          "all": "Remember the two groups: OpenCode (free) and OpenRouter (paid, needs a key). The camp models appear when you open the starter folder later."
+          "all": "Remember the two groups: OpenRouter (Claude Sonnet 5.6, your main model, needs a key) and OpenCode (free, your backup). The camp models appear when you open the starter folder later."
         }
       },
       {
@@ -523,7 +523,7 @@
       },
       {
         "text": {
-          "all": "Find the model picker. When you need to save credits, switch back to DeepSeek V4.1 Flash Free in the same chat."
+          "all": "Find the model picker. Remember: when your credits run out, you switch to DeepSeek V4.1 Flash Free in the same chat."
         }
       }
     ],
@@ -532,8 +532,8 @@
       "objective": "Collect the market coins",
       "parts": {
         "free": {
-          "label": "Coin: free first",
-          "text": "Start every chat on the free model: DeepSeek V4.1 Flash Free, under OpenCode."
+          "label": "Coin: Sonnet first",
+          "text": "Always use Claude Sonnet 5.6, under OpenRouter."
         },
         "key": {
           "label": "Coin: private key",
@@ -541,12 +541,12 @@
         },
         "switch": {
           "label": "Coin: switch smart",
-          "text": "Switch to a paid model when the free one struggles. Pick it in the model picker and carry on in the same chat."
+          "text": "Out of credits? Fall back to a cheaper model. Pick it in the model picker and carry on in the same chat."
         }
       }
     },
     "hints": [
-      "Free model: DeepSeek V4.1 Flash Free under OpenCode.",
+      "Main model: Claude Sonnet 5.6. Backup when credits run out: DeepSeek V4.1 Flash Free.",
       "Never paste your OpenRouter key into chat or a file.",
       "You can switch models any time in the same chat."
     ],
@@ -573,7 +573,7 @@
     "steps": [
       {
         "text": {
-          "all": "Open the folder that contains AGENTS.md in OpenCode. Start a new chat."
+          "all": "Open the folder that contains AGENTS.md in OpenCode. Start a new chat with Claude Sonnet 5.6 selected."
         }
       },
       {
