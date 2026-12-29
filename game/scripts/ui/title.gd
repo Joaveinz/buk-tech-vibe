@@ -128,10 +128,14 @@ func _build() -> void:
 				main.show_title()))
 		form.add_child(lrow)
 	form.add_child(HSeparator.new())
-	form.add_child(UiKit.label(Content.ui("server_address"), 18, Color("b9b1d9")))
+	var addr_label := UiKit.label(Content.ui("server_address"), 18, Color("b9b1d9"))
+	form.add_child(addr_label)
 	addr_edit = LineEdit.new()
 	addr_edit.text = main.identity.data["address"]
 	addr_edit.placeholder_text = Content.ui("address_placeholder")
+	# The web build always joins the server that served the page.
+	addr_label.visible = not Web.available()
+	addr_edit.visible = not Web.available()
 	form.add_child(addr_edit)
 	join_button = UiKit.button(Content.ui("join"), _join, Vector2(0, 50))
 	form.add_child(join_button)
